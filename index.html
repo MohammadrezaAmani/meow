@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>KOMA CEL — 3D modeling & anime production</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>KOMA CEL — 3D modeling & anime production</title><style>
 :root{color-scheme:dark;--bg:#111316;--panel:#1b1e23;--line:#30343b;--muted:#939aa8;--text:#e9eaf0;--accent:#b4ed78;--blue:#8ba8ff;--head:54px}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:13px system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow:hidden}button,input,select{font:inherit;color:inherit}button{border:0;background:transparent;cursor:pointer;border-radius:5px;padding:7px 10px;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}button:hover{background:#ffffff12}button:disabled{opacity:.35;cursor:not-allowed}button.active{background:#c2f88720;color:var(--accent)}button.primary{background:var(--accent);color:#182213;font-weight:700}button.primary:hover{background:#c9ff99}button.secondary{border:1px solid var(--line);background:#24282e}.ico{font-size:17px;line-height:1}.muted{color:var(--muted)}.mini{font-size:11px}.mono{font-variant-numeric:tabular-nums;font-family:ui-monospace,monospace}.sep{width:1px;background:var(--line);height:24px}.app{height:100dvh;display:grid;grid-template-rows:54px minmax(0,1fr) 235px 27px}.top{display:flex;align-items:center;gap:11px;padding:0 15px;border-bottom:1px solid var(--line);background:#1b1e23}.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:2px;font-size:17px}.logo{width:26px;height:26px;border:2px solid var(--accent);border-radius:8px;display:grid;place-items:center;transform:rotate(-8deg);color:var(--accent);font-size:15px}.project{max-width:180px;background:none;border:none;outline:none;font-weight:600}.push{flex:1}.workspace{display:grid;grid-template-columns:235px minmax(0,1fr) 255px;min-height:0}.panel{background:var(--panel);min-width:0;min-height:0;overflow:auto}.left{border-right:1px solid var(--line)}.right{border-left:1px solid var(--line)}.section-head{height:44px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font-size:12px;font-weight:700}.section-head button{padding:5px 7px}.subhead{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1.3px;font-weight:700;padding:16px 13px 10px}.layer{display:flex;align-items:center;width:100%;height:44px;padding:0 8px;gap:7px;cursor:pointer;border-left:2px solid transparent}.layer:hover{background:#252930}.layer.sel{background:#303a2c;border-left-color:var(--accent)}.layer .asset-icon{width:25px;height:25px;display:grid;place-items:center;border:1px solid #ffffff20;background:#ffffff0b;border-radius:5px;font-size:14px}.layer-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.layer button{padding:5px;color:var(--muted)}.layer button.off{opacity:.35}.asset-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 12px}.asset{background:#24282e;border:1px solid var(--line);padding:10px 6px;flex-direction:column;gap:6px;color:#c9cdd5;font-size:11px}.asset:hover{border-color:var(--accent)}.asset .ico{font-size:22px;color:var(--accent)}.stage{display:flex;flex-direction:column;min-width:0;min-height:0;background:#101216}.stage-head{height:44px;display:flex;align-items:center;padding:0 12px;gap:8px;border-bottom:1px solid var(--line);background:#191c20}.stage-head .name{font-weight:600}.viewport{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;background:radial-gradient(ellipse at center,#252931 0,#15171b 72%)}.canvas-wrap{position:relative;box-shadow:0 12px 55px #0008;line-height:0;touch-action:none;max-width:calc(100% - 44px);max-height:calc(100% - 38px);aspect-ratio:16/9}canvas{width:100%;height:100%;display:block;cursor:default}.stage-foot{height:40px;padding:0 12px;border-top:1px solid var(--line);display:flex;align-items:center;gap:8px;background:#191c20}.tools{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;background:#1e2128e8;gap:3px;padding:4px;border:1px solid #ffffff17;border-radius:9px;z-index:2;backdrop-filter:blur(8px)}.tools button{width:32px;height:32px;padding:0;font-size:17px}.landmark{position:absolute;right:13px;top:13px;color:#afb5c0;background:#16191ee0;border:1px solid #ffffff12;padding:5px 9px;border-radius:5px;font-size:11px}.property{padding:0 12px 14px;border-bottom:1px solid var(--line)}.property h3{margin:0;padding:16px 0 12px;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#aab0bc}.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}.field{display:flex;flex-direction:column;gap:5px;font-size:11px;color:var(--muted)}input[type=number],input[type=text],select{min-width:0;outline:none;background:#111419;border:1px solid #343943;border-radius:5px;padding:7px 8px;width:100%;color:#e1e4eb}input:focus,select:focus{border-color:var(--accent)}input[type=color]{height:32px;width:100%;border:1px solid var(--line);background:#111419;border-radius:4px;padding:3px;cursor:pointer}input[type=range]{width:100%;accent-color:var(--accent)}.full{grid-column:1/-1}.wide{width:100%;margin-top:8px}.timeline{display:flex;flex-direction:column;background:var(--panel);border-top:1px solid var(--line);overflow:hidden}.timeline-top{height:43px;display:flex;gap:7px;align-items:center;padding:0 12px;border-bottom:1px solid var(--line)}.timeline-top strong{margin-right:12px}.timeline-top button{padding:6px 8px}.timeline-scroll{overflow:auto;flex:1;position:relative}.timeline-grid{display:grid;grid-template-columns:235px minmax(720px,1fr);min-width:955px;position:relative}.t-label{height:32px;display:flex;align-items:center;padding:0 12px;gap:9px;border-right:1px solid var(--line);border-bottom:1px solid #ffffff09;color:#c1c6d0;white-space:nowrap;overflow:hidden;position:sticky;left:0;z-index:3;background:#1b1e23;cursor:pointer}.t-label.sel{background:#2b3629;color:var(--accent)}.ruler{position:relative;height:32px;cursor:ew-resize;background:#13161a;border-bottom:1px solid var(--line);overflow:hidden}.tick{position:absolute;top:0;height:100%;border-left:1px solid #454a54;padding:5px 0 0 5px;font-size:10px;color:#a6adb9}.track{position:relative;height:32px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(8.333% - 1px),#ffffff0d calc(8.333% - 1px),#ffffff0d 8.333%);border-bottom:1px solid #ffffff09;cursor:crosshair}.track.sel{background-color:#b4ed7808}.bar{position:absolute;inset:7px 2px;background:#8ba8ff25;border:1px solid #8ba8ff39;border-radius:3px}.track.sel .bar{background:#b4ed7826;border-color:#b4ed784b}.diamond{position:absolute;width:10px;height:10px;top:11px;transform:translateX(-50%) rotate(45deg);background:#a7bacd;border:1px solid #111;border-radius:2px;cursor:pointer;z-index:2}.diamond.selected{background:var(--accent);box-shadow:0 0 8px #b4ed7855}.cursor{position:absolute;width:1px;background:var(--accent);top:0;bottom:0;pointer-events:none;z-index:4}.cursor:before{content:"";position:absolute;top:0;left:-4px;width:9px;height:9px;background:var(--accent);clip-path:polygon(0 0,100% 0,100% 55%,50% 100%,0 55%)}.footer{background:#17191d;border-top:1px solid var(--line);display:flex;align-items:center;padding:0 11px;font-size:10px;color:#9da4b0;gap:12px}.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block;margin-right:5px}.toast{position:fixed;bottom:42px;left:50%;transform:translateX(-50%);background:#303a2c;border:1px solid #7ba64c;color:#e5f7d8;padding:10px 18px;border-radius:8px;z-index:10;box-shadow:0 8px 30px #0006;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}.hidden{display:none!important}.smallselect{width:auto;padding:5px 7px;font-size:11px}.help{font-size:11px;line-height:1.6;color:var(--muted);padding:12px}.kbd{font-size:10px;border:1px solid #3c424c;border-radius:4px;padding:2px 4px;color:#b1b8c5}dialog{border:1px solid #41464e;background:#21252c;color:var(--text);border-radius:12px;width:min(410px,90vw);padding:20px;box-shadow:0 20px 70px #0009}dialog::backdrop{background:#0009}dialog h2{margin:0 0 16px;font-size:18px}dialog p{color:var(--muted);line-height:1.6}dialog .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}@media(max-width:900px){.workspace{grid-template-columns:175px minmax(0,1fr) 205px}.timeline-grid{grid-template-columns:175px minmax(650px,1fr);min-width:825px}.top{gap:4px;padding:0 7px}.top .optional{display:inline-flex}.brand{font-size:13px}.project{max-width:120px}.tools{left:5px}.canvas-wrap{max-width:calc(100% - 16px)}}@media(max-width:650px){body{overflow:auto}.app{min-width:650px;min-height:680px}.workspace{grid-template-columns:150px minmax(0,1fr) 170px}.timeline-grid{grid-template-columns:150px minmax(650px,1fr);min-width:800px}.asset-grid{padding:0 6px;gap:4px}.fields{gap:5px}.stage-head .hide-sm{display:none}}
 
@@ -239,9 +239,195 @@ License-Reference: /usr/share/common-licenses/GPL-3
 @media(max-width:850px){.v19-studio-grid{grid-template-columns:1fr 1fr}.v19-right{grid-column:1/-1;border-top:1px solid #283342}.v19-model-toolbar{grid-template-columns:1fr 1fr}.v19-queue{max-height:32dvh}}
 @media(max-width:560px){.v19-studio-grid{grid-template-columns:1fr}.v19-left,.v19-center{border-right:0;border-bottom:1px solid #283342}.v19-queue{max-height:22dvh}.voice19 .v19-head{padding:12px 16px}.v19-model-toolbar{grid-template-columns:1fr}.v19-script{font-size:16px}.v19-footer{padding:8px}.v19-right{grid-column:auto}}
 #kSaveState21{font-size:11px;color:#aab8ca;white-space:nowrap}#kSaveState21[data-state=saved]{color:#a7e8ba}#kSaveState21[data-state=error]{color:#ffb5a3}#kSaveState21[data-state=saving]{color:#f5d28a}#kRestoreGate21{position:fixed;inset:0;z-index:99999;background:#111720ed;display:grid;place-items:center;color:#e5e9f2;font:600 16px system-ui}#kRestoreGate21[hidden]{display:none}
+</style><style>/* V22 studio shell: desktop docked panels; touch-sized, non-overlapping mobile drawers. */
+#studio3d{--k-ac:#8cddcb;--k-border:#2c3542;--k-panel:#171e28;--k-bg:#10151d;--k-muted:#93a1b3;--k-fg:#e9eef5;--k-selected:#203b3d;--timeline-height:clamp(170px,27dvh,315px);display:grid;grid-template-rows:58px minmax(0,1fr) var(--timeline-height) 29px;grid-template-columns:minmax(0,1fr);height:100%;height:100dvh;width:100%;min-width:0;background:var(--k-bg);font:13px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow:hidden;color:var(--k-fg)}
+#studio3d button{border:1px solid #34404f;border-radius:7px;background:#232c38;color:#d9e3ee;min-height:32px;padding:5px 10px;font-weight:550;line-height:1.2;transition:background .12s,border-color .12s;max-width:100%}
+#studio3d button:hover{background:#303e4d;border-color:#516273}#studio3d button:focus-visible,#studio3d select:focus-visible,#studio3d input:focus-visible{outline:2px solid #8cddcb;outline-offset:2px}#studio3d button.kactive,#studio3d .kprimary{background:#8cddcb;border-color:#8cddcb;color:#102923;font-weight:700}#studio3d .ksecondary22{background:transparent;border-color:transparent;color:#9eafbf}
+#studio3d input,#studio3d select,#studio3d textarea{border-radius:7px;background:#101721;border-color:#344252;color:#e3eaf3;min-height:32px}#studio3d input[type=range]{accent-color:#8cddcb;min-height:24px}#studio3d input[type=checkbox]{width:auto;min-height:0;accent-color:#8cddcb}
+#studio3d .khead{height:58px;min-height:0;max-height:none;display:flex;flex-wrap:nowrap;overflow:visible;gap:12px;padding:0 15px;background:#1a222e;border:0;border-bottom:1px solid #34404d;position:relative;z-index:20}
+#studio3d .kbrand{display:flex;align-items:center;gap:8px;letter-spacing:1.2px;font-size:16px;margin:0;font-weight:800;flex:none}#studio3d .kbrand span{display:grid;place-items:center;background:#284943;border:1px solid #487e71;color:#8cddcb;width:29px;height:29px;border-radius:8px;font-size:20px}#studio3d .kbrand b{font-size:10px;color:#8d9bab;font-weight:600;letter-spacing:0}
+#studio3d .kproject22{display:flex;min-width:100px;max-width:265px;flex:1;align-items:center;gap:8px;border-left:1px solid #34404d;padding-left:12px}#studio3d #kProject{background:transparent;border-color:transparent;max-width:none;min-width:0;width:100%;font-size:13px;font-weight:650;text-overflow:ellipsis}#studio3d .khead .kmodetabs{display:flex;flex:none;gap:3px;padding:3px;background:#111720;border:1px solid #2e3946;border-radius:9px}#studio3d .khead .kmodetabs button{background:transparent;border:0}#studio3d .khead .kmodetabs .kactive{background:#3a525c;color:#e9f8f6}
+#studio3d .khead-actions22{display:flex;gap:7px;align-items:center;flex:none}#studio3d .kmenu22{position:absolute;right:14px;top:calc(100% + 6px);width:min(540px,calc(100vw - 22px));max-height:calc(100dvh - 82px);overflow:auto;background:#18222e;border:1px solid #425361;border-radius:14px;padding:16px;box-shadow:0 16px 55px #000b;z-index:55}#studio3d .kmenu22[hidden]{display:none}#studio3d .kmenu-groups22{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#studio3d .kmenu-group22{display:flex;flex-direction:column;gap:5px;min-width:0}#studio3d .kmenu-group22 h3{margin:0 0 4px;color:#9eafbf;text-transform:none;font-size:12px;letter-spacing:0}#studio3d .kmenu-group22 button{justify-content:flex-start;white-space:normal;text-align:left;background:#202c3a;border-color:#334251}
+#studio3d .kbody{min-width:0;min-height:0;grid-template-columns:minmax(185px, min(18vw,265px)) minmax(0,1fr) minmax(235px,min(23vw,340px));position:relative;overflow:hidden}
+#studio3d .kside{min-width:0;background:#171e28;padding:0;border-right:1px solid #303c4a;display:flex;flex-direction:column;overflow:hidden;visibility:visible}
+#studio3d .kside:last-child{border-right:0;border-left:1px solid #303c4a}
+#studio3d .kpanel-head22{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 12px 10px;border-bottom:1px solid #303c4a;background:#202937;flex:none}
+#studio3d .kpanel-head22 strong{font-size:14px;font-weight:700;letter-spacing:.1px}
+#studio3d .kpanel-content22{flex:1;overflow:auto;min-height:0;min-width:0;padding:4px 11px 12px;overscroll-behavior:contain}
+#studio3d .kpanel-search22{padding:9px 10px 0;flex:none}#studio3d .kpanel-search22 input{width:100%;font-size:12px}
+#studio3d .ksection{border-bottom:1px solid #2b3643;padding:11px 0}#studio3d .ksection h3{color:#92a9bd;font-size:11px;font-weight:750;letter-spacing:.7px;margin:0 0 9px}#studio3d .kitem{min-height:34px;background:#202a36;border-color:#2d3a47;gap:5px;padding:6px 9px}#studio3d .kitem.sel{background:#263e44;border-color:#7ccbb8;color:#d6f7ed}#studio3d .kbadge{border:1px solid #354454;background:#1e2834;max-width:100%;border-radius:5px;font-size:10px;color:#9fadbf;padding:3px 6px}#studio3d .kgrid{grid-template-columns:repeat(2,minmax(0,1fr))}#studio3d .kgrid>*{min-width:0;white-space:normal}#studio3d .krow{gap:5px}#studio3d .krow>*{min-width:0;white-space:normal}#studio3d .kfield{color:#aab8c7;font-size:12px;margin:5px 0}
+#studio3d .kviewport{background:#0b1119;padding:0;min-width:0;min-height:0}
+#studio3d .kviewbar{height:43px;min-height:43px;display:flex;overflow-x:auto;background:#1b2431;border-bottom:1px solid #303c4a;gap:5px;padding:5px 9px;scrollbar-width:none}
+#studio3d .kviewbar .kmodetabs{display:flex;gap:3px;flex:none}
+#studio3d .kviewbar button,#studio3d .kstagetools button{min-height:30px;font-size:12px;padding:5px 9px;border-color:#34404d}#studio3d .kstagetools{background:#151e29;min-height:37px;padding:4px 9px;scrollbar-width:none}
+#studio3d .kstagetools .krow{width:max-content;margin:0}#studio3d .kstagetools .krow>*{flex:0 0 auto;white-space:nowrap}#studio3d .kcanvaswrap{background:radial-gradient(ellipse at 50% 40%,#202c3a,#0c131d);border:0}
+#studio3d .kmo{background:#0c141bcc;border:1px solid #ffffff15;padding:6px 9px;border-radius:6px;max-width:calc(100% - 24px);font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#studio3d .kviewhint{font-size:11px;max-width:calc(100% - 96px);border:1px solid #ffffff12;background:#0b111ac9;color:#b8c5d5}
+#studio3d .kzoom22{position:absolute;right:10px;bottom:10px;display:flex;gap:4px;z-index:4}#studio3d .kzoom22 button{width:35px;height:35px;padding:0;border-radius:7px;background:#172332df;border-color:#415464;font-size:17px}
+#studio3d .ktimeline{position:relative;overflow:hidden;background:#171e28;border-top:1px solid #3a4857;min-width:0}
+#studio3d .ktimeline-head22{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 10px;border-bottom:1px solid #303c4a;background:#202937;flex:none;min-height:34px}
+#studio3d .ktimeline-head22 strong{font-size:12px;color:#dbe5ed}#studio3d .ktimeline-head22 .krow{margin:0;flex-wrap:nowrap}#studio3d .ktimeline-head22 button{min-height:25px;padding:4px 8px;font-size:11px}
+#studio3d .ktransport{background:#1b2430;border-color:#2f3c49;min-height:37px;flex:0 0 auto;gap:5px;overflow-x:auto;scrollbar-width:none;padding:4px 9px}
+#studio3d .ktransport button{min-height:29px;flex:none;padding:4px 8px}#studio3d .ktransport select{width:auto;min-width:112px;max-width:178px;min-height:29px;font-size:12px}#studio3d .ktransport input[type=range]{min-width:95px}
+#studio3d .kshots{flex:0 0 50px;gap:6px;background:#141d28;padding:5px 9px;min-width:0;overflow:auto;align-items:stretch}
+#studio3d .kshots>button{height:auto;max-width:205px;min-width:105px;border:1px solid #42515f;text-align:left;justify-content:flex-start;font-size:11px;background:#25323f;padding:5px 9px;white-space:nowrap}#studio3d .kshots>button.kactive{background:#294b4e;border-color:#8cddcb;color:#e3fff8}
+#studio3d .kttracks{padding:6px 10px;scrollbar-width:thin}#studio3d .ktrack{grid-template-columns:minmax(96px,135px) minmax(180px,1fr);height:32px;min-width:0}#studio3d .krail{height:25px;background:repeating-linear-gradient(90deg,#202c39 0,#202c39 calc(10% - 1px),#354657 calc(10% - 1px),#354657 10%);border-radius:5px}#studio3d .kclip{background:#426f91;border:1px solid #6b9dbc;border-radius:4px}#studio3d .kclip.voice{background:#795c9a;border-color:#a88ace}#studio3d .kplayhead{background:#ffd293}
+#studio3d .kstatus{padding:0 10px;background:#151e27;gap:8px;border-top:1px solid #354351;min-width:0}#studio3d .kstatus strong{color:#8cddcb}#studio3d #kSaveLocal21{min-height:23px;font-size:10px;padding:3px 7px}#studio3d #kSaveState21{max-width:250px;overflow:hidden;text-overflow:ellipsis}
+#studio3d .kmobile22,#studio3d .kdrawer-close22,#studio3d .kbackdrop22{display:none}
+#studio3d.hideLeft .kbody{grid-template-columns:0 minmax(0,1fr) minmax(235px,min(23vw,340px))}#studio3d.hideRight .kbody{grid-template-columns:minmax(185px,min(18vw,265px)) minmax(0,1fr) 0}
+#studio3d.hideLeft.hideRight .kbody,#studio3d.watch .kbody{grid-template-columns:0 minmax(0,1fr) 0}
+#studio3d.hideLeft #kLeft,#studio3d.hideRight #kRight,#studio3d.watch .kside{visibility:hidden}
+#studio3d.timelineFold22{grid-template-rows:58px minmax(0,1fr) auto 29px}
+#studio3d.timelineFold22 .kshots,#studio3d.timelineFold22 .kttracks,#studio3d.timelineFold22 .ktransport.scene-transport22{display:none}
+#studio3d.watch{grid-template-rows:58px minmax(0,1fr) auto 29px}#studio3d.watch .ktimeline-head22,#studio3d.watch .kzoom22{display:none}
+#studio3d.watch .ktransport:first-child{display:none}#studio3d.watch .ktransport.episode-transport22{display:flex}
+#studio3d.watch .kcanvaswrap{background:#070b10}
+#studio3d .khead .kspacer{display:block;flex:1;min-width:0}
+@media(min-width:1051px){#studio3d .khead .kbrand b{display:inline}#studio3d .ktimeline .ktransport{overflow-x:auto}}
+@media(max-width:1050px){
+ #studio3d{grid-template-rows:54px minmax(0,1fr) clamp(160px,24dvh,240px) 25px 57px}
+ #studio3d .khead{height:54px;padding:0 10px;gap:6px}#studio3d .kbrand{font-size:14px;gap:5px}#studio3d .kbrand b{display:none}#studio3d .kproject22{padding-left:6px;min-width:0;max-width:none}#studio3d .khead .kspacer{display:none}#studio3d .khead .kmodetabs{padding:2px}#studio3d .khead .kmodetabs button{padding:6px 8px;min-height:32px;font-size:11px}
+ #studio3d .khead-actions22{gap:4px}#studio3d .khead-actions22 .desk22{display:none}#studio3d .khead-actions22 button{min-height:36px;padding:6px 9px}
+ #studio3d .kbody,#studio3d.hideLeft .kbody,#studio3d.hideRight .kbody,#studio3d.hideLeft.hideRight .kbody,#studio3d.showLeft .kbody,#studio3d.showRight .kbody{display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden}
+ #studio3d .kviewport{grid-column:1;grid-row:1}
+ #studio3d .kside,#studio3d.hideLeft #kLeft,#studio3d.hideRight #kRight{position:absolute;inset:0 auto 0 0;width:min(365px,88%);visibility:hidden;transform:translateX(-104%);z-index:16;box-shadow:10px 0 35px #0009;border:1px solid #354857;padding:0;transition:transform .18s ease,visibility .18s}
+ #studio3d #kRight{left:auto;right:0;transform:translateX(104%)}
+ #studio3d.showLeft #kLeft,#studio3d.showRight #kRight{visibility:visible;transform:translateX(0);padding:0}
+ #studio3d .kbackdrop22{position:absolute;inset:0;background:#0007;z-index:15;display:none}#studio3d.showLeft .kbackdrop22,#studio3d.showRight .kbackdrop22{display:block}
+ #studio3d .kdrawer-close22{display:inline-flex;min-width:37px;min-height:36px}#studio3d .kpanel-content22{padding:6px 12px 14px}
+ #studio3d .kpanel-content22 button,#studio3d .kpanel-content22 input,#studio3d .kpanel-content22 select{min-height:40px;font-size:13px}
+ #studio3d .kmobile22{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;gap:2px;padding:4px 5px max(4px,env(safe-area-inset-bottom));border-top:1px solid #34404d;background:#18222e}
+ #studio3d .kmobile22 button{display:flex;flex-direction:column;gap:2px;min-height:44px;background:transparent;border-color:transparent;padding:3px 0;font-size:10px;min-width:0;color:#aabac9}#studio3d .kmobile22 button span{font-size:18px;line-height:20px;color:#d4e4f0}#studio3d .kmobile22 button.kactive{background:#27414a;color:#a8e8d9;border-color:#3e6370}#studio3d .kmobile22 button.kactive span{color:#a8e8d9}
+ #studio3d .kviewbar,#studio3d .kstagetools{min-height:40px;padding:4px 7px}#studio3d .kviewbar button,#studio3d .kstagetools button{min-height:34px;padding:5px 10px}
+ #studio3d .kviewhint{display:none}#studio3d .kzoom22 button{height:40px;width:40px}
+ #studio3d .kstatus{font-size:10px;padding:0 6px;gap:6px}#studio3d .kstatus>span:last-child,#studio3d #kSaveLocal21{display:none}#studio3d #kStatus{flex:1}#studio3d #kSaveState21{max-width:125px}
+ #studio3d .ktransport{min-height:41px;padding:4px 7px}#studio3d .ktransport button{min-height:34px}#studio3d .ktransport select{min-height:34px}
+ #studio3d .kshots{flex-basis:45px}#studio3d .kshots>button{min-height:34px;min-width:110px}
+ #studio3d .ktimeline-head22{min-height:30px;padding:3px 7px}
+ #studio3d.timelineFold22{grid-template-rows:54px minmax(0,1fr) auto 25px 57px}
+ #studio3d.watch{grid-template-rows:54px minmax(0,1fr) auto 25px 57px}
+ #studio3d.watch .kside,#studio3d.watch .kbackdrop22{display:none!important}
+ #studio3d.watch .kbody{grid-template-columns:minmax(0,1fr)}
+ #studio3d .kmenu22{position:fixed;top:60px;right:8px;left:auto;max-height:calc(100dvh - 130px)}
+ #studio3d .kmenu-group22 button{min-height:42px}
+}
+@media(max-width:560px){
+ #studio3d{grid-template-rows:54px minmax(0,1fr) clamp(145px,23dvh,205px) 24px 57px}
+ #studio3d .khead .kmodetabs{display:none}#studio3d .khead-actions22 #kExport{display:none}#studio3d .khead-actions22 #kSave{font-size:11px}#studio3d .khead-actions22 #kMenuToggle22{min-width:42px;font-size:18px}
+ #studio3d .khead .kbrand{font-size:13px}#studio3d .khead-actions22{margin-left:auto}#studio3d .kproject22{flex:1}
+ #studio3d .kmenu22{width:calc(100vw - 16px);padding:12px}#studio3d .kmenu-groups22{gap:10px}
+ #studio3d .kviewbar{height:40px}#studio3d .ktransport{white-space:nowrap}
+ #studio3d .episode-transport22 #kDirectorStatus,#studio3d .episode-transport22 #kFilmCount,#studio3d .scene-transport22 #kFrameLabel{display:none}
+ #studio3d .ktransport #kFilmClock,#studio3d .ktransport #kClock{font-size:11px;min-width:65px!important}
+ #studio3d .ktransport #kFilmScrub,#studio3d .ktransport #kScrub{min-width:100px}
+ #studio3d .ktransport #kFilmHome,#studio3d .ktransport #kFilmEnd{display:none}
+ #studio3d .ktimeline .scene-transport22{display:none}#studio3d.timelineTracks22 .scene-transport22{display:flex}#studio3d.timelineTracks22 .episode-transport22{display:none}
+ #studio3d .kttracks{display:none}#studio3d.timelineTracks22 .kttracks{display:block}#studio3d.timelineTracks22 .kshots{display:none}
+ #studio3d .ktrack{grid-template-columns:92px minmax(170px,1fr)}
+ #studio3d .kzoom22{bottom:8px;right:8px}
+ #studio3d .ksection h3{font-size:12px}
+}
+@media(max-height:520px) and (max-width:1050px){#studio3d{grid-template-rows:48px minmax(0,1fr) 108px 23px 49px}#studio3d .khead{height:48px}#studio3d .kmobile22{padding:2px}#studio3d .kviewbar,#studio3d .kstagetools{min-height:33px}#studio3d .kviewbar button,#studio3d .kstagetools button{min-height:28px}#studio3d.timelineFold22,#studio3d.watch{grid-template-rows:48px minmax(0,1fr) auto 23px 49px}}
+/* Dialogs use bounded internal scrolling instead of overflowing offscreen. */
+dialog{max-width:calc(100vw - 22px);max-height:calc(100dvh - 22px);overflow:auto;overscroll-behavior:contain;border-radius:13px;background:#18222e;color:#e9eef5;border:1px solid #435260;box-shadow:0 18px 70px #0009}
+dialog .actions,dialog .krow{flex-wrap:wrap;min-width:0}dialog select,dialog input,dialog textarea{max-width:100%;min-width:0}dialog button{white-space:normal}dialog .v19-body{max-height:calc(92dvh - 86px)}
+@media(max-width:650px){dialog.k16-dialog:not(.voice19){width:calc(100vw - 18px);padding:14px}dialog .k16-turn,dialog .k16-line{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}dialog .actions button,dialog .krow button{min-height:40px}.voice19{max-height:94dvh!important;width:calc(100vw - 14px)!important;display:flex;flex-direction:column}.voice19:not([open]){display:none}.voice19 .v19-studio-grid{grid-template-columns:minmax(0,1fr)!important;min-height:0;max-height:none;overflow:auto;flex:1 1 auto}.voice19 .v19-footer{flex:none;padding:6px}.voice19 .v19-footer .v19-actions{gap:4px}.voice19 .v19-footer button{font-size:11px;min-height:35px;padding:5px 8px}.voice19 .v19-head{padding:10px 12px;flex:none}.voice19 .v19-left,.voice19 .v19-center,.voice19 .v19-right{padding:12px}.voice19 .v19-queue{max-height:25dvh}.voice19 .v19-body{max-height:none;flex:1 1 auto;min-height:0;overflow:auto}.voice19 .v19-model-toolbar{grid-template-columns:minmax(0,1fr)!important}.voice19 .v19-header{min-width:0}#kArtPanel{top:60px;right:8px;width:min(380px,calc(100vw - 16px));max-height:calc(100dvh - 134px);padding:12px}#kArtPanel label{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 36px}}
+/* Legacy 2D editor retains all controls without its previous 830px minimum page width. */
+@media(max-width:760px){.app{min-width:0!important;width:100%;height:100dvh;grid-template-rows:auto 52px minmax(0,1fr) 145px 24px}.app .top{overflow-x:auto;white-space:nowrap;gap:5px;max-height:52px}.app .top>*{flex:none}.workspace{min-width:0;grid-template-columns:minmax(0,1fr)}.workspace>aside{display:none}.workspace .stage{min-width:0}.app .timeline-grid{min-width:0;grid-template-columns:110px minmax(300px,1fr)}.app .timeline-top{overflow-x:auto;white-space:nowrap}.app .timeline{overflow:auto}}
+@media(prefers-reduced-motion:reduce){#studio3d *,#studio3d *::before,#studio3d *::after{transition:none!important}}
+
+.legacy-drawer22{display:none!important}@media(max-width:760px){.legacy-drawer22{display:inline-flex!important;min-height:36px}.workspace{position:relative}.workspace>aside.panel{position:absolute;inset:0 auto 0 0;width:min(330px,90%);display:none;z-index:10;overflow:auto;box-shadow:0 10px 28px #0009}.workspace>aside.panel.right{left:auto;right:0}.app.legacyLeft22 .workspace>aside.panel.left,.app.legacyRight22 .workspace>aside.panel.right{display:block}.app .stage{grid-column:1;grid-row:1}}
+</style><style>
+#studio3d.watch .scene-transport22{display:none!important}
+#studio3d.timelineTracks22:not(.timelineFold22):not(.watch) .kshots{display:none}
+#studio3d.timelineShotsOnly22:not(.timelineFold22):not(.watch) .kttracks{display:none}
+#studio3d.timelineShotsOnly22:not(.timelineFold22):not(.watch){grid-template-rows:58px minmax(0,1fr) auto 29px}
+@media(max-width:1050px){
+ #studio3d{grid-template-rows:54px minmax(0,1fr) clamp(160px,24dvh,240px) 25px calc(57px + env(safe-area-inset-bottom))}
+ #studio3d.timelineFold22,#studio3d.timelineShotsOnly22:not(.watch),#studio3d.watch{grid-template-rows:54px minmax(0,1fr) auto 25px calc(57px + env(safe-area-inset-bottom))}
+ #studio3d .kmobile22{padding-bottom:calc(4px + env(safe-area-inset-bottom))}
+}
+@media(max-width:560px){#studio3d{grid-template-rows:54px minmax(0,1fr) clamp(145px,23dvh,205px) 24px calc(57px + env(safe-area-inset-bottom))}#studio3d.timelineFold22,#studio3d.timelineShotsOnly22:not(.watch),#studio3d.watch{grid-template-rows:54px minmax(0,1fr) auto 24px calc(57px + env(safe-area-inset-bottom))}}
+@media(max-height:520px) and (max-width:1050px){#studio3d{grid-template-rows:48px minmax(0,1fr) 108px 23px calc(49px + env(safe-area-inset-bottom))}#studio3d.timelineFold22,#studio3d.timelineShotsOnly22:not(.watch),#studio3d.watch{grid-template-rows:48px minmax(0,1fr) auto 23px calc(49px + env(safe-area-inset-bottom))}}
+</style><style>#studio3d #kRight{border-left:1px solid #303c4a;border-right:0}@media(max-width:560px){#studio3d .ktransport #kFilmScrub,#studio3d .ktransport #kScrub{flex:0 0 max(112px,calc(100vw - 202px))!important;width:max(112px,calc(100vw - 202px))!important}#studio3d .ktransport #kPlayFilm,#studio3d .ktransport #kPlay{min-width:76px}} </style>
+<style>/* V23: viewport framing and responsive controls */
+#studio3d .kpanel-content22 .krow {flex-wrap:wrap}
+#studio3d .kpanel-content22 .krow>button {flex:1 1 88px;min-width:0;white-space:normal;overflow-wrap:anywhere}
+#studio3d .kpanel-content22 .kgrid>button{overflow-wrap:anywhere}
+#studio3d .kitem>span:first-child{min-width:0;overflow-wrap:anywhere;unicode-bidi:plaintext}
+#studio3d .kviewbar{height:auto;min-height:44px;overflow:visible;position:relative;z-index:5;align-items:center;justify-content:space-between}
+#studio3d .kviewbar .kmodetabs{min-width:0;flex:0 1 auto}
+#studio3d .kview-actions23{display:flex;gap:5px;align-items:center;min-width:0}
+#studio3d .kstagetools{display:flex;gap:5px;align-items:center;overflow:visible;position:relative;z-index:4}
+#studio3d .ktools-main23{display:flex;flex:1 1 auto;min-width:0;gap:5px;align-items:center}
+#studio3d .ktools-main23>button{flex:0 1 auto;min-width:0;white-space:nowrap}
+#studio3d .kpop23{position:relative;flex:none}
+#studio3d .kpop23 summary{cursor:pointer;list-style:none;border:1px solid #34404f;border-radius:7px;background:#232c38;color:#d9e3ee;padding:7px 9px;font-weight:600;white-space:nowrap;font-size:12px}
+#studio3d .kpop23 summary::-webkit-details-marker{display:none}
+#studio3d .kpop23[open] summary{border-color:#8cddcb}
+#studio3d .kpopbody23{position:absolute;top:calc(100% + 6px);right:0;width:min(250px,calc(100vw - 20px));background:#18212c;border:1px solid #465465;padding:9px;border-radius:10px;box-shadow:0 12px 30px #0008;z-index:40}
+#studio3d .kpreviewlabel23{display:grid;gap:5px;margin-bottom:8px;font-size:11px;color:#aab8ca}
+#studio3d .kpreviewlabel23 select{width:100%;font-size:13px}
+#studio3d .kcanvaswrap{background:#080d14}
+#studio3d .kcanvaswrap canvas{position:absolute!important;inset:auto!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%);object-fit:fill!important;max-width:100%;max-height:100%}
+#studio3d .kshots>button{overflow:hidden;text-overflow:ellipsis;unicode-bidi:plaintext}
+#studio3d .kshots .krow{display:flex;flex:none;width:auto;flex-wrap:nowrap}
+#studio3d .ktransport{gap:7px;min-width:0}
+#studio3d .ktransport input[type=range]{flex:1 1 0!important;min-width:48px!important;width:0!important}
+#studio3d:not(.timelineTracks22):not(.watch) .scene-transport22,#studio3d:not(.timelineTracks22) .kttracks{display:none}
+#studio3d.timelineTracks22:not(.watch) .episode-transport22{display:none}
+#studio3d:not(.timelineTracks22){grid-template-rows:58px minmax(0,1fr) auto 29px}
+#studio3d .ktransport #kFilmClock{min-width:0!important;white-space:nowrap}
+#studio3d .kstatus{min-width:0;overflow:hidden}
+#studio3d .kstatus #kStatus,#studio3d .kstatus #kSaveState21{overflow:hidden;text-overflow:ellipsis;min-width:0}
+#studio3d.watch .kviewbar,#studio3d.watch .kstagetools{display:none}
+@media(min-width:1051px){#studio3d .kwatch23{display:none}}
+@media(max-width:1050px){
+#studio3d:not(.timelineTracks22){grid-template-rows:54px minmax(0,1fr) auto 24px calc(57px + env(safe-area-inset-bottom))}
+#studio3d.timelineTracks22{grid-template-rows:54px minmax(0,1fr) clamp(130px,24dvh,230px) 24px calc(57px + env(safe-area-inset-bottom))}
+#studio3d.timelineFold22,#studio3d.watch{grid-template-rows:54px minmax(0,1fr) auto 24px calc(57px + env(safe-area-inset-bottom))}
+#studio3d .kviewbar{padding:5px 6px;gap:4px;flex-wrap:wrap}
+#studio3d .kviewbar .kmodetabs{flex:1 1 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+#studio3d .kviewbar .kmodetabs button{padding:5px 4px;min-width:0;font-size:12px}
+#studio3d .kview-actions23{flex:none}
+#studio3d .kview-actions23>button,#studio3d .kpop23 summary{padding:7px 6px;font-size:11px}
+#studio3d .kstagetools{padding:4px 6px;gap:4px}
+#studio3d .ktools-main23{gap:3px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+#studio3d .ktools-main23>button{font-size:11px;padding:4px 2px;white-space:normal;overflow-wrap:anywhere;min-height:36px}
+#studio3d .ktransport{overflow:hidden;flex-wrap:nowrap}
+#studio3d .episode-transport22 #kFilmHome,#studio3d .episode-transport22 #kFilmEnd,#studio3d .episode-transport22 #kDirectorStatus,#studio3d .episode-transport22 #kFilmCount{display:none}
+#studio3d .scene-transport22 #kFrameLabel,#studio3d .scene-transport22 #kAutoKey,#studio3d .scene-transport22 #kAddShot,#studio3d .scene-transport22 #kDupShot,#studio3d .scene-transport22 #kDelShot{display:none}
+#studio3d .kviewhint{display:none}
+#studio3d #kMo{font-size:10px;top:30px!important}
+#studio3d .kshots{flex-basis:44px}
+}
+@media(max-width:400px){#studio3d .kview-actions23{flex:1 1 100%;justify-content:space-between}#studio3d .kview-actions23 #kCameraView{flex:1}#studio3d .kviewbar .kmodetabs{flex-basis:100%}}
+@media(max-height:520px) and (max-width:1050px){#studio3d:not(.timelineTracks22),#studio3d.timelineFold22,#studio3d.watch{grid-template-rows:48px minmax(0,1fr) auto 23px calc(49px + env(safe-area-inset-bottom))}#studio3d.timelineTracks22:not(.timelineFold22){grid-template-rows:48px minmax(0,1fr) 108px 23px calc(49px + env(safe-area-inset-bottom))}}
+</style>
+<style>
+#studio3d .klibrary-tabs23{position:sticky;top:0;z-index:2;background:#171e28;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:7px 0}
+#studio3d .klibrary-tabs23 button{padding:5px 3px;font-size:11px;min-width:0}
+#studio3d .kpanel-content22 button[hidden]{display:none!important}
+#studio3d .kshots>button{display:flex;align-items:center;gap:7px;max-width:225px;min-width:130px}
+#studio3d .kshots>button bdi{flex:1;min-width:0;text-overflow:ellipsis;overflow:hidden;font-weight:600;white-space:nowrap}
+#studio3d .kshots>button small{color:inherit;opacity:.72;font-size:10px;flex:none}
+#studio3d .kshot-index23{opacity:.7;flex:none;font-variant-numeric:tabular-nums}
+#studio3d .ktimeline .ktransport #kFilmScrub,#studio3d .ktimeline .ktransport #kScrub{flex:1 1 0!important;width:0!important;min-width:45px!important}
+#studio3d .ktransport #kPlayFilm,#studio3d .ktransport #kPlay{white-space:nowrap}
+#studio3d .kviewport{overflow:hidden;position:relative}
+#studio3d .kpopbody23{max-height:min(350px,60dvh);overflow-y:auto}
+#studio3d .ktools-more23 .kpopbody23{right:0}
+@media(max-width:1050px){#studio3d .ktransport #kFilmClock,#studio3d .ktransport #kClock{min-width:0!important}#studio3d .kshots>button{max-width:185px}#studio3d .ktimeline .ktransport{gap:5px}#studio3d .ktools-main23>button{min-height:40px}}
+@media(max-width:360px){#studio3d .ktransport #kFilmClock{font-size:10px}#studio3d .ktransport #kPlayFilm{font-size:11px;padding:5px}}
+</style><style>
+#studio3d.timelineFold22.timelineTracks22 .episode-transport22{display:flex}
+#studio3d.timelineFold22.timelineTracks22 .scene-transport22{display:none}
+@media(max-height:520px) and (max-width:1050px){
+#studio3d .kpopbody23{position:fixed;top:56px;right:10px;max-height:calc(100dvh - 106px);width:min(270px,calc(100vw - 20px))}
+#studio3d.watch.timelineTracks22{grid-template-rows:48px minmax(0,1fr) auto 23px calc(49px + env(safe-area-inset-bottom))}
+}
 </style></head><body><div id="kRestoreGate21" hidden>Opening locally saved production…</div>
 <div class="app">
-<header class="top"><div class="brand"><div class="logo">◈</div>KOMA<span class="muted mini" style="letter-spacing:0;font-weight:500">STUDIO</span></div><div class="sep"></div><input id="project" class="project" type="text" aria-label="Project name"><div class="push"></div><button id="new" class="optional" title="New project">＋ New</button><button id="open" title="Open project JSON">↗ Open</button><button id="save" title="Download project">↓ Save</button><button id="recover" title="Restore last autosave">↺ Recover</button><button id="diagnostics" title="Run local runtime checks">✓ Check</button><button id="stopMic" hidden title="Stop microphone recording">■ Mic</button><div class="sep"></div><button id="undo" title="Undo">↶</button><button id="redo" title="Redo">↷</button><button id="export" class="primary">Export ↗</button></header>
+<header class="top"><button id="legacyLayers22" class="legacy-drawer22">Layers</button><button id="legacyInspect22" class="legacy-drawer22">Inspector</button><div class="brand"><div class="logo">◈</div>KOMA<span class="muted mini" style="letter-spacing:0;font-weight:500">STUDIO</span></div><div class="sep"></div><input id="project" class="project" type="text" aria-label="Project name"><div class="push"></div><button id="new" class="optional" title="New project">＋ New</button><button id="open" title="Open project JSON">↗ Open</button><button id="save" title="Download project">↓ Save</button><button id="recover" title="Restore last autosave">↺ Recover</button><button id="diagnostics" title="Run local runtime checks">✓ Check</button><button id="stopMic" hidden title="Stop microphone recording">■ Mic</button><div class="sep"></div><button id="undo" title="Undo">↶</button><button id="redo" title="Redo">↷</button><button id="export" class="primary">Export ↗</button></header>
 <div class="shots" id="shots"></div>
 <main class="workspace">
 <aside class="panel left"><div class="section-head">SCENE LAYERS <button id="addLayer" title="Add drawing layer">＋</button></div><div id="layers"></div><div class="subhead">Create</div><div class="asset-grid"><button class="asset" id="makeCharacter"><span class="ico">♙</span>New character</button><button class="asset" id="makeWorld"><span class="ico">△</span>Background presets</button><button class="asset" data-add="prop"><span class="ico">♧</span>New object</button><button class="asset" data-add="drawing"><span class="ico">✎</span>Drawing</button><button class="asset" data-add="shape"><span class="ico">◇</span>Shape</button><button class="asset" data-add="text"><span class="ico">T</span>Text</button><button class="asset" id="import"><span class="ico">▧</span>Import image</button><button class="asset" data-add="particles"><span class="ico">✧</span>Effects</button></div><div class="subhead">Asset workshop</div><div class="asset-grid"><button class="asset" id="makeCustomBG"><span class="ico">▧</span>New background</button><button class="asset" id="openAssetLibrary"><span class="ico">▤</span>Asset library</button></div><div class="subhead">Layer actions</div><div class="controls padded"><button id="up" class="secondary" title="Bring forward">↑</button><button id="down" class="secondary" title="Send backward">↓</button><button id="duplicate" class="secondary" title="Duplicate">▣</button><button id="remove" class="secondary danger" title="Delete">⌫</button></div><div class="help">Choose a layer to edit. Use the character rig to pose joints or add a motion clip.</div></aside>
@@ -256,7 +442,7 @@ License-Reference: /usr/share/common-licenses/GPL-3
 <dialog id="diagDialog"><h2>Runtime diagnostics</h2><div id="diagReport"></div><div class="actions"><button id="diagClose" class="primary">Close</button></div></dialog><dialog id="newDialog"><h2>New production</h2><p>Save your existing project before starting a new one.</p><div class="actions"><button id="cancelNew">Cancel</button><button id="confirmNew" class="primary">Create new</button></div></dialog>
 <div class="toast" id="toast"></div>
 <dialog id="assetStudio"><div class="as-top"><strong>ASSET WORKSHOP</strong><input id="asName" aria-label="Asset name"><button id="asBlank" class="secondary">New blank</button><button id="asTemplate" class="secondary">Editable example</button><span class="spacer"></span><button id="asUndo" class="secondary">↶ Undo</button><button id="asRedo" class="secondary">↷ Redo</button><button id="asSave" class="secondary">Save asset</button><button id="asInsert" class="primary">Save & insert</button><button id="asClose" class="secondary">Close</button></div><div class="as-body"><aside class="as-side"><h3>Draw / edit</h3><div class="as-tools" id="asTools"></div><h3>Artwork layers</h3><div class="as-list" id="asShapes"></div><div class="as-row"><button data-as="up">↑ Layer</button><button data-as="down">↓ Layer</button><button data-as="copy">Duplicate</button><button data-as="delete">Delete</button></div><h3>Saved assets</h3><div class="as-lib" id="asLibrary"></div><button id="asImport" class="secondary wide">Import PNG / JPEG</button><input type="file" id="asFile" accept="image/png,image/jpeg,image/webp" hidden></aside><main class="as-stage"><canvas id="asCanvas" width="800" height="600"></canvas><div class="as-hint" id="asHint"></div><div class="as-preview"><label>Motion preview <select id="asMotion"><option value="rest">Rest / edit</option><option>walk</option><option>run</option><option>jump</option><option>sit</option><option>wave</option><option>talk</option><option>bow</option><option>point</option></select></label><label>Direction <select id="asDirection"><option value="1">Right →</option><option value="-1">← Left</option></select></label><label>Time <input id="asTime" type="range" min="0" max="100" value="30"></label><button id="asPlay" class="secondary">▶</button></div></main><aside class="as-side"><h3>Skeleton / named joints</h3><div class="as-row"><button data-as-tool="joint" class="secondary">＋ Joint</button><button data-as-tool="bone" class="secondary">Edit joints</button><button data-as-tool="origin" class="secondary">Origin</button><button data-as="finishpoly" class="secondary">Close polygon</button></div><div class="as-list" id="asBones"></div><div class="as-row"><button data-as="delbone">Delete joint</button><button data-as="clearpose">Reset preview pose</button></div><div id="asProps"></div><div id="asBoneProps"></div><h3>Asset settings</h3><div id="asSettings"></div></aside></div><div id="asStatus" class="as-status"></div></dialog>
-<div id="studio3d"><header class="khead"><div class="kbrand"><span>◈</span> KOMA <b>v21</b></div><input id="kProject" aria-label="Production name"><div class="kmodetabs"><button data-kmode="lab">Model lab</button><button data-kmode="scene" class="kactive">Scene</button></div><div class="kspacer"></div><button id="kLeftToggle" title="Toggle asset library">◧ Assets</button><button id="kRightToggle" title="Toggle inspector">◨ Inspector</button><button id="kWatch" title="Watch the episode without editor panels">Watch</button><button id="kCaptionLang" title="Subtitle language: Persian / English / Off">CC FA</button><button id="kRenderMode" title="Switch between GPU and software rendering">GPU / CPU</button><button id="kUndo" title="Undo (Ctrl+Z)">↶</button><button id="kRedo" title="Redo (Ctrl+Y)">↷</button><button id="kNew">New</button><button id="kSave" title="Unified 2D+3D project">Save ZIP</button><button id="kOpen">Open ZIP / JSON</button><button id="kDirector16">Dialogue</button><button id="kTTS17">Voice studio</button><button id="kModelHeader18">TTS models</button><button id="kImportOBJ18" title="Import an OBJ mesh in the current scene or model lab">Import OBJ</button><button id="kTopo16">Topology</button><button id="kTransfer" title="Import and export complete production">⇄ Project I/O</button><button id="kRecover" title="Restore locally saved production">↺ Recover</button><button id="kCheck" title="Validation & diagnostics">✓ Check</button><button id="kExport" class="kprimary">Render</button><button id="kLegacy" title="Open the 2D workspace">2D workspace</button><input id="kFile" type="file" accept=".zip,.koma.zip,.json,application/zip,application/json" hidden></header><main class="kbody"><aside id="kLeft" class="kside"></aside><section class="kviewport"><div class="kviewbar"><div class="kmodetabs"><button data-kedit="object">Object</button><button data-kedit="edit">Edit</button><button data-kedit="sculpt">Sculpt</button><button data-kedit="pose">Pose</button></div><span class="ksep"></span><button data-kview="front">Front</button><button data-kview="side">Side</button><button data-kview="back">Back</button><button data-kview="top">Top</button><button data-kview="persp" class="kactive">Persp</button><button data-kview="ortho">Ortho</button><div class="kspacer"></div><button id="kCameraView" title="Look through the active camera">Cam view</button><button id="kGrid" class="kactive">▦ Grid</button><button id="kStyle" title="Art direction — render styles, layers and animation">Art direction</button><button id="kFit">Fit</button></div><div class="kstagetools" id="kStageTools"></div><div class="kcanvaswrap" id="kWrap"><canvas id="kCanvas" width="960" height="600"></canvas><canvas id="kFallback" width="960" height="600" hidden></canvas><canvas id="kOverlay" width="960" height="600"></canvas><span class="kmo" id="kViewLabel">SCENE</span><span class="kmo" id="kMo" style="top:36px"></span><div class="kviewhint" id="kHint">Drag to orbit · Wheel zooms · Shift-drag pans</div></div></section><aside id="kRight" class="kside"></aside></main><section class="ktimeline"><div class="ktransport"><button id="kStart">⏮</button><button id="kPlay" class="kprimary">▶ Play</button><button id="kEnd">⏭</button><strong id="kClock" style="font-variant-numeric:tabular-nums;min-width:90px">00:00.00</strong><input id="kScrub" type="range" min="0" max="1000" value="0" style="flex:1"><span id="kFrameLabel" class="kbadge">f 0</span><button id="kAutoKey" title="Transforms record keys automatically">○ Auto key</button><span class="ksep"></span><button id="kAddShot" title="Add shot">＋ Shot</button><button id="kDupShot" title="Duplicate shot">Dup</button><button id="kDelShot" title="Delete shot">Del</button></div><div class="ktransport" style="border-top:1px solid #384451"><select id="kPreviewCamera17" aria-label="Playback viewpoint" title="Preview only — does not change edits or final render" style="max-width:180px"><option value="director">Director cuts</option><option value="orbit">Free orbit</option></select><button id="kViewCycle17" title="Cycle front, side, rear and overhead views without pausing">View ↻</button><span id="kDirectorStatus" class="kbadge" style="max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">CAM</span><button id="kFilmHome">⏮</button><button id="kPlayFilm" class="kprimary">▶ Play episode</button><button id="kFilmEnd">⏭</button><strong id="kFilmClock" style="min-width:100px">00:00 / 00:00</strong><input id="kFilmScrub" aria-label="Episode playhead" type="range" min="0" max="1" step=".0416667" value="0" style="flex:1"><span id="kFilmCount" class="kbadge"></span><button id="kAudio">Soundtrack</button><button id="kCuts">Camera cuts</button></div><div id="kShots" class="kshots"></div><div id="kTracks" class="kttracks"></div></section><footer class="kstatus"><strong id="kEngine">3D renderer</strong><span id="kStatus">Ready</span><button id="kSaveLocal21" title="Save complete production to browser storage now">Save locally</button><span id="kSaveState21" role="status">Checking recovery…</span><button id="kCancelRender" hidden>Cancel render</button><span class="kspacer"></span><span>KOMA v21 · local recovery</span></footer></div><button id="kReturn" class="primary" hidden style="position:fixed;z-index:499;right:12px;top:62px">Back to 3D studio</button>
+<div id="studio3d"><header class="khead"><div class="kbrand"><span>◈</span>KOMA <b>v23</b></div><div class="kproject22"><input dir="auto" id="kProject" aria-label="Production name"></div><div class="kmodetabs"><button data-kmode="lab">Model lab</button><button data-kmode="scene" class="kactive">Scene</button></div><div class="kspacer"></div><div class="khead-actions22"><button class="desk22" id="kLeftToggle" title="Toggle asset library">◧ Assets</button><button class="desk22" id="kRightToggle" title="Toggle inspector">◨ Inspector</button><button class="desk22" id="kWatch" title="Watch the episode without editor panels">Watch</button><button class="desk22" id="kUndo" title="Undo (Ctrl+Z)">↶</button><button class="desk22" id="kRedo" title="Redo (Ctrl+Y)">↷</button><button id="kSave" title="Unified 2D+3D project">Save ZIP</button><button id="kExport" class="kprimary">Render</button><button id="kMenuToggle22" title="All tools and project actions" aria-expanded="false">☰</button></div><div id="kMenu22" class="kmenu22" hidden><div class="kmenu-groups22"><div class="kmenu-group22"><h3>Production</h3><button id="kNew">New</button><button id="kOpen">Open ZIP / JSON</button><button id="kTransfer" title="Import and export complete production">⇄ Project I/O</button><button id="kRecover" title="Restore locally saved production">↺ Recover</button><button data-command22="kSaveLocal21">Save locally</button><button data-command22="kUndo">Undo</button><button data-command22="kRedo">Redo</button></div><div class="kmenu-group22"><h3>Audio & dialogue</h3><button id="kAudio">Soundtrack</button><button id="kCuts">Camera cuts</button><button id="kDirector16">Dialogue</button><button id="kTTS17">Voice studio</button><button id="kModelHeader18">TTS models</button></div><div class="kmenu-group22"><h3>Model & rendering</h3><button id="kImportOBJ18" title="Import an OBJ mesh in the current scene or model lab">Import OBJ</button><button id="kTopo16">Topology</button><button id="kRenderMode" title="Switch between GPU and software rendering">GPU / CPU</button><button id="kCaptionLang" title="Subtitle language: Persian / English / Off">CC FA</button><button id="kCheck" title="Validation & diagnostics">✓ Check</button><button data-command22="kExport">Render / export</button></div><div class="kmenu-group22"><h3>Timeline & view</h3><button data-command22="kAutoKey">Toggle auto key</button><button data-command22="kAddShot">Add shot</button><button data-command22="kDupShot">Duplicate shot</button><button data-command22="kDelShot">Delete shot</button><button data-command22="kFilmHome">Episode start</button><button data-command22="kFilmEnd">Episode end</button><button data-command22="kViewCycle17">Cycle playback angle</button><button data-command22="kCameraView">Director / orbit</button></div><div class="kmenu-group22"><h3>Workspace</h3><button id="kLegacy" title="Open the 2D workspace">2D workspace</button><button data-kmode="scene">Scene editor</button><button data-kmode="lab">Model lab</button><button data-command22="kWatch">Toggle watch mode</button><label class="kfield">Preview quality<select id="kQuality22"><option value="auto">Auto</option><option value="performance">Performance</option><option value="balanced">Balanced</option><option value="full">Full detail</option></select></label></div></div></div><input id="kFile" type="file" accept=".zip,.koma.zip,.json,application/zip,application/json" hidden></header><main class="kbody"><aside id="kLeft" class="kside"><div class="kpanel-head22"><strong>Scene library</strong><button class="kdrawer-close22" data-close-drawer22 aria-label="Close assets">×</button></div><div class="kpanel-search22"><input id="kSearch22" type="search" placeholder="Find an asset or object" aria-label="Filter assets"></div><div id="kLeftContent22" class="kpanel-content22"></div></aside><section class="kviewport"><div class="kviewbar"><div class="kmodetabs"><button data-kedit="object">Object</button><button data-kedit="edit">Edit</button><button data-kedit="sculpt">Sculpt</button><button data-kedit="pose">Pose</button></div><div class="kview-actions23"><button id="kCameraView" title="Switch between director and free orbit">Director</button><details class="kpop23" id="kViewOptions23"><summary>View ▾</summary><div class="kpopbody23"><label class="kpreviewlabel23">Playback camera<select id="kPreviewCamera17" aria-label="Playback viewpoint"><option value="director">Director cuts</option><option value="orbit">Free orbit</option></select></label><div class="kgrid"><button data-kview="front">Front</button><button data-kview="side">Side</button><button data-kview="back">Back</button><button data-kview="top">Top</button><button data-kview="persp" class="kactive">Persp</button><button data-kview="ortho">Ortho</button><button id="kGrid" class="kactive">▦ Grid</button><button id="kFit">Fit scene</button><button id="kReframe23" title="Modify the current shot camera path, preserving its motion; can be undone">Reframe camera</button><button id="kViewCycle17">Cycle angle</button><button id="kStyle">Art direction</button></div></div></details><button class="kwatch23" data-command22="kWatch" title="Watch episode">▶</button></div></div><div class="kstagetools" id="kStageTools"></div><div class="kcanvaswrap" id="kWrap"><canvas id="kCanvas" width="960" height="600"></canvas><canvas id="kFallback" width="960" height="600" hidden></canvas><canvas id="kOverlay" width="960" height="600"></canvas><span class="kmo" id="kViewLabel">SCENE</span><span class="kmo" id="kMo" style="top:36px"></span><div class="kviewhint" id="kHint">Drag to orbit · Wheel zooms · Shift-drag pans</div><div class="kzoom22"><button id="kZoomOut22" aria-label="Zoom out">−</button><button id="kZoomIn22" aria-label="Zoom in">＋</button></div></div></section><aside id="kRight" class="kside"><div class="kpanel-head22"><strong>Inspector</strong><button class="kdrawer-close22" data-close-drawer22 aria-label="Close inspector">×</button></div><div id="kRightContent22" class="kpanel-content22"></div></aside><div class="kbackdrop22" data-close-drawer22></div></main><section class="ktimeline"><div class="ktimeline-head22"><strong>Timeline</strong><div class="krow"><button id="kTimelineShots22" class="kactive">Shots</button><button id="kTimelineTracks22">Tracks</button><button id="kTimelineToggle22">Collapse</button></div></div><div class="ktransport scene-transport22"><button id="kPlay" class="kprimary">▶ Play</button><strong id="kClock" style="font-variant-numeric:tabular-nums;min-width:90px">00:00.00</strong><input id="kScrub" type="range" min="0" max="1000" value="0" style="flex:1"><button id="kStart">⏮</button><button id="kEnd">⏭</button><span id="kFrameLabel" class="kbadge">f 0</span><button id="kAutoKey" title="Transforms record keys automatically">○ Auto key</button><button id="kAddShot" title="Add shot">＋ Shot</button><button id="kDupShot" title="Duplicate shot">Dup</button><button id="kDelShot" title="Delete shot">Del</button></div><div class="ktransport episode-transport22"><button id="kPlayFilm" class="kprimary">▶ Play episode</button><strong id="kFilmClock" style="min-width:100px">00:00 / 00:00</strong><input id="kFilmScrub" aria-label="Episode playhead" type="range" min="0" max="1" step=".0416667" value="0" style="flex:1"><button id="kFilmHome">⏮</button><button id="kFilmEnd">⏭</button><span id="kDirectorStatus" class="kbadge" style="max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">CAM</span><span id="kFilmCount" class="kbadge"></span></div><div id="kShots" class="kshots"></div><div id="kTracks" class="kttracks"></div></section><footer class="kstatus"><strong id="kEngine">3D renderer</strong><span id="kStatus">Ready</span><button id="kSaveLocal21" title="Save complete production to browser storage now">Save locally</button><span id="kSaveState21" role="status">Checking recovery…</span><button id="kCancelRender" hidden>Cancel render</button><span class="kspacer"></span><span>KOMA v23</span></footer><nav class="kmobile22" aria-label="Workspace"><button data-nav22="stage" class="kactive"><span>▣</span>Stage</button><button data-nav22="assets"><span>◫</span>Assets</button><button data-nav22="inspect"><span>☷</span>Inspector</button><button data-nav22="timeline"><span>≋</span>Timeline</button><button data-nav22="tools"><span>⋯</span>Tools</button></nav></div><button id="kReturn" class="primary" hidden style="position:fixed;z-index:499;right:12px;top:62px">Back to 3D studio</button>
 <dialog id="kNewDialog"><h2>New production</h2><p class="knote">Start empty, or load the demo scene to explore. Unsaved work is lost.</p><div class="actions"><button id="kCloseNew">Cancel</button><button id="kNewDemo" class="secondary">Mountain pass demo</button><button id="kNewEmpty" class="kprimary">Empty production</button></div></dialog>
 <dialog id="kExportDialog"><h2>Render & export</h2><p class="knote">PNG batches use exact frame times. Real-time WebM may skip frames if the renderer falls behind; the audio clock remains authoritative.</p><div class="actions"><button id="kCloseExport">Cancel</button><button id="kPngFrame" class="secondary">PNG frame</button><button id="kPngSeq" class="secondary">PNG sequence ZIP</button><button id="kWebM" class="kprimary">WebM + audio</button><button id="kObj" class="secondary">Scene OBJ</button><button id="kFilmWebM">Episode WebM + audio (real time)</button><button id="kFilmBatch">Episode PNG frame batch</button><button id="kFilmAudio">Episode master WAV</button></div></dialog>
 <dialog id="kTransferDialog"><h2>Production import / export</h2><p id="kTransferInfo"></p><p class="knote">A .koma.zip archive includes the entire 3D production, all shots, characters, props, meshes, rigs, animation, cameras, audio, embedded 2D workspace and playback settings. ZIP/JSON import is supported; no linked media files required. Import replaces the current production; export first if needed.</p><div class="actions"><button id="kTransferClose">Close</button><button id="kTransferImport">Import complete project</button><button id="kTransferExport" class="kprimary">Export compressed ZIP</button><button id="kPackCast">Cast + geometry</button><button id="kPackMaterials">Materials</button><button id="kPackShot">Current shot + dependencies</button></div></dialog>
@@ -1075,11 +1261,19 @@ function artMix(a,b,t){let r={};for(let k in ART_FIELDS)r[k]=artLerp(a[k],b[k],t
 function artLayer(a='anime',b=a,mix=0){return {a,b,mix,influence:1,overrides:{},keys:[]}}
 function artValues(layer){let a=ART_PROFILES[layer?.a]||ART_PROFILES.anime,b=ART_PROFILES[layer?.b]||a,r=artMix(a,b,Vclamp(layer?.mix||0,0,1));for(let k in ART_FIELDS)if(Number.isFinite(layer?.overrides?.[k]))r[k]=Vclamp(layer.overrides[k],ART_FIELDS[k][1],ART_FIELDS[k][2]);return r}
 function artSample(layer,t){let a=artValues(layer),influence=layer.influence??1,ks=layer.keys||[];if(ks.length){let first=ks[0],last=ks.at(-1),v=first.values||a;if(t>=last.t){v=last.values;influence=last.influence??influence}else if(t<=first.t){influence=first.influence??influence}else for(let i=1;i<ks.length;i++)if(t<=ks[i].t){let l=ks[i-1],r=ks[i],w=Vclamp((t-l.t)/Math.max(.000001,r.t-l.t),0,1);w=r.ease==='hold'?0:r.ease==='linear'?w:sm(w);v=artMix(l.values,r.values,w);influence=artLerp(l.influence??influence,r.influence??influence,w);break}a=v}return {values:a,influence:Vclamp(influence,0,1)}}
-function artResolve(d={},m={},t=time,s=shot()){let base=ART_PROFILES[project.look==='soft'?'cg':'anime'],layers=[project.renderStyle,s?.renderStyle];let a=null,o=null,assetRef=null;
-if(mode==='lab'){assetRef=asset();layers=[project.renderStyle,assetRef?.renderStyle]}
-else if(d.actorId){a=s.actors.find(x=>x.id===d.actorId);assetRef=project.assets.find(x=>x.id===a?.asset);layers.push(s.characterStyle,assetRef?.renderStyle,a?.renderStyle)}
-else {o=s.objects.find(x=>x.id===d.objectId);assetRef=project.assets.find(x=>x.id===o?.asset);layers.push(s.environmentStyle,assetRef?.renderStyle,o?.renderStyle)}
-layers.push(m.renderStyle);for(let l of layers)if(l){let v=artSample(l,t);base=artMix(base,v.values,v.influence)}return base}
+let artFrame23=null;
+function artResolve(d={},m={},t=time,s=shot()){
+ let frame=artFrame23&&artFrame23.t===t&&artFrame23.s===s&&artFrame23.mode===mode?artFrame23:null;
+ let key=mode==='lab'?'lab':d.actorId?'actor:'+d.actorId:'obj:'+(d.objectId||'');
+ let base=frame?.bases.get(key);
+ function apply(base,layer){if(!layer)return base;let sample=frame?.samples.get(layer);if(!sample){sample=artSample(layer,t);if(frame)frame.samples.set(layer,sample)}return artMix(base,sample.values,sample.influence)}
+ if(!base){base=ART_PROFILES[project.look==='soft'?'cg':'anime'];let layers=[project.renderStyle,s?.renderStyle],a=null,o=null,assetRef=null;
+ if(mode==='lab'){assetRef=asset();layers=[project.renderStyle,assetRef?.renderStyle]}
+ else if(d.actorId){a=s.actors.find(x=>x.id===d.actorId);assetRef=project.assets.find(x=>x.id===a?.asset);layers.push(s.characterStyle,assetRef?.renderStyle,a?.renderStyle)}
+ else {o=s.objects.find(x=>x.id===d.objectId);assetRef=project.assets.find(x=>x.id===o?.asset);layers.push(s.environmentStyle,assetRef?.renderStyle,o?.renderStyle)}
+ for(let l of layers)base=apply(base,l);if(frame)frame.bases.set(key,base)}
+ return apply(base,m.renderStyle)
+}
 function artValidate(p,errors){function check(l,label,duration){if(l===undefined)return;if(!l||!Object.hasOwn(ART_PROFILES,l.a)||!Object.hasOwn(ART_PROFILES,l.b)||!Number.isFinite(l.mix)||l.mix<0||l.mix>1||!Number.isFinite(l.influence)||l.influence<0||l.influence>1||!l.overrides||typeof l.overrides!=='object'||Array.isArray(l.overrides)||!Array.isArray(l.keys)){errors.push('Invalid art layer '+label);return}
 function vals(v,complete){return v&&typeof v==='object'&&Object.entries(v).every(([k,n])=>Object.hasOwn(ART_FIELDS,k)&&Number.isFinite(n)&&n>=ART_FIELDS[k][1]&&n<=ART_FIELDS[k][2])&&(!complete||Object.keys(v).length===Object.keys(ART_FIELDS).length)}
 if(!vals(l.overrides,false))errors.push('Invalid art controls '+label);let prev=-1;for(let k of l.keys){if(!k||!Number.isFinite(k.t)||k.t<=prev||k.t<0||k.t>duration||!vals(k.values,true)||!Number.isFinite(k.influence)||k.influence<0||k.influence>1||!['hold','linear','smooth'].includes(k.ease))errors.push('Invalid art key '+label);prev=k?.t??prev}}
@@ -1109,7 +1303,7 @@ if(idx instanceof Uint32Array&&GL&&!glCap.webgl2&&!glCap.uint32){
 let mx=0;for(let i=0;i<idx.length;i++)if(idx[i]>mx)mx=idx[i];
 if(mx<65536)idx=new Uint16Array(idx);else overflow=true}
 GEO[name]={pos,nor,idx,mat:mat||null,ranges,buff:null,rev:0,overflow};return GEO[name]}
-function geoDel(name){let g=GEO[name];if(g?.buff&&GL)for(let b of g.buff)GL.deleteBuffer(b);delete GEO[name]}
+function geoDel(name){let g=GEO[name];if(g?.buff&&GL)for(let b of g.buff)GL.deleteBuffer(b);if(g?.previewLod22?.buff&&GL)for(let b of g.previewLod22.buff)GL.deleteBuffer(b);delete GEO[name]}
 function geoFromMesh(name,m){let t=triangulate(m);return geoSet(name,t.pos,t.nor,t.idx,t.mat)}
 function geoFromFlat(name,v,n,ix){return geoSet(name,new Float32Array(v),new Float32Array(n),new Uint32Array(ix),null)}
 let GL=null,glCap={webgl2:false,uint32:false},glProgs={},glLoc={},shadowFBO=null,shadowTex=null,SHADOW_RES=2048,renderStats={draws:0,tris:0,ms:0,skipped:0};
@@ -1246,7 +1440,7 @@ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ge.buff[2]);gl.bufferData(gl.ELEMENT_ARRAY
 return ge.buff}
 /* draw list: {g, m, mat, matOf(slot)->mat, partId, objectId, actorId, noShadow, alpha} */
 let drawList=[],lineBufs=null,timeUniform=0,glOverflowWarned=0;
-function addDraw(name,m,mat,opts={}){let g=GEO[name];if(!g)return;drawList.push({g,m,mat:mat||DEFAULT_MAT,...opts})}
+function addDraw(name,m,mat,opts={}){let g=GEO[name];if(!g)return;drawList.push({g,m,mat:mat||DEFAULT_MAT,geoName:name,...opts})}
 const DEFAULT_MAT={base:'#b8c4cc',shade:'#6a7480',steps:3,rim:.06,spec:0,emit:0,outline:true,outlineW:.0018};
 function drawScene(vp,eye,sun,lights,ambient,skyTop,skyBot,clean,transparent){
 if(!GL)return drawSoft(vp,eye,sun,transparent);
@@ -1260,7 +1454,7 @@ g.drawArrays(g.TRIANGLE_STRIP,0,4);g.enable(g.DEPTH_TEST)}
 g.clear(g.DEPTH_BUFFER_BIT);
 /* shadow pass — runs in final output too (V7-67: clean only drops editor overlays) */
 let shadowMat=I(),shadowOn=false;
-if(sun&&sun.castShadow!==false&&glCap.depth){let ext=90,center=camFor().at,n=norm(sun.dir),m=13;
+if(sun&&sun.castShadow!==false&&glCap.depth&&(clean||transparent||!previewBudget22())){let ext=90,center=camFor().at,n=norm(sun.dir),m=13;
 let sdir=mul(n,-1),sup=Math.abs(sdir[1])>.95?[1,0,0]:[0,1,0],sx=norm(cross(sup,sdir)),sy=cross(sdir,sx);
 shadowMat=mm(projOrtho(m*2,m*2,-ext,ext),[sx[0],sy[0],sdir[0],0,sx[1],sy[1],sdir[1],0,sx[2],sy[2],sdir[2],0,-dot(sx,center),-dot(sy,center),-dot(sdir,center),1]);
 shadowOn=true;
@@ -1336,21 +1530,20 @@ function shadeFace15(x,y,z,base,fl){
 }
 function lookAmount(){return project.look==='cel'?.84:project.look==='ink'?.48:.12}
 function drawSoft(vp,eye,sun,transparent,ambient){let c=fallback.getContext('2d'),w=fallback.width,h=fallback.height;
-let scale=Math.min(1,(cleanRender?1920:playing?640:1100)/Math.max(1,w)),ww=Math.round(w*scale),hh=Math.round(h*scale),im=c.createImageData(ww,hh),pix=im.data,zbuf=new Float32Array(ww*hh),owner=new Uint32Array(ww*hh),faceMap=new Float32Array(ww*hh),lightMap=new Float32Array(ww*hh);
-zbuf.fill(INF);let top=color(skyTopCur||'#7f95ad'),bot=color(skyBotCur||'#43506b'),skyArt=artResolve();
+let scale=Math.min(1,(cleanRender?1920:previewBudget22()?Math.min(w,560):playing?780:1100)/Math.max(1,w)),ww=Math.max(2,Math.round(w*scale)),hh=Math.max(2,Math.round(h*scale));let scratch=drawSoft.scratch22;if(!scratch||scratch.w!==ww||scratch.h!==hh){scratch=drawSoft.scratch22={w:ww,h:hh,im:c.createImageData(ww,hh),zbuf:new Float32Array(ww*hh),owner:new Uint32Array(ww*hh),faceMap:new Float32Array(ww*hh),lightMap:new Float32Array(ww*hh)}}let {im,zbuf,owner,faceMap,lightMap}=scratch,pix=im.data;owner.fill(0);faceMap.fill(0);lightMap.fill(0);zbuf.fill(INF);let top=color(skyTopCur||'#7f95ad'),bot=color(skyBotCur||'#43506b'),skyArt=artResolve();
 for(let i=0;i<zbuf.length;i++){let x=i%ww,y=i/ww|0,t=Math.pow(y/hh,.8),g=skyArt.grain>.01?(artHash(x,y)*2-1)*skyArt.grain*.035:0,wa=skyArt.wash>.01?artNoise(x/ww*10,y/hh*10)*skyArt.wash*.09:0;for(let k=0;k<3;k++)pix[i*4+k]=(top[k]+(bot[k]-top[k])*t+g+wa)*255;pix[i*4+3]=transparent?0:255}
 let ownerId=0,L=sun?norm(mul(norm(sun.dir),-1)):[0,1,0],sunI=Vclamp(sun?.intensity??1,0,4),sunC=mul(color(sun?sun.color:'#ffffff'),sunI),ambC=color(ambient||shot().ambient||'#46536b');
 let skipped=0,edgeOwners=[];renderStats.draws=drawList.length;renderStats.tris=drawList.reduce((n,d)=>n+d.g.idx.length/3,0);
 for(let d of drawList){ownerId++;let drawOwner=ownerId,ownerBySlot=new Map(),g=d.g,pts=[],world=[],norms=[],hemi=[],specs=[],distances=[],nm=normalMatrix(d.m);edgeOwners[drawOwner]={on:d.mat?.outline!==false,art:artResolve(d,d.mat||DEFAULT_MAT)};let artScale=[Math.hypot(...d.m.slice(0,3)),Math.hypot(...d.m.slice(4,7)),Math.hypot(...d.m.slice(8,11))],facings=[];
 let baseMat=d.mat||DEFAULT_MAT,faceL=[dot(norm(d.m.slice(0,3)),L),dot(norm(d.m.slice(4,7)),L),dot(norm(d.m.slice(8,11)),L)];
 let slotOf=i=>(g.mat&&g.mat[i]!==undefined)?g.mat[i]:0;
-let matCache=new Map(),artCache=new Map();
+let matCache=new Map(),artCache=new Map(),colCache=new Map();
 let matOfSlot=s=>{if(matCache.has(s))return matCache.get(s);let mm2=(d.matOf&&g.mat)?d.matOf(s):baseMat;if(!mm2.shade&&mm2.base)mm2={...mm2,shade:shade(mm2.base,.55)};matCache.set(s,mm2);return mm2};
 for(let i=0;i<g.pos.length;i+=3){let wp=tv(d.m,[g.pos[i],g.pos[i+1],g.pos[i+2]]);world.push(wp);pts.push(screenPt(vp,wp,ww,hh));let n=[g.nor[i],g.nor[i+1],g.nor[i+2]],nn=norm([nm[0]*n[0]+nm[3]*n[1]+nm[6]*n[2],nm[1]*n[0]+nm[4]*n[1]+nm[7]*n[2],nm[2]*n[0]+nm[5]*n[1]+nm[8]*n[2]]),view=norm(sub(eye,wp)),half=norm(V(L,view));norms.push(dot(nn,L));facings.push(Math.max(0,dot(nn,view)));hemi.push(.5+.5*nn[1]);specs.push(Math.pow(Math.max(0,dot(nn,half)),28));distances.push(vlen(sub(eye,wp)))}
 for(let i=0;i<g.idx.length;i+=3){let ids=[g.idx[i],g.idx[i+1],g.idx[i+2]],p=ids.map(j=>pts[j]);if(p.some(x=>!x))continue;
 let e0=world[ids[1]],e1=world[ids[0]],e2=world[ids[2]];
 let dir=cross(sub(e0,e1),sub(e2,e1));if(dot(dir,sub(eye,e1))<0)continue;
-let slot=slotOf(ids[0]),mat=matOfSlot(slot),base=color(mat.base),shadeC=color(mat.shade||shade(mat.base,.55));let art=artCache.get(slot);if(!art){art=artResolve(d,mat);artCache.set(slot,art)}let sid=ownerBySlot.get(slot);if(sid===undefined){sid=ownerBySlot.size?++ownerId:drawOwner;ownerBySlot.set(slot,sid);edgeOwners[sid]={on:mat.outline!==false,art}}
+let slot=slotOf(ids[0]),mat=matOfSlot(slot),cols=colCache.get(slot);if(!cols){cols=[color(mat.base),color(mat.shade||shade(mat.base,.55))];colCache.set(slot,cols)}let [base,shadeC]=cols;let art=artCache.get(slot);if(!art){art=artResolve(d,mat);artCache.set(slot,art)}let sid=ownerBySlot.get(slot);if(sid===undefined){sid=ownerBySlot.size?++ownerId:drawOwner;ownerBySlot.set(slot,sid);edgeOwners[sid]={on:mat.outline!==false,art}}
 let st=Math.max(2,art.steps),em=color(mat.emitColor||mat.base),emv=(mat.emit||0)*.5,sk=surfaceKind(mat),sp=Math.max(mat.spec||0,sk===2?.14:sk===3?.30:sk===1?.022:.025),alpha=d.alpha??1,iris=(sk===9||sk===11)?color(mat.iris):null,gaze=mat.gaze||[0,0],look=art.cel;
 let [a0,b0,c0]=p,x0=Math.max(0,Math.floor(Math.min(a0[0],b0[0],c0[0]))),x1=Math.min(ww-1,Math.ceil(Math.max(a0[0],b0[0],c0[0]))),y0=Math.max(0,Math.floor(Math.min(a0[1],b0[1],c0[1]))),y1=Math.min(hh-1,Math.ceil(Math.max(a0[1],b0[1],c0[1])));
 let den=(b0[1]-c0[1])*(a0[0]-c0[0])+(c0[0]-b0[0])*(a0[1]-c0[1]);if(Math.abs(den)<1e-9)continue;
@@ -1368,7 +1561,7 @@ for(let y=1;y<hh-1;y++)for(let x=1;x<ww-1;x++){let i=y*ww+x,entry=edgeOwners[own
 for(let dist=1;v.line>.01&&dist<=r&&!edge;dist++){for(let j of [i-dist,i+dist,i-ww*dist,i+ww*dist])if(j>=0&&j<owner.length&&owner[j]!==owner[i]&&zbuf[j]-zbuf[i]>.00008){edge=true;break}}
 let inner=false;if(!edge&&v.crease>.05)for(let j of [i-1,i+1,i-ww,i+ww])if(owner[j]===owner[i]&&Math.abs(faceMap[i]-faceMap[j])>.19&&Math.abs(lightMap[i]-lightMap[j])>.13){inner=true;break}if(edge||inner){let k=i*4,ink=artInk(v),alpha=(edge?Vclamp(v.line*.65,.05,1):v.crease*.62)*v.opacity;for(let c=0;c<3;c++)pix[k+c]=artLerp(pix[k+c],ink[c]*255,alpha)}}
 
-let temp=document.createElement('canvas');temp.width=ww;temp.height=hh;temp.getContext('2d').putImageData(im,0,0);
+let temp=drawSoft.temp||(drawSoft.temp=document.createElement('canvas'));if(temp.width!==ww)temp.width=ww;if(temp.height!==hh)temp.height=hh;temp.getContext('2d').putImageData(im,0,0);
 c.clearRect(0,0,w,h);c.imageSmoothingEnabled=true;c.drawImage(temp,0,0,w,h)}
 let skyTopCur='#7f95ad',skyBotCur='#43506b';
 
@@ -1638,9 +1831,10 @@ function authoredGeo(ref){
 function authoredMorph(ref,name,weights,morphs){
  let base=project.geometryLibrary?.[ref];if(!base)return null;
  if(!Object.entries(weights).some(([k,w])=>morphs?.[k]&&Math.abs(w)>1e-5))return authoredGeo(ref);
+ let signature=Object.keys(weights).map(k=>k+':'+weights[k]).join('|'),old=GEO[name];if(old?.morphSig22===signature&&old.morphBase22===base&&old.morphDeltas22===morphs){surfaceSeen.add(name);return name}
  let v=Float32Array.from(base.positions);
  for(let [key,weight] of Object.entries(weights)){let delta=morphs?.[key];if(!delta||!weight)continue;for(let i=0;i<v.length;i++)v[i]+=weight*delta[i]}
- surfaceSeen.add(name);dynamicGeo(name,v,calcFlatNormals(v,base.indices),base.indices);return name
+ surfaceSeen.add(name);let g=dynamicGeo(name,v,calcFlatNormals(v,base.indices),base.indices);g.morphSig22=signature;g.morphBase22=base;g.morphDeltas22=morphs;return name
 }
 function authoredCharacter(a,state,mark,ctxId){
  let def=a.modelDefinition,face=state.face||{},pose=state.pose||{},size=a.height*state.scale;
@@ -1860,6 +2054,17 @@ try{let t=triangulate(mm2);geoSet(name,t.pos,t.nor,t.idx,t.mat)}catch(e){return 
 objMeshCache.set(o.id,{sig,name});return name}
 function objectMaterial(o,slot){if(o.slots&&o.slots.length){let m=project.materials.find(x=>x.id===o.slots[Math.max(0,Math.min(o.slots.length-1,slot||0))]);if(m)return m}return {...DEFAULT_MAT,base:o.color||'#b0a7a5',shade:shade(o.color||'#b0a7a5',.55)}}
 /* ---- starter + custom object geometry ---- */
+function mountainGeo23(seed){
+ let name='ridgeMountain23_'+seed;if(GEO[name])return name;
+ const N=48,R=14,v=[],ix=[],phase=seed*1.931,peakX=.35*Math.sin(phase+1),peakZ=.36*Math.cos(phase+2);
+ for(let j=0;j<R;j++){let t=j/R,profile=Math.pow(1-t,.77)*(1+.12*Math.sin(t*7.5+phase));
+ for(let k=0;k<N;k++){let a=k*T/N,ridge=.18*Math.sin(a*5+phase)+.12*Math.cos(a*8-phase*2)+.08*Math.sin(a*13+t*3+phase),r=2.65*profile*(1+ridge*(.6+.4*Math.sin(t*Math.PI))),spine=.2*Math.sin(t*5+phase)*Math.sin(t*Math.PI);
+ let x=r*Math.cos(a)+peakX*t+spine,z=r*Math.sin(a)+peakZ*t,y=-.12+5.25*t+Math.sin(t*Math.PI)*(.38*Math.sin(a*3+phase)+.22*Math.cos(a*7-t*3+phase));v.push(x,y,z)}}
+ for(let j=0;j<R-1;j++)for(let k=0;k<N;k++){let a=j*N+k,b=j*N+(k+1)%N,c=(j+1)*N+k,d=(j+1)*N+(k+1)%N;if((j+k)%2)ix.push(a,c,b,b,c,d);else ix.push(a,c,d,a,d,b)}
+ let top=v.length/3;v.push(peakX,5.25,peakZ);let bottom=v.length/3;v.push(0,-.12,0);
+ for(let k=0;k<N;k++){ix.push((R-1)*N+k,top,(R-1)*N+(k+1)%N);ix.push(bottom,k,(k+1)%N)}
+ geoFromFlat(name,v,calcFlatNormals(v,ix),ix);return name
+}
 function objGeometry(o){if(o.visible===false)return;let start=drawList.length,{p,m}=objectWorld(o),c=o.color;
 function P(type,pos,scale2,col,rot,opts){if(type==='cube'&&opts?.bevel)type='roundBox12';addDraw(type,mm(m,mat(pos,rot||[0,0,0],scale2)),matFor(col),{...opts,objectId:o.id})}
 switch(o.type){
@@ -1888,7 +2093,7 @@ case 'house':{
  P('cube',[x,.91,.792],[.011,.20,.013],trim);P('cube',[x,.91,.792],[.156,.012,.013],trim);P('cube',[x,.66,.80],[.235,.027,.063],trim,null,{bevel:true})}
  break}
 case 'rock':P('sphere',[0,.24,0],[.53,.34,.41],c,[17,23,9]);P('sphere',[.28,.13,.22],[.28,.18,.23],shade(c,.91));break;
-case 'mountain':P('cone',[0,2.5,0],[2.5,3.8,2.5],c);P('cone',[0,4.85,0],[.72,1.40,.72],'#d2d7d4');break;
+case 'mountain':{let seed=Array.from(o.id||'m').reduce((n,x)=>n+x.charCodeAt(0),0)%3;P(mountainGeo23(seed),[0,0,0],[1,1,1],c);break}
 case 'path':P('cube',[0,.012,0],[.5,.018,2],c);break;
 case 'water':P('cube',[0,.025,0],[1.5,.02,1.5],c,null,{noShadow:true});break;
 case 'lantern':P('cylinder',[0,.65,0],[.045,.65,.045],'#594e4d');P('cube',[0,1.43,0],[.16,.19,.16],c,null,{noShadow:true});P('cone',[0,1.7,0],[.24,.15,.24],'#544a49');break;
@@ -1905,8 +2110,9 @@ if(it.kind==='rock')addDraw('sphere',mm(m,mat([0,.15,0],[17,23,9],[.4,.26,.32]))
 else if(it.kind==='grass'){addDraw('cone',mm(m,mat([0,.09,0],[0,0,0],[.09,.18,.09])),matFor('#5d8a4a'),{objectId:'scatter'})}
 else if(it.kind==='flower'){addDraw('cylinder',mm(m,mat([0,.1,0],[0,0,0],[.01,.1,.01])),matFor('#4d7a3f'),{objectId:'scatter'});addDraw('sphere',mm(m,mat([0,.2,0],[0,0,0],[.05,.04,.05])),matFor(it.c||'#e2b4c8'),{objectId:'scatter',noShadow:true})}
 else{addDraw('cylinder',mm(m,mat([0,.4,0],[0,0,0],[.06,.4,.07])),matFor('#725c51'),{objectId:'scatter'});for(let [x,z,r,h] of [[0,0,.4,.9],[.25,.06,.27,1.02],[-.23,-.05,.28,1.08]])addDraw('sphere',mm(m,mat([x,h,z],[0,0,0],[r,r*.95,r*.86])),matFor(shade('#557d66',1+(h-1)*.12)),{objectId:'scatter'})}}
+function horizonGeo23(){let name='horizon23';if(GEO[name])return name;let n=30,v=[],ix=[];for(let z=0;z<=n;z++)for(let x=0;x<=n;x++)v.push((x/n-.5)*240,-1.7,(z/n-.5)*240);for(let z=0;z<n;z++)for(let x=0;x<n;x++){let k=z*(n+1)+x;ix.push(k,k+n+1,k+1,k+1,k+n+1,k+n+2)}geoFromFlat(name,v,calcFlatNormals(v,ix),ix);return name}
 function worldGeometry(s){syncTerrain(s);
-if(s.terrain){addDraw('terrain',I(),{...DEFAULT_MAT,base:s.ground,shade:shade(s.ground,.55),outline:false},{objectId:'terrain'});
+if(s.terrain){if(s.objects.some(o=>o.type==='mountain'&&o.visible!==false))addDraw(horizonGeo23(),I(),{...DEFAULT_MAT,base:s.ground,shade:shade(s.ground,.62),outline:false},{objectId:'ground',noShadow:true});addDraw('terrain',I(),{...DEFAULT_MAT,base:s.ground,shade:shade(s.ground,.55),outline:false},{objectId:'terrain'});
 if(s.grass!==false)addDraw('grass',I(),{...DEFAULT_MAT,base:shade(s.ground,1.23),shade:shade(s.ground,.7),outline:false},{objectId:'grass',noShadow:true})}
 else addDraw('cube',mat([0,-.06,0],[0,0,0],[20,.06,20]),{...DEFAULT_MAT,base:s.ground,shade:shade(s.ground,.55),outline:false},{objectId:'ground',noShadow:true});
 if(s.water&&s.water.on)addDraw('plane',mat([0,s.water.level,0],[0,0,0],[TEXTENT*2.02,1,TEXTENT*2.02]),{...DEFAULT_MAT,base:s.water.color||'#4a7f9e',shade:shade(s.water.color||'#4a7f9e',.6),outline:false,rim:.22,spec:.7,steps:2,water:1},{objectId:'water',alpha:.82,noShadow:true});
@@ -2393,7 +2599,7 @@ history.length=0;future.length=0;historyBytes=0}
 function updateUndoUI(){let u=$('kUndo'),r=$('kRedo');if(u)u.disabled=!history.length;if(r)r.disabled=!future.length;
 let el=$('kHistory');if(el)el.innerHTML=history.slice(-14).map(h=>'<button class="kitem" disabled>'+esc(h.label)+'</button>').join('')||'<p class="knote">No edits yet</p>'}
 /* V8-24: selections survive undo/redo/load by stable id (shot id included) */
-function afterProjectSwap(){
+function afterProjectSwap(rebuild=true){
 let si=project.shots.findIndex(s=>s.id===selectedShotId);
 shotIndex=si>=0?si:0;selectedShotId=shot().id;
 selectedAsset=project.assets.some(a=>a.id===selectedAsset)?selectedAsset:(project.assets[0]?.id||null);
@@ -2407,7 +2613,7 @@ selectedClip=ins&&ins.clips.some(c=>c.id===selectedClip)?selectedClip:null;
 selectedSpeech=ins&&ins.dialogue.some(d=>d.id===selectedSpeech)?selectedSpeech:null;
 let a2=asset();
 selectedPart=(a2&&(a2.parts||[]).some(p=>p.id===selectedPart))?selectedPart:null;
-clearEditSel();registerAllMeshes();draw()}
+clearEditSel();if(rebuild)registerAllMeshes();draw()}
 function registerAllMeshes(){skinCache.clear();objMeshCache.clear();
 for(let a of project.assets)for(let p of a.parts||[]){if(p.mesh)refreshPartGeo(p);if(p.skin)p.skin.revision=(p.skin.revision||0)+1}
 for(let s of project.shots){for(let o of s.objects)if(o.mesh){o.meshRev=(o.meshRev||0)+1;objMeshCache.delete(o.id)}s.terrainVersion=(s.terrainVersion||0)+1}/* V9: no ensureTerrain here — a null grid must NOT materialize into serialized state (it stays null until the sculpt brush writes it) */
@@ -2637,7 +2843,7 @@ function storageDB(){
  return sessionOpening21.catch(e=>{sessionOpening21=null;throw e})
 }
 function sessionIdentity21(){return project.shots[0]?.id||''}
-function workspace21(){return {identity:sessionIdentity21(),fps,shotId:shot().id,time,mode,viewCam,previewCamera17,cam:copy(cam),gridOn,statsOn,autoKey,editMode,selectedAsset,selectedActor,selectedObject,selectedLight,selectedCamera,selectedPart,selectedClip,selectedSpeech,selectedJoint,subtitleLang,watchMode,forceSoftware,legacy:root.hidden,hideLeft:root.classList.contains?.('hideLeft')||false,hideRight:root.classList.contains?.('hideRight')||false,twod:window.Koma2D?.sessionView?.()||null,offline:voicePrefs20.offline}}
+function workspace21(){return {cameraPolicy23:true,identity:sessionIdentity21(),fps,shotId:shot().id,time,mode,viewCam,previewCamera17,cam:copy(cam),gridOn,statsOn,autoKey,editMode,selectedAsset,selectedActor,selectedObject,selectedLight,selectedCamera,selectedPart,selectedClip,selectedSpeech,selectedJoint,subtitleLang,watchMode,forceSoftware,legacy:root.hidden,hideLeft:root.classList.contains?.('hideLeft')||false,hideRight:root.classList.contains?.('hideRight')||false,twod:window.Koma2D?.sessionView?.()||null,offline:voicePrefs20.offline}}
 function persistView21(force=false){
  if(!sessionReady21||sessionRestoring21||exportBusy)return;
  let state=workspace21(),key=JSON.stringify(state);if(!force&&key===sessionLastView21)return;
@@ -2651,13 +2857,13 @@ function restoreView21(q){
  if([12,24,25,30,48,50,60].includes(q.fps))fps=q.fps;
  let i=project.shots.findIndex(s=>s.id===q.shotId);if(i>=0)shotIndex=i;selectedShotId=shot().id;time=Vclamp(Number(q.time)||0,0,shot().duration);
  mode=q.mode==='lab'?'lab':'scene';let c=q.cam;if(c&&[c.yaw,c.pitch,c.dist,c.focal,...(c.target||[])].every(Number.isFinite)&&Array.isArray(c.target)&&c.target.length===3&&c.dist>0)cam={yaw:c.yaw,pitch:c.pitch,dist:c.dist,target:c.target.slice(),ortho:!!c.ortho,focal:c.focal};
- viewCam=!!q.viewCam;previewCamera17=q.previewCamera17==='orbit'||q.previewCamera17==='director'||shot().cameras.some(c=>c.id===q.previewCamera17)?q.previewCamera17:null;
+ viewCam=!!q.viewCam;previewCamera17=q.previewCamera17==='orbit'||q.previewCamera17==='director'||shot().cameras.some(c=>c.id===q.previewCamera17)?q.previewCamera17:null;if(mode==='scene'&&!q.cameraPolicy23){viewCam=true;previewCamera17='director';}else if(previewCamera17==='orbit')viewCam=false;
  gridOn=q.gridOn!==false;statsOn=q.statsOn!==false;autoKey=!!q.autoKey;editMode=['object','edit','sculpt','pose'].includes(q.editMode)?q.editMode:'object';
  selectedAsset=q.selectedAsset;selectedActor=q.selectedActor;selectedObject=q.selectedObject;selectedLight=q.selectedLight;selectedCamera=q.selectedCamera;selectedPart=q.selectedPart;selectedClip=q.selectedClip;selectedSpeech=q.selectedSpeech;selectedJoint=q.selectedJoint||'head';
  subtitleLang=['fa','en','off'].includes(q.subtitleLang)?q.subtitleLang:'en';watchMode=!!q.watchMode;forceSoftware=!!q.forceSoftware;
  root.classList.toggle('watch',watchMode);root.classList.toggle('hideLeft',!!q.hideLeft);root.classList.toggle('hideRight',!!q.hideRight);$('kWatch').textContent=watchMode?'Exit watch':'Watch';updateCaptionButton();renderSurface();
  root.hidden=!!q.legacy;$('kReturn').hidden=!root.hidden;window.Koma2D?.restoreSessionView?.(q.twod);if(typeof q.offline==='boolean'){voicePrefs20.offline=q.offline;$('kTTSOffline18').checked=q.offline}
- afterProjectSwap();refreshUI();resize();if(root.hidden)window.Koma2D?.refreshSession?.();
+ afterProjectSwap(false);if(root.hidden)window.Koma2D?.refreshSession?.();
 }
 function sessionRecord21(){
  let state=workspace21();
@@ -2704,7 +2910,7 @@ async function recoverSession21(manual=false){
   sessionRevision21=sessionSaved21=0;dirty=false;sessionSavedAt21=record.time||Date.now();sessionError21='';
   sessionStatus21(migrated?'Recovered older autosave':'Restored local production','saved');return {migrated}
  }catch(e){sessionError21=e.message;sessionStatus21('Recovery failed · '+e.message,'error');if(manual)notify('Recovery failed: '+e.message);return false}
- finally{sessionRestoring21=false}
+ finally{sessionRestoring21=false;if(manual&&sessionReady21){resize(true);refreshUI()}}
 }
 async function recoverAutosave(){clearTimeout(autosaveTimer);if(sessionPending21)try{await sessionPending21}catch(e){}let r=await recoverSession21(true);if(r?.migrated){queueAutosave();await flushSession21().catch(()=>{})}else if(!r&&sessionRevision21!==sessionSaved21){clearTimeout(autosaveTimer);autosaveTimer=setTimeout(()=>flushSession21().catch(()=>{}),120)}return r}
 async function bootSession21(){
@@ -9676,7 +9882,7 @@ function importProduction(input){
  if([12,24,25,30,48,50,60].includes(q.fps))fps=q.fps;else fps=24;
  let i=project.shots.findIndex(x=>x.id===q.shotId);if(i>=0)shotIndex=i;
  selectedShotId=shot().id;time=Vclamp(Number(q.time)||0,0,shot().duration);
- mode=q.mode==='lab'?'lab':'scene';previewCamera17=null;viewCam=q.viewCam!==false;subtitleLang=['fa','en','off'].includes(q.subtitleLang)?q.subtitleLang:'en';updateCaptionButton();filmPreview=false;refreshUI();queueAutosave();notify('Imported '+project.shots.length+' shots · '+formatFilmTime(filmDuration()))
+ mode=q.mode==='lab'?'lab':'scene';previewCamera17=mode==='scene'?'director':'orbit';viewCam=mode==='scene';subtitleLang=['fa','en','off'].includes(q.subtitleLang)?q.subtitleLang:'en';updateCaptionButton();filmPreview=false;refreshUI();queueAutosave();notify('Imported '+project.shots.length+' shots · '+formatFilmTime(filmDuration()))
  }catch(e){try{if(old2)window.Koma2D.install(old2);loadProject(old,true);selectedShotId=oldId;afterProjectSwap();time=oldTime;fps=oldFps;refreshUI()}catch(_){}throw e}
 }
 
@@ -9883,21 +10089,94 @@ input.click()}
    camera/rig lines, wireframe). Shadows, outlines and the toon look stay in
    final output; subtitles are part of the shot and are rendered in output. */
 let renderStyleSteps=3,rigVisible=false,showPaths=true,editOverlayDirty=true;
-function setMode(m){pause();previewCamera17=null;mode=m;stageTool='select';if(m==='scene')viewCam=false;fitView();refreshUI();queueView21()}
-function setEditMode(m){editMode=m;clearEditSel();vertGrid=null;editOverlayDirty=true;
+function setMode(m){pause();mode=m;stageTool='select';if(m==='scene'){previewCamera17='director';viewCam=true}else fitView();refreshUI();queueView21()}
+function setEditMode(m){if(mode==='scene'&&m!=='object'&&viewCam)enterOrbit17();editMode=m;clearEditSel();vertGrid=null;editOverlayDirty=true;
 if(m==='edit'||m==='sculpt'){if(mode==='lab')charTab='mesh';let p=activeEditPart();
 if(p&&!p.mesh)cmd('Make editable',()=>{ensureEditable(p)});/* V8-41: the implicit bake is a real, undoable transaction */
 if(!p?.mesh)say('Select an editable mesh (make editable)')}
 if(m==='pose')rigVisible=true;
 refreshUI()}
-function fitView(){previewCamera17='orbit';if(mode==='lab'){cam=asset()?.kind==='prop'?{yaw:25,pitch:14,dist:3.5,target:[0,.6,0],ortho:false,focal:42}:{yaw:15,pitch:5,dist:3.45,target:[0,1.0,0],ortho:false,focal:42}}
-else cam={yaw:23,pitch:13,dist:8.2,target:[0,1,0],ortho:false,focal:42};viewCam=false;draw()}
+function fitBounds23(list,aspect=1.6,yaw=23,pitch=16,focal=36){
+ let lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity],points=[];
+ for(let d of list){let box=geoBounds22(d.g);if(!box.lo.every(Number.isFinite)||!box.hi.every(Number.isFinite))continue;
+ for(let x of [box.lo[0],box.hi[0]])for(let y of [box.lo[1],box.hi[1]])for(let z of [box.lo[2],box.hi[2]]){let q=tv(d.m,[x,y,z]);points.push(q);for(let i=0;i<3;i++){lo[i]=Math.min(lo[i],q[i]);hi[i]=Math.max(hi[i],q[i])}}}
+ if(!lo.every(Number.isFinite))return null;
+ let target=lo.map((x,i)=>(x+hi[i])/2),ya=yaw*D,pi=pitch*D,Z=[Math.sin(ya)*Math.cos(pi),Math.sin(pi),Math.cos(ya)*Math.cos(pi)],X=norm(cross([0,1,0],Z)),Y=cross(Z,X),tanH=18/focal,tanV=tanH/Math.max(.15,aspect),dist=.4;
+ for(let p of points){let q=sub(p,target);dist=Math.max(dist,dot(q,Z)+1.16*Math.max(Math.abs(dot(q,X))/tanH,Math.abs(dot(q,Y))/tanV)+.2)}
+ return {yaw,pitch,dist:Math.min(300,dist),target,ortho:false,focal};
+}
+function sceneFitList23(){let s=shot(),ids=new Set([...s.objects.filter(o=>o.visible!==false).map(o=>o.id),...s.actors.filter(o=>o.visible!==false).map(o=>o.id)]);return drawList.filter(d=>ids.has(d.actorId||d.objectId))}
+function reframeCamera23(){
+ if(mode!=='scene'||exportBusy)return;pause();let c=previewCameraFor17()||cameraAt();if(!c)return;
+ let v=blendKey(c.keys||[],time,camVals(c)),oldTarget=[v.tx,v.ty,v.tz],oldPos=[v.px,v.py,v.pz],dir=sub(oldPos,oldTarget),dist=Math.max(.1,vlen(dir)),yaw=Math.atan2(dir[0],dir[2])/D,pitch=Vclamp(Math.asin(Vclamp(dir[1]/dist,-1,1))/D,-55,55);
+ let f=fitBounds23(sceneFitList23(),masterAspect(),yaw,pitch,30);if(!f)return say('No visible scene geometry to frame');
+ let offset=sub(f.target,oldTarget),ratio=f.dist/dist,scaleFocal=f.focal/Math.max(12,v.focal||42);
+ function reframe(vals){let target=[vals.tx,vals.ty,vals.tz],pos=[vals.px,vals.py,vals.pz],t=V(target,offset),p=V(t,mul(sub(pos,target),ratio));return {...vals,px:p[0],py:p[1],pz:p[2],tx:t[0],ty:t[1],tz:t[2],focal:Vclamp((vals.focal||42)*scaleFocal,12,120)}}
+ cmd('Reframe camera path',()=>{let base=camVals(c),b=reframe(base);for(let key of c.keys||[]){key.values=reframe({...base,...key.values})}c.pos=[b.px,b.py,b.pz];c.target=[b.tx,b.ty,b.tz];c.focal=b.focal});
+ viewCam=true;previewCamera17=c.id;refreshUI();say('Camera path reframed — Undo restores the original')
+}
+function fitView(){previewCamera17='orbit';viewCam=false;
+ if(mode==='lab'){cam=asset()?.kind==='prop'?{yaw:25,pitch:14,dist:3.5,target:[0,.6,0],ortho:false,focal:42}:{yaw:15,pitch:5,dist:3.45,target:[0,1.0,0],ortho:false,focal:42}}
+ else {let r=$('kWrap').getBoundingClientRect();cam=fitBounds23(sceneFitList23(),r.width/Math.max(1,r.height))||{yaw:23,pitch:13,dist:8.2,target:[0,1,0],ortho:false,focal:42}}
+ syncPreviewSelect17();draw();queueView21()
+}
 function gridLines(){let segs=[],n=20,step=1;
 for(let i=-n;i<=n;i++){let c=Math.abs(i)%5===0?.34:.16,a=i===0?(i<0?[.5,.8,1,.5]:[1,.5,.5,.5]):[c,c+.05,c+.1,.55];
 segs.push(i*step,0,-n*step,...a,i*step,0,n*step,...a);
 segs.push(-n*step,0,i*step,...a,n*step,0,i*step,...a)}
 return segs}
-function drawFrame(transparent){let w=cv.width,h=cv.height;drawList=[];
+/* V22 display quality only — no project geometry or exported frames are changed. */
+let previewQuality22='auto',previewScale22=1,previewCost22=0,previewStamp22=0,lastClock22=-Infinity,lastStats22=-Infinity,renderRequest22=0,uiCache22=new Map(),touches22=new Map(),pinch22=null;
+try{let q=localStorage.getItem('koma-preview-quality-v22');if(['auto','performance','balanced','full'].includes(q))previewQuality22=q}catch(e){}
+function mobile22(){return innerWidth<=1050||window.matchMedia?.('(pointer:coarse)').matches===true}
+let adaptiveBudget23=false,lastFrameStart23=null,cadence23=0;
+function quality22(){return previewQuality22==='auto'?(mobile22()||!useGPU()||adaptiveBudget23?'performance':'balanced'):previewQuality22}
+function setPreviewQuality22(q){if(!['auto','performance','balanced','full'].includes(q))throw Error('Unknown preview quality');previewQuality22=q;previewScale22=1;previewCost22=0;adaptiveBudget23=false;cadence23=0;lastFrameStart23=null;try{localStorage.setItem('koma-preview-quality-v22',q)}catch(e){}$('kQuality22').value=q;resize();return q}
+function previewSize22(w,h,{quality=quality22(),gpu=useGPU(),mobile=mobile22(),adaptive=previewScale22}={}){
+ let cap=quality==='full'?1920:quality==='balanced'?(gpu?1440:900):gpu?(mobile?850:1100):(mobile?440:650),maxPx=quality==='full'?2304000:quality==='balanced'?1100000:gpu?470000:210000;
+ let scale=Math.min(1,cap/Math.max(w,h),Math.sqrt(maxPx/Math.max(1,w*h)))*(quality==='full'?1:adaptive);
+ return [Math.max(2,Math.round(w*scale)),Math.max(2,Math.round(h*scale))]
+}
+function requestDraw22(){if(renderRequest22)return;renderRequest22=requestAnimationFrame(()=>{renderRequest22=0;draw()})}
+function cancelRenderRequest22(){if(renderRequest22){cancelAnimationFrame(renderRequest22);renderRequest22=0}}
+function previewBudget22(){return !cleanRender&&quality22()==='performance'}
+function frameInterval22(){return quality22()==='full'?20:previewBudget22()?(useGPU()?40:100):useGPU()?32:75}
+const bounds22=new WeakMap(),lodCache22=new WeakMap();
+function geoBounds22(g){let cached=bounds22.get(g);if(cached&&cached.rev===g.rev)return cached;let lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];for(let i=0;i<g.pos.length;i++) {let a=i%3,n=g.pos[i];if(n<lo[a])lo[a]=n;if(n>hi[a])hi[a]=n}let b={lo,hi,rev:g.rev};bounds22.set(g,b);return b}
+function visibleDraw22(d,vp){let b=geoBounds22(d.g);if(!b.lo.every(Number.isFinite)||!b.hi.every(Number.isFinite))return true;let m=mm(vp,d.m),pts=[];for(let x of [b.lo[0],b.hi[0]])for(let y of [b.lo[1],b.hi[1]])for(let z of [b.lo[2],b.hi[2]])pts.push(tp(m,[x,y,z]));return ![0,1,2].some(i=>pts.every(q=>q[i]<-q[3]*1.05)||pts.every(q=>q[i]>q[3]*1.05))}
+function lowGeo22(g){
+ if(g.mat||g.idx.length<1800||g.rev)return g;let old=lodCache22.get(g);if(old)return old;
+ let b=geoBounds22(g),span=b.hi.map((v,i)=>Math.max(1e-8,v-b.lo[i])),cells=new Map(),lookup=new Uint32Array(g.pos.length/3),v=[],n=[],cnt=[];
+ for(let i=0;i<lookup.length;i++){let p=i*3,key=[0,1,2].map(a=>Math.min(15,Math.floor((g.pos[p+a]-b.lo[a])/span[a]*16))).join(',');let k=cells.get(key);if(k===undefined){k=cells.size;cells.set(key,k);v.push(0,0,0);n.push(0,0,0);cnt.push(0)}lookup[i]=k;cnt[k]++;for(let a=0;a<3;a++){v[k*3+a]+=g.pos[p+a];n[k*3+a]+=g.nor[p+a]}}
+ for(let i=0;i<cnt.length;i++){let len=Math.hypot(n[i*3],n[i*3+1],n[i*3+2])||1;for(let a=0;a<3;a++){v[i*3+a]/=cnt[i];n[i*3+a]/=len}}
+ let ix=[],seen=new Set();for(let i=0;i<g.idx.length;i+=3){let a=lookup[g.idx[i]],b=lookup[g.idx[i+1]],c=lookup[g.idx[i+2]];if(a===b||b===c||a===c)continue;let key=[a,b,c].sort((a,b)=>a-b).join(',');if(seen.has(key))continue;seen.add(key);ix.push(a,b,c)}
+ if(ix.length<12||ix.length>=g.idx.length*.85){lodCache22.set(g,g);return g}
+ let result={pos:new Float32Array(v),nor:new Float32Array(n),idx:new Uint16Array(ix),mat:null,ranges:[{slot:0,start:0,count:ix.length}],rev:0,buff:null,overflow:false};g.previewLod22=result;lodCache22.set(g,result);return result
+}
+function previewDrawList22(list,vp,software= !useGPU()){
+ if(!previewBudget22()||mode!=='scene'||editMode!=='object')return list;
+ let result=[];for(let d of list){if(d.objectId==='grass'&&software)continue;if(!visibleDraw22(d,vp))continue;
+ let g=!d.geoName?.startsWith('surf_')&&d.objectId!=='terrain'&&!d.matOf?lowGeo22(d.g):d.g;result.push(g===d.g?d:{...d,g})}return result
+}
+function html22(id,html){let el=$(id);if(!el)return false;if(uiCache22.get(id)===html)return false;let scroll=el.scrollTop||0;el.innerHTML=html;el.scrollTop=scroll;uiCache22.set(id,html);return true}
+function closeDrawers22(){root.classList.remove('showLeft','showRight');updateShell22()}
+function updateShell22(){let drawer=root.classList.contains?.('showLeft')?'assets':root.classList.contains?.('showRight')?'inspect':null;for(let b of root.querySelectorAll('[data-nav22]')){let key=b.dataset.nav22;b.classList.toggle('kactive',key===(drawer||'stage'));b.setAttribute('aria-pressed',String(key===(drawer||'stage')))}}
+function drawer22(side){if(watchMode)toggleWatch();let cl=side==='assets'?'showLeft':'showRight';let was=root.classList.contains?.(cl);closeDrawers22();if(!was){root.classList.add(cl);updatePanels22();updateUndoUI()}updateShell22()}
+function menu22(open){let p=$('kMenu22');p.hidden=typeof open==='boolean'?!open:!p.hidden;$('kMenuToggle22').setAttribute('aria-expanded',String(!p.hidden))}
+function toggleTimeline22(){root.classList.toggle('timelineFold22');$('kTimelineToggle22').textContent=root.classList.contains?.('timelineFold22')?'Expand':'Collapse';requestAnimationFrame(resize)}
+function timelineTab22(tab){root.classList.toggle('timelineShotsOnly22',tab==='shots');root.classList.toggle('timelineTracks22',tab==='tracks');$('kTimelineShots22').classList.toggle('kactive',tab==='shots');$('kTimelineTracks22').classList.toggle('kactive',tab==='tracks');if(root.classList.contains?.('timelineFold22'))toggleTimeline22();requestAnimationFrame(resize)}
+function updatePanels22(){let narrow=innerWidth<=1050,cl=root.classList;if((!narrow&&!cl.contains?.('hideLeft'))||(narrow&&cl.contains?.('showLeft'))){html22('kLeftContent22',leftPanel());filterAssets22()}if((!narrow&&!cl.contains?.('hideRight'))||(narrow&&cl.contains?.('showRight')))html22('kRightContent22',rightPanel())}
+function filterAssets22(){let value=$('kSearch22').value.trim().toLowerCase();for(let b of $('kLeftContent22').querySelectorAll('button.kitem,button[data-ka^="addobj:"],button[data-ka^="addprim:"]'))b.hidden=!!value&&!b.textContent.toLowerCase().includes(value)}
+function zoom22(factor){enterOrbit17();cam.dist=Vclamp(cam.dist*factor,.4,300);requestDraw22();queueView21()}
+function touchDown22(e){
+ if(e.pointerType!=='touch')return false;touches22.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(touches22.size===2){if(dragKind)canvasPointerCancel();enterOrbit17();let p=[...touches22.values()];pinch22={dist:Math.max(1,Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)),cx:(p[0].x+p[1].x)/2,cy:(p[0].y+p[1].y)/2,camDist:cam.dist,target:cam.target.slice()};capture(e);return true}return !!pinch22
+}
+function touchMove22(e){if(e.pointerType!=='touch'||!touches22.has(e.pointerId))return false;touches22.set(e.pointerId,{x:e.clientX,y:e.clientY});if(!pinch22)return false;if(touches22.size>=2){let p=[...touches22.values()],d=Math.max(1,Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)),x=(p[0].x+p[1].x)/2-pinch22.cx,y=(p[0].y+p[1].y)/2-pinch22.cy,ya=cam.yaw*D,scale=pinch22.camDist*.0016;cam.dist=Vclamp(pinch22.camDist*pinch22.dist/d,.4,300);cam.target=V(pinch22.target,[-Math.cos(ya)*x*scale,y*scale,Math.sin(ya)*x*scale]);requestDraw22()}return true}
+function touchUp22(e){if(e.pointerType!=='touch')return false;touches22.delete(e.pointerId);if(!pinch22)return false;if(!touches22.size){pinch22=null;queueView21();draw()}return true}
+
+function drawFrame(transparent){let prior=artFrame23;artFrame23={t:time,s:shot(),mode,bases:new Map(),samples:new Map()};try{return drawFrameRaw23(transparent)}finally{artFrame23=prior}}
+function drawFrameRaw23(transparent){let w=cv.width,h=cv.height;drawList=[];
 baseCatalog=[];let s=shot(),skyC=skyColors(s),{sun,rest}=sceneLights(s);
 if(mode==='lab'){let a=asset();
 if(a?.kind==='prop'){propPart(a,I(),true,'lab')}
@@ -9909,36 +10188,48 @@ if(previewPose){for(let k of jointsOf(a))pose2[k]=(previewPose[k]||pose2[k]||[0,
 else for(let k of jointsOf(a))if(a.pose[k]&&previewMotion!=='custom')pose2[k]=V(pose2[k]||[0,0,0],a.pose[k]);
 characterGeometry(a,{x:0,y:0,z:0,yaw:0,scale:1,pose:pose2,face:faceFor(a,previewEmotion,t,d)},true,'lab')}}
 else{worldGeometry(s);
-if(!cleanRender&&!filmPreview&&!watchMode&&!transparent)lightGizmos(s);/* V7-68: never in final output */
+if(!viewCam&&!playing&&!cleanRender&&!filmPreview&&!watchMode&&!transparent)lightGizmos(s);/* V7-68: never in final output */
 for(let ins of s.actors){let a=project.assets.find(x=>x.id===ins.asset);if(a&&ins.visible!==false){
 let k=drawList.length,st=stateActor(a,ins,time);
 characterGeometry(a,st,ins.id===selectedActor,ins.id);
 for(let i=k;i<drawList.length;i++){drawList[i].actorId=ins.id}}}}
 applyInstanceColor18(s,drawList);pruneSurfaceCache();let cameraResult=camFor(),{vp,pos}=cameraResult;lastCameraDrawn=cameraResult.c?.id||null;
 skyTopCur=skyC.top;skyBotCur=skyC.bot;
+let fullDrawList=drawList;drawList=transparent?drawList:previewDrawList22(drawList,vp);try{
 if(useGPU()&&!transparent){try{if(GL.isContextLost())throw Error('WebGL context lost');drawScene(vp,pos,sun,rest,s.ambient,skyC.top,skyC.bot,cleanRender||transparent,transparent);
-let err=GL.getError();if(err!==GL.NO_ERROR)throw Error('WebGL error 0x'+err.toString(16));
+if(gpuProbe||cleanRender){let err=GL.getError();if(err!==GL.NO_ERROR)throw Error('WebGL error 0x'+err.toString(16))}
 if(gpuProbe&&!transparent){let px=new Uint8Array(4),sentinel=0;for(let [x,y] of [[.12,.12],[.85,.85],[.5,.5]]){GL.readPixels(Math.floor((w-1)*x),Math.floor((h-1)*y),1,1,GL.RGBA,GL.UNSIGNED_BYTE,px);if(px[0]===255&&px[1]===0&&px[2]===255)sentinel++}if(sentinel===3)throw Error('GPU did not paint the frame');gpuProbe=false}
 }catch(e){failGPU(e.message);drawSoft(vp,pos,sun,transparent,s.ambient)}}
 else drawSoft(vp,pos,sun,transparent,s.ambient);
+}finally{drawList=fullDrawList}
 /* GL line overlays (editor only) */
 let lines=[];
 function pushSegs(dst,src){/* spread-push blows the stack on dense meshes — chunked instead (fuzzer finding) */
 if(!src||!src.length)return;for(let i=0;i<src.length;i++)dst.push(src[i])}
-if(gridOn&&!watchMode&&!cleanRender&&!transparent)pushSegs(lines,gridLines());
-if(mode==='scene'&&!cleanRender&&!filmPreview&&!watchMode&&!transparent)for(let c of s.cameras){if(viewCam&&c.id===cameraAt()?.id)continue;let segs=cameraGizmoLines(c);if(segs)pushSegs(lines,segs)}
-if(mode==='scene'&&rigVisible&&!cleanRender&&!filmPreview&&!watchMode&&!transparent)pushSegs(lines,rigBoneLines());
+if(gridOn&&!directorFrame23()&&!watchMode&&!cleanRender&&!transparent)pushSegs(lines,gridLines());
+if(mode==='scene'&&!viewCam&&!playing&&!cleanRender&&!filmPreview&&!watchMode&&!transparent)for(let c of s.cameras){if(viewCam&&c.id===cameraAt()?.id)continue;let segs=cameraGizmoLines(c);if(segs)pushSegs(lines,segs)}
+if(mode==='scene'&&!directorFrame23()&&rigVisible&&!cleanRender&&!filmPreview&&!watchMode&&!transparent)pushSegs(lines,rigBoneLines());
 if(editMode==='edit'&&!cleanRender&&!transparent)pushSegs(lines,editWireLines());/* V7-68 */
 if(!transparent){try{drawLinesGL(vp,lines)}catch(e){if(useGPU()){failGPU('Overlay renderer: '+e.message);drawSoft(vp,pos,sun,transparent,s.ambient)}}}
 /* 2D overlay */
 oc.clearRect(0,0,w,h);
-if(!cleanRender&&!filmPreview&&!watchMode&&!transparent){drawGizmoOverlay(vp);drawRigPoints(vp);drawBrushCursor(vp);drawBoxSel()}
+if(!directorFrame23()&&!cleanRender&&!filmPreview&&!watchMode&&!transparent){drawGizmoOverlay(vp);drawRigPoints(vp);drawBrushCursor(vp);drawBoxSel()}
 if(!transparent){drawSubtitle(w,h);drawTitleCard(w,h);drawCards16(w,h)};/* subtitles are shot content: rendered in output */}
-function draw(){if(root.hidden)return;drawFrame(false);updateStats();clockUI()}
+function adaptiveStep23(scale,budget,work,cadence,gpu,baseInterval){
+ let next=scale,perf=budget,threshold=Math.max(gpu?48:125,baseInterval*1.25);
+ if(Math.max(work,cadence)>threshold){next=Math.max(.55,scale*.82);if(gpu&&next<=.67&&cadence>90)perf=true}
+ else if(work<threshold*.45&&cadence<baseInterval*1.35)next=Math.min(1,scale+.08);
+ return {scale:next,budget:perf}
+}
+function draw(){if(root.hidden||sessionRestoring21)return;cancelRenderRequest22();if(!exportBusy&&!cleanRender&&frameMode23!==String(directorFrame23())+'|'+masterAspect())resize(true);let start=performance.now();
+ if(playing&&lastFrameStart23!==null){let dt=start-lastFrameStart23;if(dt>0&&dt<3000)cadence23=cadence23?cadence23*.8+dt*.2:dt}lastFrameStart23=playing?start:null;
+ drawFrame(false);let now=performance.now(),cost=now-start;updateStats(cost);clockUI();
+ if(playing&&previewQuality22==='auto'&&!cleanRender&&!exportBusy&&cost>0){previewCost22=previewCost22?previewCost22*.85+cost*.15:cost;if(now-previewStamp22>1800){let a=adaptiveStep23(previewScale22,adaptiveBudget23,previewCost22,cadence23,useGPU(),frameInterval22());previewStamp22=now;if(a.scale!==previewScale22||a.budget!==adaptiveBudget23){previewScale22=a.scale;adaptiveBudget23=a.budget;requestAnimationFrame(resize)}}}
+}
 let fpsCounter={t:0,frames:0,fps:0};
-function updateStats(){let el=$('kMo');if(!el)return;let now=performance.now();fpsCounter.frames++;
+function updateStats(cost=0){let el=$('kMo');if(!el)return;let now=performance.now();if(playing)fpsCounter.frames++;else{fpsCounter.frames=0;fpsCounter.t=now;fpsCounter.fps=0}if(playing&&now-lastStats22<250)return;lastStats22=now;
 if(now-fpsCounter.t>500){fpsCounter.fps=Math.round(fpsCounter.frames*1000/(now-fpsCounter.t));fpsCounter.t=now;fpsCounter.frames=0}
-let tris=renderStats.tris;el.textContent='▸ '+drawList.length+' draws · '+(tris>1000?(tris/1000).toFixed(1)+'k':tris)+' tris · '+fpsCounter.fps+' fps · '+(useGPU()?(glCap.webgl2?'WebGL2':'WebGL1'):'soft')}
+let tris=renderStats.tris;el.textContent='▸ '+renderStats.draws+' draws · '+(tris>1000?(tris/1000).toFixed(1)+'k':tris)+' tris · '+(playing?fpsCounter.fps+' fps':Math.round(cost)+' ms/frame · paused')+' · '+(useGPU()?(glCap.webgl2?'WebGL2':'WebGL1'):'soft')+' · '+quality22()}
 function rigBoneLines(){let jw=jointWorlds.get(mode==='lab'?'lab':selectedActor);if(!jw)return [];
 let segs=[],par=asset()?chainParents(asset()):PARENT;
 for(let [name,m] of Object.entries(jw)){let p=par[name];if(!p||!jw[p])continue;
@@ -10029,17 +10320,18 @@ return '<label class="kfield"><span>'+esc(label)+(o.type==='range'?'<strong>'+nu
 const slider=(n,p,v,min,max,step=.01)=>field(n,p,v,{type:'range',min,max,step}),textF=(n,p,v)=>field(n,p,v,{type:'text'}),colorF=(n,p,v)=>field(n,p,v,{type:'color'}),selectF=(n,p,v,options)=>field(n,p,v,{options}),item=(label,sub,action,on)=>'<button data-ka="'+action+'" class="kitem '+(on?'sel':'')+'"><span>'+esc(label)+'</span><span class="kbadge">'+esc(sub)+'</span></button>';
 let charTab='shape',editAction='',editActionTime=0,editEmotion='neutral',previewMotion='idle',previewEmotion='neutral',previewSpeak='',previewIntensity=1,previewTone='normal',baseChoice='',weightBoneSel='';
 /* ---------- left panel ---------- */
+let libraryTab23='library';
 function leftPanel(){if(mode==='lab')return labLeft();
-return sec('Add to scene',
+let tabs='<div class="klibrary-tabs23">'+[['library','Assets'],['add','Create'],['scene','Outliner']].map(([id,name])=>btn(name,'librarytab:'+id,libraryTab23===id?'kactive':'')).join('')+'</div>';
+let add=sec('Add to scene',
 grid(...[['cube','Cube'],['sphere','Sphere'],['cylinder','Cylinder'],['cone','Cone'],['torus','Torus'],['plane','Plane'],['capsule','Capsule'],['icosph','Ico sphere']].map(([t,n])=>btn('＋ '+n,'addprim:'+t)),
-btn('＋ Light','addlight'),btn('＋ Camera','addcamera')))+
-sec('Library',
-row(...['tree','house','rock','mountain','path','lantern','wall','roof','column','sun','water'].map(t=>btn(t,'addobj:'+t)))+
-charAssets().map(a=>'<button data-ka="spawnchar:'+a.id+'" class="kitem" draggable="true" data-drag-asset="'+esc(a.id)+'" data-drag-kind="char"><span>'+esc(a.name)+'</span><span class="kbadge">drag → scene</span></button>').join('')+
-propAssets().map(a=>'<button data-ka="spawnprop:'+a.id+'" class="kitem" draggable="true" data-drag-asset="'+esc(a.id)+'" data-drag-kind="prop"><span>'+esc(a.name)+'</span><span class="kbadge">drag → scene</span></button>').join('')+
-row(btn('＋ New character','newchar'),btn('＋ New object model','newprop','kprimary')))+
-sec('Outliner',outlinerTree())+
-sec('History','<div id="kHistory" class="kpart"></div>')}
+btn('＋ Light','addlight'),btn('＋ Camera','addcamera')));
+let library=sec('Library',
+grid(...['tree','house','rock','mountain','path','lantern','wall','roof','column','sun','water'].map(t=>btn(t[0].toUpperCase()+t.slice(1),'addobj:'+t)))+
+charAssets().map(a=>'<button data-ka="spawnchar:'+a.id+'" class="kitem" draggable="true" data-drag-asset="'+esc(a.id)+'" data-drag-kind="char"><span>'+esc(a.name)+'</span><span class="kbadge" aria-label="Add to scene">＋</span></button>').join('')+
+propAssets().map(a=>'<button data-ka="spawnprop:'+a.id+'" class="kitem" draggable="true" data-drag-asset="'+esc(a.id)+'" data-drag-kind="prop"><span>'+esc(a.name)+'</span><span class="kbadge" aria-label="Add to scene">＋</span></button>').join('')+
+row(btn('＋ New character','newchar'),btn('＋ New object model','newprop','kprimary')));
+let out=sec('Outliner',outlinerTree())+sec('History','<div id="kHistory" class="kpart"></div>');return tabs+(libraryTab23==='library'?library:libraryTab23==='add'?add:out)}
 function outlinerTree(){let s=shot(),out=[];
 out.push('<div class="ktree">');
 out.push(treeRow('Terrain & sky','terrain:'+s.id,'△',false));
@@ -10236,6 +10528,7 @@ if(!parent){pendingParent=null;return}
 cmd('Reparent',()=>{keepWorldParent(child,parent)});pendingParent=null;say('Parented — world position kept')}
 function action(act,ev){if(exportBusy)return say('Finish or cancel the render first');let [cmdk,key]=act.split(':'),a=asset(),s=shot(),ins=actor(),o=object(),L=lightSel(),c=cameraSel(),p=a?.parts.find(x=>x.id===selectedPart),cl=ins?.clips.find(x=>x.id===selectedClip),d=ins?.dialogue.find(x=>x.id===selectedSpeech),mo=project.materials.find(x=>x.id===selectedMat);
 switch(cmdk){
+case 'librarytab':if(['library','add','scene'].includes(key))libraryTab23=key;refreshUI();return;
 case 'asset':selectedAsset=key;if(asset()?.kind!=='prop')charTab=charTab==='mesh'?'shape':charTab;selectedPart=null;previewPose=null;clearEditSel();baseChoice='';break;
 case 'newchar':case 'blankchar':cmd('New character',()=>{let n=newChar('Character '+(project.assets.length+1),cmdk==='blankchar');project.assets.push(n);selectedAsset=n.id;charTab=cmdk==='blankchar'?'mesh':'shape';selectedPart=null});break;
 /* V8-06: clones get FRESH part ids — the original keeps its own meshes,
@@ -10382,7 +10675,7 @@ for(let s2 of project.shots)for(let o2 of s2.objects){if(o2.mat===mo.id)o2.mat=n
 if(selectedMat===mo.id)selectedMat=null});else say('Keep at least one material');break
 case 'resetterrain':cmd('Reset terrain',()=>{s.terrainGrid=null;s.terrainVersion=(s.terrainVersion||0)+1});break;
 case 'clearscatter':cmd('Clear scatter',()=>{s.scatter=[]});break;
-case 'stage':stageTool=key;break;
+case 'stage':stageTool=key;if(mode==='scene'&&viewCam&&key!=='select')enterOrbit17();break;
 case 'stagesnap':stageSnapOn=!stageSnapOn;break;
 case 'sym':brushSym[key]=!brushSym[key];break;
 case 'frontbrush':brushFront=!brushFront;break;
@@ -10424,7 +10717,7 @@ u.rate=tone==='excited'?1.18:tone==='whisper'?.78:1;u.pitch=tone==='angry'?.79:t
 function chooseVoice(d){let a=actor();if(a)chooseConversationVoice(shot(),a,d)}
 /* ---------- timeline (dopesheet) ---------- */
 function timelineHTML(){let s=shot(),strip=$('kShots'),savedScroll=strip.scrollLeft||0;
-strip.innerHTML=project.shots.map((x,i)=>'<button data-ka="shot:'+i+'" draggable="true" class="'+(i===shotIndex?'kactive':'')+'" title="drag to reorder">'+(i+1)+' · '+esc(x.name)+' · '+num(x.duration)+'s</button>').join('')+row(btn('◀','shotmove:-1'),btn('＋ Shot','addshot'),btn('Duplicate','dupshot'),btn('Delete','delshot'),btn('▶','shotmove:1'));
+html22('kShots',project.shots.map((x,i)=>'<button data-ka="shot:'+i+'" draggable="true" class="'+(i===shotIndex?'kactive':'')+'" title="'+esc(x.name)+' — drag to reorder"><span class="kshot-index23">'+(i+1)+'</span><bdi>'+esc(x.name)+'</bdi><small>'+num(x.duration)+'s</small></button>').join('')+row(btn('◀','shotmove:-1'),btn('＋ Shot','addshot'),btn('Duplicate','dupshot'),btn('Delete','delshot'),btn('▶','shotmove:1')));
 strip.scrollLeft=savedScroll;let active=strip.querySelector?.('[data-ka="shot:'+shotIndex+'"]');if(active&&strip.clientWidth){let rel=active.getBoundingClientRect().left-strip.getBoundingClientRect().left;if(rel<0)strip.scrollLeft+=rel;else if(rel+active.offsetWidth>strip.clientWidth)strip.scrollLeft+=rel+active.offsetWidth-strip.clientWidth}
 let rail=items=>'<div class="krail">'+items.map(c=>{let x=Vclamp(c.start/s.duration,0,1)*100,w=Vclamp(c.duration/s.duration,0,1-x/100)*100;
 return '<span class="kclip '+(c.voice?'voice ':'')+(c.sel?'sel':'')+'" data-ka="'+c.ka+'" data-actor="'+esc(c.actor||'')+'" data-object="'+esc(c.object||'')+'" data-camera="'+esc(c.camera||'')+'" data-light="'+esc(c.light||'')+'" data-kind="'+esc(c.kind||'')+'" style="left:'+x+'%;width:'+Math.max(1,w)+'%">'+esc(c.label)+'</span>'}).join('')+'<i class="kplayhead" style="left:'+Vclamp(time/s.duration,0,1)*100+'%"></i></div>';
@@ -10437,25 +10730,25 @@ if(a.keys?.length)rows+='<div class="ktrack"><label>↳ transform+pose</label>'+
 for(let o of s.objects)if(o.keys?.length)rows+='<div class="ktrack"><label>'+esc(o.name)+'</label>'+rail(o.keys.map((k,i)=>({start:k.t,duration:.08,label:'◆',ka:'objkey:'+i,object:o.id,kind:'key'})))+'</div>';
 for(let L of s.lights)if(L.keys?.length)rows+='<div class="ktrack"><label>☀ '+esc(L.name)+'</label>'+rail(L.keys.map((k,i)=>({start:k.t,duration:.08,label:'◆',ka:'lightkey:'+i,light:L.id,kind:'key'})))+'</div>';
 for(let c of s.cameras)rows+='<div class="ktrack"><label>▣ '+esc(c.name)+(c.active?' ★':'')+'</label>'+rail(c.keys.map((k,i)=>({start:k.t,duration:.08,label:'◆',ka:'camkey:'+i,camera:c.id,kind:'key'})))+'</div>'}
-$('kTracks').innerHTML=rows;clockUI()}
-function clockUI(){filmUI();syncPreviewSelect17();let c=$('kDirectorStatus');if(c){let d=previewCameraFor17();c.textContent=d?'CAM · '+d.name:'Free orbit';c.title=d?.name||'Free editor camera'}let s=shot(),scr=$('kScrub');if(scr)scr.value=String(Math.round(Vclamp(time/s.duration,0,1)*1000));
+html22('kTracks',rows);clockUI()}
+function clockUI(){let now=performance.now();if(playing&&now-lastClock22<80)return;lastClock22=now;filmUI();syncPreviewSelect17();let c=$('kDirectorStatus');if(c){let d=previewCameraFor17();c.textContent=d?'CAM · '+d.name:'Free orbit';c.title=d?.name||'Free editor camera'}let s=shot(),scr=$('kScrub');if(scr)scr.value=String(Math.round(Vclamp(time/s.duration,0,1)*1000));
 let ck=$('kClock');if(ck)ck.textContent=String(Math.floor(time/60)).padStart(2,'0')+':'+(time%60).toFixed(2).padStart(5,'0');
 for(let x of root.querySelectorAll('.kplayhead'))x.style.left=Vclamp(time/s.duration,0,1)*100+'%';
 let fl=$('kFrameLabel');if(fl)fl.textContent='f '+Math.round(time*fps);
 let ak=$('kAutoKey');if(ak){ak.classList.toggle('kactive',autoKey);ak.textContent=autoKey?'◉ Auto key':'○ Auto key'}}
 let filmPreview=false,lastCameraDrawn=null;
-function pause(){stopMix16();filmPreview=false;playing=false;cancelAnimationFrame(raf);if(voiceAudio)voiceAudio.pause();voiceAudio=null;voicePlayingId=null;
+function pause(){stopMix16();filmPreview=false;playing=false;lastFrameStart23=null;cadence23=0;cancelAnimationFrame(raf);if(voiceAudio)voiceAudio.pause();voiceAudio=null;voicePlayingId=null;
 try{if(window.speechSynthesis)window.speechSynthesis.cancel()}catch(e){}/* V8-59: TTS preview stops with playback */
 for(let [id,au] of audioPool){try{au.pause()}catch(e){}}audioPool.clear();/* V7-80: stop every voice */
 let b=$('kPlay');if(b)b.textContent='▶ Play';if($('kPlayFilm'))$('kPlayFilm').textContent='▶ Play episode';queueView21()}
-function play(){if(playing){pause();return}unlockMix16();let s=shot();
+function play(){if(playing){pause();draw();return}unlockMix16();let s=shot();
 if(time>=s.duration-.01)time=0;if(mode==='scene'){if(previewCamera17===null)viewCam=true;gridOn=false}playing=true;playFrom=time;playT0=performance.now();
 let b=$('kPlay');if(b)b.textContent='Ⅱ Pause';
 let last=0;
 (function tick(now){if(!playing)return;time=playFrom+(now-playT0)/1000;
 if(time>=s.duration){if(mode==='lab'){time=0;playFrom=0;playT0=now}else{time=s.duration;pause();clockUI();draw();return}}
 syncVoice();
-if(now-last>(useGPU()?26:70)||mode==='scene'&&(previewCameraFor17()?.id||null)!==lastCameraDrawn){draw();timelinePlayheadOnly();last=now}
+if(now-last>frameInterval22()||mode==='scene'&&(previewCameraFor17()?.id||null)!==lastCameraDrawn){draw();last=now}
 raf=requestAnimationFrame(tick)})(performance.now())}
 function timelinePlayheadOnly(){clockUI()}
 function filmDuration(){return project.shots.reduce((n,s)=>n+s.duration,0)}
@@ -10465,10 +10758,10 @@ function locateFilm(t){t=Vclamp(t,0,filmDuration());let off=0;for(let i=0;i<proj
 function selectFilmTime(t,refresh=true){let pos=locateFilm(t),changed=shotIndex!==pos.index;shotIndex=pos.index;time=pos.time;selectedShotId=shot().id;
  if(changed&&refresh){selectedActor=shot().actors[0]?.id||null;selectedObject=selectedClip=selectedSpeech=selectedPart=selectedLight=null;selectedCamera=activeCamera()?.id||null;clearEditSel();refreshUI()}return pos}
 function seekFilm(t){if(exportBusy)return;pause();mode='scene';if(previewCamera17===null)viewCam=true;selectFilmTime(t);refreshUI();queueView21();return time}
-function playFilm(){if(exportBusy)return;if(playing){pause();draw();return}unlockMix16();mode='scene';if(previewCamera17===null)viewCam=true;gridOn=false;editMode='object';let start=filmOffset()+time,total=filmDuration();if(start>=total-.01)start=0;
+function playFilm(){if(exportBusy)return;if(playing){pause();draw();return}unlockMix16();if(mode!=='scene'||previewCamera17===null){viewCam=true;previewCamera17='director'}mode='scene';gridOn=false;editMode='object';let start=filmOffset()+time,total=filmDuration();if(start>=total-.01)start=0;
  playing=true;filmPreview=true;playT0=performance.now();$('kPlayFilm').textContent='Ⅱ Pause episode';
  let last=-Infinity;function tick(now){if(!playing||!filmPreview)return;let t=start+(now-playT0)/1000;if(t>=total){selectFilmTime(total);pause();draw();return}
- let pos=locateFilm(t);let changed=pos.index!==shotIndex||(previewCameraFor17(project.shots[pos.index],pos.time)?.id||null)!==lastCameraDrawn;selectFilmTime(t,changed);if(changed||now-last>(useGPU()?32:85)){draw();last=now}syncVoice();raf=requestAnimationFrame(tick)}tick(playT0)
+ let pos=locateFilm(t);let sceneChanged=pos.index!==shotIndex,changed=sceneChanged||(previewCameraFor17(project.shots[pos.index],pos.time)?.id||null)!==lastCameraDrawn;selectFilmTime(t,changed);if(changed||now-last>frameInterval22()){if(!sceneChanged)draw();last=now}syncVoice();raf=requestAnimationFrame(tick)}tick(playT0)
 }
 function shotAudio(s){return audioEvents16(s)}
 function filmUI(){let t=filmOffset()+time,total=filmDuration();let e=$('kFilmScrub');if(e){e.max=String(total);e.value=String(t)}let l=$('kFilmClock');if(l)l.textContent=formatFilmTime(t)+' / '+formatFilmTime(total);let n=$('kFilmCount');if(n)n.textContent=(shotIndex+1)+' / '+project.shots.length+' · '+(shot().chapter||shot().name);let p=$('kPlayFilm');if(p)p.textContent=filmPreview?'Ⅱ Pause episode':'▶ Play episode'}
@@ -10487,15 +10780,12 @@ function seekTo(t){pause();time=Vclamp(t,0,shot().duration);clockUI();draw();que
    gesture START (V7-61/62); free surface-drag restored (V7-18); HTML5
    drag & drop for library assets, timeline clips/keys and shot order
    (V7-13). */
-function refreshUI(){if(root.hidden)return;
+function refreshUI(){if(root.hidden||sessionRestoring21)return;
 document.querySelectorAll('#studio3d [data-kmode]').forEach(x=>x.classList.toggle('kactive',x.dataset.kmode===mode));
 document.querySelectorAll('#studio3d [data-kedit]').forEach(x=>x.classList.toggle('kactive',x.dataset.kedit===editMode));
 let u=$('kUndo'),r2=$('kRedo');if(u)u.disabled=!history.length;if(r2)r2.disabled=!future.length;
 $('kProject').value=project.name;
-let style=$('kStyle');if(style)style.textContent='Art direction';let st=$('kStageTools');if(st)st.innerHTML=row(
-...[['select','⌖ Select'],['move','✥ Move'],['rotate','↻ Rotate'],['scale','⤢ Scale'],['orbit','⊙ Orbit'],...(mode==='scene'?[['terrain','▲ Terrain'],['scatter','✿ Scatter']]:[])].map(([t,n])=>btn(n,'stage:'+t,stageTool===t?'kactive':'')),
-btn(stageSnapOn?'Snap ✓':'Snap','stagesnap',stageSnapOn?'kactive':''),
-btn(editWire?'Wire ✓':'Wire','wire',editWire?'kactive':''));
+let style=$('kStyle');if(style)style.textContent='Art direction';let st=$('kStageTools');if(st)html22('kStageTools','<div class="ktools-main23">'+[['select','⌖ Select'],['move','✥ Move'],['rotate','↻ Rotate'],['scale','⤢ Scale'],['orbit','⊙ Orbit']].map(([t,n])=>btn(n,'stage:'+t,stageTool===t?'kactive':'')).join('')+'</div><details class="kpop23 ktools-more23"><summary>More ▾</summary><div class="kpopbody23"><div class="kgrid">'+[...(mode==='scene'?[['terrain','Terrain'],['scatter','Scatter']].map(([t,n])=>btn(n,'stage:'+t,stageTool===t?'kactive':'')):[]),btn(stageSnapOn?'Snap ✓':'Snap','stagesnap',stageSnapOn?'kactive':''),btn(editWire?'Wire ✓':'Wire','wire',editWire?'kactive':'')].join('')+'</div></div></details>');
 $('kCameraView')?.classList.toggle('kactive',viewCam);
 $('kGrid')?.classList.toggle('kactive',gridOn);
 let hint=$('kHint');
@@ -10506,10 +10796,10 @@ stageTool==='terrain'?'Terrain: drag on the ground · Shift-drag orbits':
 stageTool==='scatter'?'Scatter: drag to plant · Ctrl-drag erases · Shift-drag orbits':
 'Click to select & recolor · Drag object to move · Shift-drag pans · Wheel zooms';
 let vl=$('kViewLabel');if(vl)vl.textContent=mode==='lab'?(asset()?.kind==='prop'?'MODEL LAB':'CHARACTER LAB'):'SCENE · '+editMode.toUpperCase();
-$('kLeft').innerHTML=leftPanel();$('kRight').innerHTML=rightPanel();
+updatePanels22();
 updateUndoUI();timelineHTML();draw();artPanel()}
 function viewState(){return cam.ortho?'ortho':'persp'}
-function setTool(t){stageTool=t;refreshUI()}
+function setTool(t){stageTool=t;if(mode==='scene'&&viewCam&&t!=='select')enterOrbit17();refreshUI()}
 function canvasPointerDown(e){if(e.button!==0)return;if(mode==='scene'&&(playing||watchMode)){startOrbit(e);return}let [mx,my]=eventPoint(e);
 if(e.shiftKey||e.altKey||stageTool==='orbit'&&editMode==='object'){startOrbit(e);return}
 /* ---- edit mode: gizmo first, then click/box threshold (V7-14) ---- */
@@ -10553,12 +10843,12 @@ function startOrbit(e){enterOrbit17();dragKind='orbit';orbit={x:e.clientX,y:e.cl
 function capture(e){try{for(let el of [cv,fallback])el.setPointerCapture?.(e.pointerId)}catch(err){}}
 let dragKind=null,orbit=null,dragIK=null,terrainBeforeSnap=null,terrainBeforeGrid=null,scatterBeforeSnap=null,scatterBeforeN=0,lastScatterAt=[1e9,1e9];/* V8-40: null — never a truthy 'none' */
 function canvasPointerMove(e){let [mx,my]=eventPoint(e);
-if(!dragKind){if(editMode==='sculpt'){sculptCursor=[mx,my];drawFrame(false);updateStats()}else sculptCursor=null;return}
+if(!dragKind){if(editMode==='sculpt'){sculptCursor=[mx,my];requestDraw22()}else sculptCursor=null;return}
 if(dragKind==='orbit'&&orbit){let dx=e.clientX-orbit.x,dy=e.clientY-orbit.y;
 if(e.shiftKey){let r2=cam.yaw*D,scale=cam.dist*.0016;cam.target=V(orbit.target,[-Math.cos(r2)*dx*scale,dy*scale,Math.sin(r2)*dx*scale])}
 else{cam.yaw=orbit.yaw-dx*.4;cam.pitch=Vclamp(orbit.pitch+dy*.35,-78,78);cam.ortho=false}
-viewCam=false;draw();return}
-if(dragKind==='box'&&boxSel){boxSel[2]=mx;boxSel[3]=my;drawFrame(false);updateStats();return}
+viewCam=false;requestDraw22();return}
+if(dragKind==='box'&&boxSel){boxSel[2]=mx;boxSel[3]=my;requestDraw22();return}
 if(dragKind==='sculpt'){sculptCursor=[mx,my];if(!lastStamp||Math.hypot(mx-lastStamp[0],my-lastStamp[1])>=Math.max(2,brushRadius*.12))brushStroke(e);return}
 if(dragKind==='transform'){updateTransform(mx,my);return}
 if(dragKind==='ik'&&dragIK){let ray=pickRay(mx,my),jw=jointWorlds.get(mode==='lab'?'lab':selectedActor);
@@ -10670,13 +10960,13 @@ if(k==='f'){action('frameselect');return}
 if(k==='arrowleft'){seekTo(time-1/fps);return}if(k==='arrowright'){seekTo(time+1/fps);return}});
 /* ---- pointer wiring ---- */
 for(let el of [cv,fallback]){
-el.addEventListener('pointerdown',e=>{if(canvasPointerDown(e)===false)return;e.preventDefault()});
-el.addEventListener('pointermove',canvasPointerMove);
-el.addEventListener('pointerup',canvasPointerUp);
-el.addEventListener('pointercancel',canvasPointerCancel);/* V7-21: discard, don't commit */
-el.addEventListener('pointerleave',()=>{if(!dragKind){sculptCursor=null;drawFrame(false);updateStats()}});
+el.addEventListener('pointerdown',e=>{if(touchDown22(e)){e.preventDefault();return}if(canvasPointerDown(e)===false)return;e.preventDefault()});
+el.addEventListener('pointermove',e=>{if(!touchMove22(e))canvasPointerMove(e)});
+el.addEventListener('pointerup',e=>{if(!touchUp22(e))canvasPointerUp(e)});
+el.addEventListener('pointercancel',e=>{if(!touchUp22(e))canvasPointerCancel()});/* V7-21: discard, don't commit */
+el.addEventListener('pointerleave',()=>{if(!dragKind&&sculptCursor){sculptCursor=null;requestDraw22()}});
 el.addEventListener('wheel',e=>{e.preventDefault();enterOrbit17();
-cam.dist=Vclamp(cam.dist*Math.exp(e.deltaY*.001),.4,60);draw()},{passive:false});
+cam.dist=Vclamp(cam.dist*Math.exp(e.deltaY*.001),.4,300);requestDraw22();queueView21()},{passive:false});
 /* V8 (V7-13): drop library assets onto the surface under the cursor — the
    real geometry first (roofs, rocks, terrain mesh), the ground plane as
    fallback (V8-39) */
@@ -10691,10 +10981,14 @@ action('dropasset:'+kind+'@'+id+'@'+(at[0].toFixed(2))+'@'+(at[2].toFixed(2)))})
 
 
 /* ================= 14 · BOOT, HEADER WIRING, TEST API ============ */
-function resize(){let r=$('kWrap').getBoundingClientRect();if(r.width<2||r.height<2)return;let rw=r.width,rh=r.height;if(watchMode){let a=masterAspect();rw=Math.min(rw,rh*a);rh=rw/a}let k=Math.min(1,1920/rw,1200/rh),w=Math.max(2,Math.round(rw*k)),h=Math.max(2,Math.round(rh*k));if(cv.width!==w||cv.height!==h){for(let c of [cv,fallback,ov]){c.width=w;c.height=h}gpuProbe=true}draw()}
+let frameMode23='';
+function directorFrame23(){return mode==='scene'&&!!previewCameraFor17()}
+function stageFrame23(w,h,director=directorFrame23(),aspect=masterAspect()){if(!director)return [w,h];let a=Math.min(w,h*aspect);return [a,a/aspect]}
+function resize(skipDraw=false){if(exportBusy||cleanRender)return;let r=$('kWrap').getBoundingClientRect();if(r.width<2||r.height<2)return;let director=directorFrame23(),[rw,rh]=stageFrame23(r.width,r.height,director),[w,h]=previewSize22(rw,rh);frameMode23=String(director)+'|'+masterAspect();for(let c of [cv,fallback,ov]){c.style.width=rw+'px';c.style.height=rh+'px'}if(cv.width!==w||cv.height!==h){for(let c of [cv,fallback,ov]){c.width=w;c.height=h}gpuProbe=true;if(skipDraw!==true)draw()}else if(skipDraw!==true)requestDraw22()}
 function wire(id,ev,fn){let el=$(id);if(el)el[ev]=fn}
 root.addEventListener('click',e=>{let b=e.target.closest('button');
 if(!b)return;
+let popup=b.closest('.kpop23');if(popup)popup.removeAttribute('open');
 if(b.dataset.kmode){setMode(b.dataset.kmode);return}
 if(b.dataset.kedit){setEditMode(b.dataset.kedit);return}
 if(b.dataset.kview){enterOrbit17();cam.ortho=b.dataset.kview==='ortho';
@@ -10784,14 +11078,18 @@ afterShotSwitch()});
 wire('kLegacy','onclick',()=>{pause();$('kArtPanel').hidden=true;root.hidden=true;let b=$('kReturn');if(b)b.hidden=false});
 wire('kReturn','onclick',()=>{root.hidden=false;let b=$('kReturn');if(b)b.hidden=true;resize();refreshUI()});
 let watchMode=false,subtitleLang="en";
-function toggleWatch(){watchMode=!watchMode;root.classList.toggle('watch',watchMode);$('kWatch').textContent=watchMode?'Exit watch':'Watch';if(watchMode){mode='scene';if(previewCamera17===null)viewCam=true;gridOn=false;editMode='object'}refreshUI();requestAnimationFrame(resize)}
+function toggleWatch(){closeDrawers22();watchMode=!watchMode;root.classList.toggle('watch',watchMode);$('kWatch').textContent=watchMode?'Exit watch':'Watch';if(watchMode){mode='scene';previewCamera17='director';viewCam=true;gridOn=false;editMode='object'}refreshUI();requestAnimationFrame(resize)}
 wire('kWatch','onclick',toggleWatch);function updateCaptionButton(){let b=$('kCaptionLang');if(b)b.textContent='CC '+subtitleLang.toUpperCase()}wire('kCaptionLang','onclick',()=>{subtitleLang={en:'fa',fa:'off',off:'en'}[subtitleLang];updateCaptionButton();draw()});
-wire('kLeftToggle','onclick',()=>{if(innerWidth<=850){root.classList.toggle('showLeft');root.classList.remove('showRight')}else root.classList.toggle('hideLeft');requestAnimationFrame(resize)});
-wire('kRightToggle','onclick',()=>{if(innerWidth<=850){root.classList.toggle('showRight');root.classList.remove('showLeft')}else root.classList.toggle('hideRight');requestAnimationFrame(resize)});
+wire('kLeftToggle','onclick',()=>{if(innerWidth<=1050)drawer22('assets');else{root.classList.toggle('hideLeft');updatePanels22();updateUndoUI();requestAnimationFrame(resize)}});wire('kRightToggle','onclick',()=>{if(innerWidth<=1050)drawer22('inspect');else{root.classList.toggle('hideRight');updatePanels22();requestAnimationFrame(resize)}});
+wire('kMenuToggle22','onclick',()=>menu22());wire('kSearch22','oninput',filterAssets22);
+wire('kQuality22','onchange',e=>setPreviewQuality22(e.target.value));wire('kZoomIn22','onclick',()=>zoom22(.8));wire('kZoomOut22','onclick',()=>zoom22(1.25));wire('kTimelineToggle22','onclick',toggleTimeline22);wire('kTimelineShots22','onclick',()=>timelineTab22('shots'));wire('kTimelineTracks22','onclick',()=>timelineTab22('tracks'));
+root.addEventListener('click',e=>{let b=e.target.closest('[data-nav22]');if(b){let key=b.dataset.nav22;if(key==='stage'){closeDrawers22();menu22(false);if(watchMode)toggleWatch()}else if(key==='assets'||key==='inspect'){menu22(false);drawer22(key)}else if(key==='timeline'){closeDrawers22();menu22(false);if(watchMode)toggleWatch();toggleTimeline22()}else{closeDrawers22();menu22()}return}if(e.target.closest('[data-close-drawer22]')){closeDrawers22();return}let c=e.target.closest('[data-command22]');if(c){menu22(false);$(c.dataset.command22)?.click();return}if(e.target.closest('#kMenu22 button')&&!e.target.closest('#kMenuToggle22'))menu22(false)});
+document.addEventListener('click',e=>{if(!$('kMenu22').hidden&&!e.target.closest('#kMenu22,#kMenuToggle22,[data-nav22="tools"]'))menu22(false)});window.addEventListener('keydown',e=>{if(e.key==='Escape'){menu22(false);closeDrawers22()}});window.addEventListener('resize',()=>{if(innerWidth>1050){closeDrawers22();updatePanels22();updateUndoUI()}});
+wire('legacyLayers22','onclick',()=>{let a=document.querySelector('.app');a.classList.toggle('legacyLeft22');a.classList.remove('legacyRight22')});wire('legacyInspect22','onclick',()=>{let a=document.querySelector('.app');a.classList.toggle('legacyRight22');a.classList.remove('legacyLeft22')});
 wire('kRenderMode','onclick',()=>{if(!GL||gpuFailed){notify(gpuFailure||'GPU unavailable in this browser');return}forceSoftware=!forceSoftware;gpuProbe=true;renderSurface();draw()});
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&watchMode)toggleWatch()});
 renderSurface();
-wire('kFit','onclick',()=>{fitView();refreshUI()});
+wire('kFit','onclick',()=>{fitView();refreshUI()});wire('kReframe23','onclick',reframeCamera23);
 wire('kGrid','onclick',()=>{gridOn=!gridOn;draw();refreshUI()});
 /* V8-02: the toon stepper is a real command — undoable, dirty-flagged, autosaved */
 let artScope='project',artTargetId='',artEase='smooth',artAdvanced=false;
@@ -10814,7 +11112,7 @@ wire('kArtPanel','onchange',e=>{let el=e.target;if(el.id==='artScope'){artScope=
 wire('kArtPanel','onclick',e=>{let b=e.target.closest('[data-art-action]');if(!b)return;let act=b.dataset.artAction;if(act==='close'){$('kArtPanel').hidden=true;return}if(exportBusy)return;let [,,tar,prop,keyable]=artTarget(),l=copy(tar[prop]||artLayer()),[op,i]=act.split(':');if(op==='seek'){pause();time=l.keys[Number(i)].t;draw();artPanel();return}if(op==='inherit'){artApply(tar,prop,null);artPanel();return}if(op==='reset'){l.overrides={};if(l.keys.length)artSetKey(l,Math.min(shot().duration,Math.round(time*fps)/fps),artValues(l),l.influence,artEase)}if(op==='key'&&keyable)artSetKey(l,Math.min(shot().duration,Math.round(time*fps)/fps),artValues(l),l.influence,artEase);if(op==='delete')l.keys.splice(Number(i),1);if(op==='clear')l.keys=[];artApply(tar,prop,l);artPanel()});
 $('kArtPanel').addEventListener('toggle',e=>{if(e.target.id==='artDetails')artAdvanced=e.target.open},true);
 
-wire('kCameraView','onclick',()=>setPreviewCamera17(viewCam?'orbit':'director'));
+wire('kCameraView','onclick',()=>{if(mode==='scene')setPreviewCamera17(directorFrame23()?'orbit':'director')});
 function cameraCutPanel(){let el=$('kCutList');el.innerHTML=(shot().cameraCuts||[]).map((q,i)=>'<div class="ksection">'+num(q.t)+'s · '+esc(shot().cameras.find(c=>c.id===q.cameraId)?.name||'Missing camera')+' <button data-cut-del="'+i+'">Remove</button></div>').join('')||'<p class="knote">No cuts. Active camera is used.</p>';let list=$('kCutCamera');list.innerHTML=shot().cameras.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>').join('');$('kCutAt').textContent='At playhead: '+num(time)+'s'}
 wire('kCuts','onclick',()=>{pause();cameraCutPanel();$('kCutDialog').showModal()});
 wire('kCutClose','onclick',()=>closeDlg('kCutDialog'));
@@ -11108,9 +11406,9 @@ function setPreviewCamera17(value){
  syncPreviewSelect17();clockUI();draw();queueView21();
 }
 function syncPreviewSelect17(){
- let el=$('kPreviewCamera17');if(!el)return;let s=shot(),sig=s.id+'|'+s.cameras.map(c=>c.id+':'+c.name).join('|');
+ let el=$('kPreviewCamera17');if(!el)return;let b=$('kCameraView');if(b){b.disabled=mode!=='scene';b.classList.toggle('kactive',!!previewCameraFor17());b.textContent=previewCameraFor17()?'Director':'Orbit';b.setAttribute('aria-pressed',String(!!previewCameraFor17()))}let s=shot(),sig=s.id+'|'+s.cameras.map(c=>c.id+':'+c.name).join('|');
  if(sig!==previewOptions17){previewOptions17=sig;el.innerHTML='<option value="director">Director cuts</option><option value="orbit">Free orbit</option>'+s.cameras.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>').join('')}
- let value=!viewCam?'orbit':previewCamera17&&s.cameras.some(c=>c.id===previewCamera17)?previewCamera17:'director';if(el.value!==value)el.value=value;
+ let value=!previewCameraFor17()?'orbit':previewCamera17&&s.cameras.some(c=>c.id===previewCamera17)?previewCamera17:'director';if(el.value!==value)el.value=value;
 }
 wire('kPreviewCamera17','onchange',e=>setPreviewCamera17(e.target.value));
 wire('kViewCycle17','onclick',()=>{if(exportBusy)return;enterOrbit17();viewCycle17=(viewCycle17+1)%4;cam.yaw=[0,90,180,0][viewCycle17];cam.pitch=[8,8,8,75][viewCycle17];cam.ortho=false;clockUI();draw()});
@@ -11447,7 +11745,7 @@ wire('kModelActivate19','onclick',async()=>{if(modelBusy18||ttsBusy17)return;try
 $('kModelCards19').addEventListener('click',async e=>{let b=e.target.closest('[data-activate-engine19]');if(!b||modelBusy18||ttsBusy17)return;try{await activateModel19(b.dataset.activateEngine19,b.dataset.activateVoice19,$('kModelTarget20').value);await modelStatus18()}catch(err){$('kModelStatus18').textContent=err.message}});
 
 /* deterministic regression test API (extends v6 window.KomaCel) */
-window.KomaCel={queueAutosave,flushSession21,recoverAutosave,bootSession21,workspace21,persistView21,sessionStatus:()=>({ready:sessionReady21,revision:sessionRevision21,saved:sessionSaved21,pending:!!sessionPending21,error:sessionError21}),generateTTS17,setCharacterVoice20,voiceJobs20,voiceStale20,voiceSpeed20,resolveRoute19,activateModel19,modelReadiness19,routeSettings19,lineVoice18,modelInstall18,stretchPcm18,screenPt,pickAt,canvasPointerDown,canvasPointerMove,canvasPointerUp,selection18,tintInstance18,applyInstanceColor18,modelURL18,modelFiles18,decodePiperWav18,applyPalette18,setPreviewCamera17,previewCameraFor17,enterOrbit17,commitVoice17,ttsVoice17,ttsWorkerSource17,play,pause,isPlaying:()=>playing,actorTravel,gait16,conversation16,conversationAdd,conversationCameras,dialogueTurns,topology16,repairTopology16,modelTopology16,repairModel16,sculptFace16,freezeCharacter16,packLibrary16,mergeLibrary16,audioEvents16,attachVoice16,get project(){return project},set project(v){loadProject(v,true)},
+window.KomaCel={adaptiveStep23,mountainGeo23,reframeCamera23,fitBounds23,fitView,stageFrame23,directorFrame23,resize,previewSize22,lowGeo22,visibleDraw22,quality22,setPreviewQuality22,previewDrawList22,touchDown22,touchMove22,touchUp22,queueAutosave,flushSession21,recoverAutosave,bootSession21,workspace21,persistView21,sessionStatus:()=>({ready:sessionReady21,revision:sessionRevision21,saved:sessionSaved21,pending:!!sessionPending21,error:sessionError21}),generateTTS17,setCharacterVoice20,voiceJobs20,voiceStale20,voiceSpeed20,resolveRoute19,activateModel19,modelReadiness19,routeSettings19,lineVoice18,modelInstall18,stretchPcm18,screenPt,pickAt,canvasPointerDown,canvasPointerMove,canvasPointerUp,selection18,tintInstance18,applyInstanceColor18,modelURL18,modelFiles18,decodePiperWav18,applyPalette18,setPreviewCamera17,previewCameraFor17,enterOrbit17,commitVoice17,ttsVoice17,ttsWorkerSource17,play,pause,isPlaying:()=>playing,actorTravel,gait16,conversation16,conversationAdd,conversationCameras,dialogueTurns,topology16,repairTopology16,modelTopology16,repairModel16,sculptFace16,freezeCharacter16,packLibrary16,mergeLibrary16,audioEvents16,attachVoice16,get project(){return project},set project(v){loadProject(v,true)},
 validate:validateProject,migrateV6,loadProject,blendKey,mesh:()=>drawList,engine:()=>useGPU()?(glCap.webgl2?'webgl2':'webgl1'):'software',rendererState:()=>({gpu:useGPU(),reason:gpuFailure}),resize,
 get time(){return time},set time(v){time=v;draw()},
 action,change,undo:doUndo,redo:doRedo,
@@ -11464,7 +11762,7 @@ diag:()=>validateProject(project,true),_ed:()=>({selMode:ED.selMode,verts:ED.vSe
 /* boot */
 try{registerAllMeshes()}catch(e){console.warn('boot',e)}
 new ResizeObserver(resize).observe($('kWrap'));
-setMode('scene');previewCamera17=null;refreshUI();resize();window.KomaCel.ready=bootSession21();if(document.fonts?.load)document.fonts.load('600 18px KomaCaption').then(()=>draw()).catch(()=>{});
+$('kQuality22').value=previewQuality22;mode='scene';cam={yaw:23,pitch:13,dist:8.2,target:[0,1,0],ortho:false,focal:42};previewCamera17=null;viewCam=false;resize(true);window.KomaCel.ready=bootSession21().then(()=>{resize(true);refreshUI()});if(document.fonts?.load)document.fonts.load('600 18px KomaCaption').then(()=>draw()).catch(()=>{});
 })();
 
 </script>
