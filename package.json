@@ -1,0 +1,11 @@
+{
+  "name": "koma-studio-dev",
+  "private": true,
+  "scripts": {
+    "test": "node tests/browser.mjs",
+    "demos": "node demos/build.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

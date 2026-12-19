@@ -2131,6 +2131,7 @@
     }
 
     #studio3d [hidden],
+    #kWorkspace2D[hidden],
     #kReturn[hidden] {
       display: none !important
     }
@@ -2143,6 +2144,7 @@
       display: none !important
     }
   </style>
+  <style>
   /* ===== KOMA v8 3D studio additions ===== */
   #studio3d .kmodetabs{display:flex;gap:3px;background:#141a24;border:1px solid #303745;border-radius:7px;padding:3px}
   #studio3d .kmodetabs button{border:0;background:transparent;color:#aab5c5;font-size:12px;min-height:26px;padding:3px
@@ -2169,6 +2171,8 @@
   #studio3d dialog::backdrop{background:#0009}
   #studio3d dialog h2{margin:0 0 12px;font-size:17px}
   #studio3d dialog .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;flex-wrap:wrap}
+
+  </style>
 
   <!-- Embedded Noto Sans Arabic license:
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
@@ -5020,11 +5024,35 @@ License-Reference: /usr/share/common-licenses/GPL-3
       }
     }
   </style>
+  <style>
+    @media (max-width: 760px) {
+      body:has(#kWorkspace2D:not([hidden])) .app { min-height: 100dvh; }
+    }
+    #kLibraryDialog, #kPlateDialog, #kAudioDialog {
+      box-sizing: border-box;
+      max-inline-size: min(94vw, 36rem);
+      max-block-size: 88dvh;
+      overflow: auto;
+    }
+    #kCheckpointList { inline-size: 100%; }
+    #kDemoList { list-style: none; margin: 0; padding: 0; }
+    #kDemoList li { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-block: .35rem; }
+    #kDemoList a { color: #a4e7d8; margin-inline-start: auto; }
+    .kplate-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .5rem; }
+    .kplate-fields input { display: block; inline-size: 100%; }
+    #kPlateName { overflow-wrap: anywhere; }
+    @media (pointer: coarse) {
+      :is(#kLibraryDialog, #kPlateDialog, #kAudioDialog) :is(button, input, select, a) {
+        min-block-size: 44px;
+        min-inline-size: 44px;
+      }
+      #kDemoList a { display: inline-grid; place-items: center; }
+    }
+  </style>
 </head>
-
 <body>
   <div id="kRestoreGate21" hidden>Opening locally saved production…</div>
-  <div class="app">
+  <div class="app" id="kWorkspace2D" hidden>
     <header class="top"><button id="legacyLayers22" class="legacy-drawer22">Layers</button><button id="legacyInspect22"
         class="legacy-drawer22">Inspector</button>
       <div class="brand">
@@ -5196,7 +5224,7 @@ License-Reference: /usr/share/common-licenses/GPL-3
   </dialog>
   <div id="studio3d">
     <header class="khead">
-      <div class="kbrand"><span>◈</span>KOMA <b>v23</b></div>
+      <div class="kbrand"><span>◈</span>KOMA <b>v24</b></div>
       <div class="kproject22"><input dir="auto" id="kProject" aria-label="Production name"></div>
       <div class="kmodetabs"><button data-kmode="lab">Model lab</button><button data-kmode="scene"
           class="kactive">Scene</button></div>
@@ -5211,7 +5239,7 @@ License-Reference: /usr/share/common-licenses/GPL-3
       <div id="kMenu22" class="kmenu22" hidden>
         <div class="kmenu-groups22">
           <div class="kmenu-group22">
-            <h3>Production</h3><button id="kNew">New</button><button id="kOpen">Open ZIP / JSON</button><button
+            <h3>Production</h3><button id="kLibrary">Projects &amp; demos</button><button id="kNew">New</button><button id="kOpen">Open ZIP / JSON</button><button
               id="kTransfer" title="Import and export complete production">⇄ Project I/O</button><button id="kRecover"
               title="Restore locally saved production">↺ Recover</button><button data-command22="kSaveLocal21">Save
               locally</button><button data-command22="kUndo">Undo</button><button data-command22="kRedo">Redo</button>
@@ -5222,7 +5250,7 @@ License-Reference: /usr/share/common-licenses/GPL-3
               id="kModelHeader18">TTS models</button>
           </div>
           <div class="kmenu-group22">
-            <h3>Model & rendering</h3><button id="kImportOBJ18"
+            <h3>Model & rendering</h3><button id="kPlates">Shot compositor</button><button id="kImportOBJ18"
               title="Import an OBJ mesh in the current scene or model lab">Import OBJ</button><button
               id="kTopo16">Topology</button><button id="kRenderMode"
               title="Switch between GPU and software rendering">GPU / CPU</button><button id="kCaptionLang"
@@ -5325,7 +5353,7 @@ License-Reference: /usr/share/common-licenses/GPL-3
     <footer class="kstatus"><strong id="kEngine">3D renderer</strong><span id="kStatus">Ready</span><button
         id="kSaveLocal21" title="Save complete production to browser storage now">Save locally</button><span
         id="kSaveState21" role="status">Checking recovery…</span><button id="kCancelRender" hidden>Cancel
-        render</button><span class="kspacer"></span><span>KOMA v23</span></footer>
+        render</button><span class="kspacer"></span><span>KOMA v24</span></footer>
     <nav class="kmobile22" aria-label="Workspace"><button data-nav22="stage"
         class="kactive"><span>▣</span>Stage</button><button data-nav22="assets"><span>◫</span>Assets</button><button
         data-nav22="inspect"><span>☷</span>Inspector</button><button
@@ -5333,28 +5361,66 @@ License-Reference: /usr/share/common-licenses/GPL-3
     </nav>
   </div><button id="kReturn" class="primary" hidden style="position:fixed;z-index:499;right:12px;top:62px">Back to 3D
     studio</button>
+  <dialog id="kLibraryDialog" aria-labelledby="kLibraryTitle">
+    <h2 id="kLibraryTitle">Projects &amp; demos</h2>
+    <h3>Local checkpoints</h3>
+    <label for="kCheckpointList">Saved productions</label>
+    <select id="kCheckpointList" size="4"></select>
+    <p id="kCheckpointStatus" role="status"></p>
+    <div class="actions">
+      <button id="kCheckpointSave">Create checkpoint</button><button id="kCheckpointOpen" disabled>Open checkpoint</button>
+      <button id="kCheckpointDownload" disabled>Download checkpoint ZIP</button>
+    </div>
+    <h3>Demo productions</h3>
+    <ul id="kDemoList"></ul>
+    <p id="kDemoStatus" role="status"></p>
+    <div class="actions"><button id="kLibraryClose">Close</button></div>
+  </dialog>
   <dialog id="kNewDialog">
     <h2>New production</h2>
-    <p class="knote">Start empty, or load the demo scene to explore. Unsaved work is lost.</p>
+    <p class="knote">Start empty or open the Mountain Pass sample. Edited productions are backed up to local checkpoints before switching.</p>
     <div class="actions"><button id="kCloseNew">Cancel</button><button id="kNewDemo" class="secondary">Mountain pass
         demo</button><button id="kNewEmpty" class="kprimary">Empty production</button></div>
+  </dialog>
+  <dialog id="kPlateDialog" aria-labelledby="kPlateTitle">
+    <h2 id="kPlateTitle">Shot compositor</h2>
+    <p class="knote">Background sits behind geometry. Foreground sits above it. Plates follow the authored frame in camera view.</p>
+    <label>Layer <select id="kPlateSlot"><option value="background">Background</option><option value="foreground">Foreground</option></select></label>
+    <p id="kPlateName" role="status"></p>
+    <label><input id="kPlateGround" type="checkbox"> Show 3D ground in camera view</label>
+    <div class="actions"><button id="kPlateImport">Import image</button><button id="kPlateClose">Close</button></div>
+    <input id="kPlateFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+    <div id="kPlateEdit">
+      <form id="kPlateForm">
+        <div class="kplate-fields">
+          <label>Horizontal offset <input required name="x" type="number" step="any" min="-2" max="2"></label>
+          <label>Vertical offset <input required name="y" type="number" step="any" min="-2" max="2"></label>
+          <label>Scale <input required name="scale" type="number" step="any" min=".1" max="5"></label>
+          <label>Opacity <input required name="opacity" type="number" step="any" min="0" max="1"></label>
+        </div>
+        <div class="actions"><button type="submit">Set base</button><button id="kPlateKey" type="submit">Key at playhead</button></div>
+      </form>
+      <div class="actions"><label>Keyframes <select id="kPlateKeys" size="3"></select></label>
+        <button id="kPlateDeleteKey">Delete key</button><button id="kPlateRemove">Remove image</button>
+      </div>
+    </div>
   </dialog>
   <dialog id="kExportDialog">
     <h2>Render & export</h2>
     <p class="knote">PNG batches use exact frame times. Real-time WebM may skip frames if the renderer falls behind; the
       audio clock remains authoritative.</p>
     <div class="actions"><button id="kCloseExport">Cancel</button><button id="kPngFrame" class="secondary">PNG
-        frame</button><button id="kPngSeq" class="secondary">PNG sequence ZIP</button><button id="kWebM"
+        frame</button><button id="kPngSeq" class="secondary">PNG sequence ZIP</button><button id="kPngAlpha">Transparent PNG</button><button id="kWebM"
         class="kprimary">WebM + audio</button><button id="kObj" class="secondary">Scene OBJ</button><button
         id="kFilmWebM">Episode WebM + audio (real time)</button><button id="kFilmBatch">Episode PNG frame
-        batch</button><button id="kFilmAudio">Episode master WAV</button></div>
+        batch</button><button id="kFilmAudio">Episode master WAV</button><button id="kFilmStems">Audio stems ZIP</button></div>
   </dialog>
   <dialog id="kTransferDialog">
     <h2>Production import / export</h2>
     <p id="kTransferInfo"></p>
     <p class="knote">A .koma.zip archive includes the entire 3D production, all shots, characters, props, meshes, rigs,
       animation, cameras, audio, embedded 2D workspace and playback settings. ZIP/JSON import is supported; no linked
-      media files required. Import replaces the current production; export first if needed.</p>
+      media files required. Opening a production creates a local checkpoint of the current work.</p>
     <div class="actions"><button id="kTransferClose">Close</button><button id="kTransferImport">Import complete
         project</button><button id="kTransferExport" class="kprimary">Export compressed ZIP</button><button
         id="kPackCast">Cast + geometry</button><button id="kPackMaterials">Materials</button><button
@@ -5368,8 +5434,22 @@ License-Reference: /usr/share/common-licenses/GPL-3
         playhead</button></div>
   </dialog>
   <dialog id="kAudioDialog">
-    <h2>Shot music & sound effects</h2>
-    <div id="kAudioList"></div><input id="kAudioFile" type="file" accept="audio/*" hidden>
+    <h2>Shot soundtrack</h2>
+    <div id="kAudioList"></div>
+    <form id="kSoundtrackForm" hidden>
+      <h3 id="kSoundtrackName"></h3>
+      <div class="kplate-fields">
+        <label>Role <select name="role"><option value="sfx">Sound effects</option><option value="music">Music</option><option value="ambience">Ambience</option></select></label>
+        <label>Start (s) <input name="start" type="number" step="any" min="0" required></label>
+        <label>Duration (s) <input name="duration" type="number" step="any" min=".001" required></label>
+        <label>Gain <input name="gain" type="number" step="any" min="0" max="1" required></label>
+        <label>Pan <input name="pan" type="number" step="any" min="-1" max="1" required></label>
+        <label>Fade in (s) <input name="fadeIn" type="number" step="any" min="0" required></label>
+        <label>Fade out (s) <input name="fadeOut" type="number" step="any" min="0" required></label>
+      </div>
+      <p id="kSoundtrackStatus" role="status"></p>
+      <div class="actions"><button type="submit">Apply clip settings</button></div>
+    </form><input id="kAudioFile" type="file" accept="audio/*" hidden>
     <div class="actions"><button id="kCloseAudio">Close</button><button id="kAudioAdd" class="kprimary">Import
         soundtrack</button></div>
   </dialog>
@@ -5624,6 +5704,7 @@ License-Reference: /usr/share/common-licenses/GPL-3
     }
   </style>
   <aside id="kArtPanel" hidden aria-label="Art direction"></aside>
+
   <script>
 
     'use strict';
@@ -5990,7 +6071,14 @@ License-Reference: /usr/share/common-licenses/GPL-3
       } if (m.characterAssets) { for (let [k, a] of Object.entries(m.characterAssets)) { if (!id(k) || typeof a.name !== 'string' || !a.look || !a.parts) fail('Invalid character asset'); a.look = { ...look(), ...a.look }; for (let [n, v] of Object.entries(look())) { let x = a.look[n]; if (typeof v === 'number' && !num(x, -1, 5) || typeof v === 'string' && v.startsWith('#') && !color(x) || typeof v === 'string' && !v.startsWith('#') && typeof x !== 'string') fail('Invalid character asset appearance') } for (let [key, v] of Object.entries(a.parts)) if (!Object.hasOwn(PARTS, key) || !asset(v.src, 'image') || !num(v.w, 1, 10000) || !num(v.h, 1, 10000) || !num(v.x, -10000, 10000) || !num(v.y, -10000, 10000)) fail('Invalid character asset artwork') } } if (m.poses) for (let [k, v] of Object.entries(m.poses)) { if (!id(k) || typeof v.name !== 'string') fail('Invalid pose asset'); checkValues(v.values, POSE) } return m
     }
     function installProject(m) { let old = { model, shotIndex, selected, frame }; try { model = m; shotIndex = 0; selected = null; frame = 0; let out = document.createElement('canvas'); out.width = 320; out.height = 180; render(out.getContext('2d'), false); ({ model, shotIndex, selected, frame } = old) } catch (e) { ({ model, shotIndex, selected, frame } = old); throw Error('Project rendering failed: ' + e.message) } pause(); snapshot(); model = m; paintCache.clear(); images.clear(); audioBuffers.clear(); worldCache.clear(); thumbCache.clear(); changeShot(0) }
-    $('fileProject').addEventListener('change', async e => { let f = e.target.files[0]; e.target.value = ''; if (!f) return; try { let sig = new Uint8Array(await f.slice(0, 4).arrayBuffer()); if (sig[0] === 0x50 && sig[1] === 0x4b) { if (!window.KomaCel?.openProjectFile) throw Error('ZIP service unavailable'); await window.KomaCel.openProjectFile(f); notify('Complete production ZIP loaded'); return } let raw = JSON.parse(await f.text()); if (raw?.format === 'koma-studio-v10' && window.KomaCel?.importProduction) { window.KomaCel.importProduction(raw); notify('Complete production loaded'); return } if (raw && raw.format === 'koma-studio-v7' && raw.twod) raw = raw.twod; let m = validate(raw); installProject(m); notify('Project loaded') } catch (err) { notify('Open failed: ' + err.message) } });
+    $('fileProject').addEventListener('change', async e => {
+      const file = e.target.files[0]; e.target.value = '';
+      if (!file) return;
+      try {
+        if (!window.KomaCel?.openProjectFile) throw Error('Project service unavailable');
+        if (await window.KomaCel.openProjectFile(file)) notify('Project loaded');
+      } catch (e) { notify('Open failed: ' + e.message) }
+    });
     $('fileImage').addEventListener('change', async e => { let f = e.target.files[0]; e.target.value = ''; if (!f) return; try { let src = await readData(f), im = new Image(); im.onload = () => { let scale = Math.min(1, 850 / im.width, 600 / im.height); add('image', { name: f.name, src, w: im.width * scale, h: im.height * scale }) }; im.onerror = () => notify('Image could not be decoded'); im.src = src } catch (err) { notify(err.message) } });
     $('filePart').addEventListener('change', async e => { let f = e.target.files[0], l = actor(), part = partChoice; e.target.value = ''; if (!f || !l || l.locked) return; try { let src = await readData(f), im = new Image(); im.onload = () => { if (l.locked || !model.shots.some(s => s.layers.includes(l))) return; snapshot(); l.parts ||= {}; let spec = PARTS[part], scale = Math.min(spec[3] / im.width, spec[4] / im.height); l.parts[part] = { src, name: f.name, x: spec[1], y: spec[2], w: round(im.width * scale), h: round(im.height * scale) }; refresh(); notify(spec[0] + ' artwork attached to rig') }; im.onerror = () => notify('Could not decode body-part image'); im.src = src } catch (err) { notify(err.message) } });
     function outputCanvas() { let out = document.createElement('canvas'), [w, h] = ($('exportSize').value || '1280x720').split('x').map(Number); out.width = w; out.height = h; return out }
@@ -6017,7 +6105,7 @@ License-Reference: /usr/share/common-licenses/GPL-3
     $('up').onclick = () => moveLayer(1); $('down').onclick = () => moveLayer(-1); $('remove').onclick = removeLayer; $('duplicate').onclick = duplicateLayer;
     $('start').onclick = () => { pause(); setFrame(0) }; $('end').onclick = () => { pause(); setFrame(lastFrame()) }; $('prev').onclick = () => { pause(); setFrame(frame - 1) }; $('next').onclick = () => { pause(); setFrame(frame + 1) }; $('play').onclick = () => play(false); $('sequence').onclick = () => play(true); $('key').onclick = () => addKey(); $('delkey').onclick = deleteKey; $('loop').onclick = () => { looping = !looping; $('loop').classList.toggle('active', looping) };
     $('grid').onclick = () => { gridVisible = !gridVisible; $('grid').classList.toggle('active', gridVisible); draw() }; $('bounds').onclick = () => { boundsVisible = !boundsVisible; $('bounds').classList.toggle('active', boundsVisible); draw() }; $('rig').onclick = () => { rigVisible = !rigVisible; $('rig').classList.toggle('active', rigVisible); draw() }; $('zoomIn').onclick = () => { zoom = clamp(zoom * 1.2, .3, 4); fit() }; $('zoomOut').onclick = () => { zoom = clamp(zoom / 1.2, .3, 4); fit() }; $('zoomReset').onclick = () => { zoom = 1; panX = panY = 0; fit() }; document.querySelectorAll('[data-tool]').forEach(b => b.onclick = () => chooseTool(b.dataset.tool));
-    document.addEventListener('keydown', e => { if (recording || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || document.querySelector('dialog[open]')) return; let k = e.key.toLowerCase(); if ((e.ctrlKey || e.metaKey) && k === 'c' && keySelection.size) { e.preventDefault(); copyKeys(); return } if ((e.ctrlKey || e.metaKey) && k === 'v' && keyClipboard.length) { e.preventDefault(); pasteKeys(); return } if (k === 'delete' && keySelection.size) { e.preventDefault(); deleteKey(); return } if ((e.ctrlKey || e.metaKey) && k === 's') { e.preventDefault(); save(); return } if ((e.ctrlKey || e.metaKey) && k === 'z') { e.preventDefault(); e.shiftKey ? restore(redo, undo) : restore(undo, redo); return } switch (k) { case ' ': e.preventDefault(); play(); break; case 'v': chooseTool('select'); break; case 'p': chooseTool('pose'); setTab('motion'); break; case 'b': chooseTool('brush'); break; case 'e': chooseTool('eraser'); break; case 'h': chooseTool('pan'); break; case 'c': select('camera', 'shot'); chooseTool('camera'); break; case 'k': addKey(); break; case 'arrowleft': pause(); setFrame(frame - 1); break; case 'arrowright': pause(); setFrame(frame + 1); break } });
+    document.addEventListener('keydown', e => { if ($('kWorkspace2D').hidden || recording || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || document.querySelector('dialog[open]')) return; let k = e.key.toLowerCase(); if ((e.ctrlKey || e.metaKey) && k === 'c' && keySelection.size) { e.preventDefault(); copyKeys(); return } if ((e.ctrlKey || e.metaKey) && k === 'v' && keyClipboard.length) { e.preventDefault(); pasteKeys(); return } if (k === 'delete' && keySelection.size) { e.preventDefault(); deleteKey(); return } if ((e.ctrlKey || e.metaKey) && k === 's') { e.preventDefault(); save(); return } if ((e.ctrlKey || e.metaKey) && k === 'z') { e.preventDefault(); e.shiftKey ? restore(redo, undo) : restore(undo, redo); return } switch (k) { case ' ': e.preventDefault(); play(); break; case 'v': chooseTool('select'); break; case 'p': chooseTool('pose'); setTab('motion'); break; case 'b': chooseTool('brush'); break; case 'e': chooseTool('eraser'); break; case 'h': chooseTool('pan'); break; case 'c': select('camera', 'shot'); chooseTool('camera'); break; case 'k': addKey(); break; case 'arrowleft': pause(); setFrame(frame - 1); break; case 'arrowright': pause(); setFrame(frame + 1); break } });
     async function diagnostics() { let out = [], check = (name, fn) => { try { out.push([name, !!fn()]) } catch (e) { out.push([name, false]) } }; check('Canvas vector rendering', () => { let c = document.createElement('canvas'); c.width = 8; c.height = 8; let x = c.getContext('2d'); x.fillStyle = '#ff0000'; x.fillRect(0, 0, 8, 8); return x.getImageData(4, 4, 1, 1).data[0] === 255 }); check('IK solve', () => { let j = solveIK([0, 0], [20, 60], 40, 40); return Math.hypot(j.tip[0] - 20, j.tip[1] - 60) < .01 }); check('Project archive round trip', () => validate(packProject(model)).shots.length === model.shots.length); check('Offline PNG encoder / Blob', () => typeof canvas.toBlob === 'function' && typeof Blob === 'function'); check('WebM recorder capability', () => !!window.MediaRecorder && typeof canvas.captureStream === 'function'); check('Audio decoding capability', () => !!(window.AudioContext || window.webkitAudioContext)); check('Offline audio mix capability', () => !!(window.OfflineAudioContext || window.webkitOfflineAudioContext)); check('Microphone API capability (permission not requested)', () => !!navigator.mediaDevices?.getUserMedia); check('Local recovery storage API', () => !!window.indexedDB); $('diagReport').innerHTML = out.map(([n, ok]) => '<div class="clip-card"><strong style="color:' + (ok ? '#b4ed78' : '#ffb3a5') + '">' + (ok ? '✓ ' : '✕ ') + esc(n) + '</strong></div>').join('') + '<p class="section-note">Capability checks do not replace testing an actual recording or video export.</p>'; $('diagDialog').showModal() }
     $('diagnostics').onclick = diagnostics; $('diagClose').onclick = () => $('diagDialog').close();
     function queueAutosave() { window.KomaCel?.queueAutosave?.() }
@@ -6081,7 +6169,7 @@ License-Reference: /usr/share/common-licenses/GPL-3
     $('makeCustomBG').onclick = () => asOpen('background'); $('openAssetLibrary').onclick = () => setTab('shot');
     // Default project demonstrates the editable rig, not the legacy mannequin.
     { let a = asExample('character'), b = asExample('character'); a.name = 'Ari · articulated profile'; b.name = 'Mira · articulated profile'; for (let s of b.shapes) { if (s.name === 'Hair silhouette') { s.fill = '#634a43'; s.points = [[371, 207], [369, 181], [386, 154], [413, 150], [438, 165], [430, 196], [418, 182], [408, 203], [397, 186], [384, 213], [382, 257], [371, 267], [366, 229]] } if (s.name.includes('sleeve') || s.name.includes('forearm') || s.name === 'Coat') s.fill = s.name.startsWith('far') ? '#846166' : '#b98982' } model.customAssets = { [a.id]: a, [b.id]: b }; for (let sh of model.shots) for (let l of sh.layers) if (l.type === 'character') { let design = l.name === 'Mira' ? b : a; l.customId = design.id; l.transform.scale *= .79; l.look.view = 'profile'; syncAssetPose(l, design) } }
-    window.Koma2D = { sessionView: () => ({ shotId: scene().id, frame, selected }), restoreSessionView: q => { if (!q) return; let i = model.shots.findIndex(s => s.id === q.shotId); if (i >= 0) changeShot(i); frame = clamp(Number(q.frame) || 0, 0, lastFrame()); selected = scene().layers.some(l => l.id === q.selected) ? q.selected : 'camera'; dirty = false; refresh() }, refreshSession: () => { fit(); refresh() }, get model() { return model }, pack: () => packProject(model), validate, unpack: unpackProject, install: m => { installProject(validate(m)) }, notify, msg: notify };
+    window.Koma2D = { sessionView: () => ({ shotId: scene().id, frame, selected }), restoreSessionView: q => { if (!q) return; let i = model.shots.findIndex(s => s.id === q.shotId); if (i >= 0) changeShot(i); frame = clamp(Number(q.frame) || 0, 0, lastFrame()); selected = scene().layers.some(l => l.id === q.selected) ? q.selected : 'camera'; dirty = false; refresh() }, refreshSession: () => { fit(); refresh() }, get model() { return model }, pause, empty: name => ({ format: 'koma-studio-v2', name, fps: 24, shots: [shot('First shot')] }), pack: () => packProject(model), validate, unpack: unpackProject, install: m => { installProject(validate(m)) }, notify, msg: notify };
     new ResizeObserver(() => { fit(); timeUI() }).observe($('viewport')); refresh(); fit();
 
   </script>
@@ -6735,11 +6823,219 @@ col+=uEmitC*uEmit;col=artPaintGL(uBase,col,lit,dot(n,v),false);
 float fog=1.-exp(-max(0.,length(uCam-vW)-6.)*.017);col=mix(col,uFog,min(.65,fog));gl_FragColor=vec4(clamp(col,0.,1.),uAlpha);}`;
       const LINE_V = `attribute vec3 aPos;attribute vec4 aCol;uniform mat4 uVP;varying vec4 vC;void main(){vC=aCol;gl_Position=uVP*vec4(aPos,1.);}`;
       const LINE_F = `precision mediump float;varying vec4 vC;void main(){gl_FragColor=vC;}`;
+      /* Shot compositor. Plates are embedded images in authored frame coordinates. */
+      const plateSlots = ['background', 'foreground'];
+      const plateLimits = { x: [-2, 2], y: [-2, 2], scale: [.1, 5], opacity: [0, 1] };
+      const plateDefaults = { x: 0, y: 0, scale: 1, opacity: 1 };
+      const plateSource = /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/;
+      const plateImages = new Map();
+      let plateTextureSource = null;
+      let plateTexture = null;
+      function validatePlates(p, errors) {
+        const validValues = values => values && Object.entries(plateLimits).every(([k, [lo, hi]]) =>
+          Number.isFinite(values[k]) && values[k] >= lo && values[k] <= hi);
+        for (const s of Array.isArray(p?.shots) ? p.shots : []) {
+          if (s?.groundVisible !== undefined && typeof s.groundVisible !== 'boolean') errors.push('Invalid ground visibility');
+          if (s?.plates === undefined) continue;
+          if (!s.plates || typeof s.plates !== 'object' || Array.isArray(s.plates)) {
+            errors.push('Invalid shot plates');
+            continue;
+          }
+          for (const [slot, plate] of Object.entries(s.plates)) {
+            if (!plateSlots.includes(slot) || !plate || typeof plate.name !== 'string' ||
+                typeof plate.src !== 'string' || plate.src.length > 28e6 || !plateSource.test(plate.src) ||
+                !validValues(plate.values) || !Array.isArray(plate.keys) || plate.keys.length > 10000) {
+              errors.push('Invalid ' + slot + ' plate in ' + s.name);
+              continue;
+            }
+            let previous = -1;
+            for (const key of plate.keys) {
+              if (!key || !Number.isFinite(key.t) || key.t < 0 || key.t <= previous || key.t > s.duration ||
+                  !validValues(key.values)) {
+                errors.push('Invalid plate keyframe in ' + s.name);
+                break;
+              }
+              previous = key.t;
+            }
+          }
+        }
+      }
+      function loadPlate(src) {
+        let entry = plateImages.get(src);
+        if (entry) {
+          plateImages.delete(src);
+          plateImages.set(src, entry);
+          return entry;
+        }
+        if (!exportBusy) while (plateImages.size >= 8) plateImages.delete(plateImages.keys().next().value);
+        const image = new Image();
+        entry = { image, ready: false };
+        entry.loaded = new Promise((resolve, reject) => {
+          image.onload = () => {
+            if (image.naturalWidth * image.naturalHeight > 16000000) {
+              reject(Error('Plate exceeds 16 megapixels'));
+              return;
+            }
+            entry.ready = true;
+            resolve(image);
+            if (!exportBusy && !cleanRender) requestDraw22();
+          };
+          image.onerror = () => reject(Error('Cannot decode plate image'));
+        });
+        entry.loaded.catch(() => {});
+        plateImages.set(src, entry);
+        image.src = src;
+        return entry;
+      }
+      function trimPlateImages() {
+        while (plateImages.size > 8) plateImages.delete(plateImages.keys().next().value);
+      }
+      async function preparePlates(shots) {
+        trimPlateImages();
+        const seen = new Set();
+        let pixels = 0;
+        for (const s of shots) {
+          for (const plate of Object.values(s.plates || {})) {
+            if (exportCancelled && exportBusy) return;
+            if (seen.has(plate.src)) continue;
+            const image = await loadPlate(plate.src).loaded;
+            seen.add(plate.src);
+            pixels += image.naturalWidth * image.naturalHeight;
+            if (pixels > 64000000) throw Error('Plates exceed the render memory budget. Export a smaller frame range.');
+          }
+        }
+      }
+      function plateAt(slot, w, h) {
+        const plate = directorFrame23() && shot().plates?.[slot];
+        if (!plate) return null;
+        const entry = loadPlate(plate.src);
+        if (!entry.ready) return null;
+        const image = entry.image;
+        const v = blendKey(plate.keys, time, plate.values);
+        const scale = v.scale * Math.max(w / image.naturalWidth, h / image.naturalHeight);
+        const dw = image.naturalWidth * scale, dh = image.naturalHeight * scale;
+        return { image, src: plate.src, opacity: v.opacity, rect: [(w - dw) / 2 + w * v.x, (h - dh) / 2 + h * v.y, dw, dh] };
+      }
+      function paintPlate(ctx, plate) {
+        if (!plate) return;
+        ctx.save();
+        ctx.globalAlpha = plate.opacity;
+        ctx.drawImage(plate.image, ...plate.rect);
+        ctx.restore();
+      }
+      function bindSkyPlate(g, loc, w, h) {
+        const plate = plateAt('background', w, h);
+        g.activeTexture(g.TEXTURE1);
+        if (!plateTexture) {
+          plateTexture = g.createTexture();
+          g.bindTexture(g.TEXTURE_2D, plateTexture);
+          g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR);
+          g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, g.LINEAR);
+          g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE);
+          g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
+          g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, 1, 1, 0, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array(4));
+        }
+        g.bindTexture(g.TEXTURE_2D, plateTexture);
+        let opacity = 0;
+        if (plate) {
+          const image = plate.image, limit = g.getParameter(g.MAX_TEXTURE_SIZE);
+          if (Math.max(image.naturalWidth, image.naturalHeight) > limit) throw Error('Plate exceeds GPU texture size');
+          if (plateTextureSource !== plate.src) {
+            g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, image);
+            plateTextureSource = plate.src;
+          }
+          const [x, y, dw, dh] = plate.rect;
+          g.uniform4f(loc.uPlateRect, x / w, y / h, dw / w, dh / h);
+          opacity = plate.opacity;
+        }
+        g.uniform1i(loc.uPlate, 1);
+        g.uniform1f(loc.uPlateOpacity, opacity);
+        g.activeTexture(g.TEXTURE0);
+      }
+
+      let plateShotId = null, plateSlot = 'background';
+      function plateUI() {
+        const s = shot(), plate = s.plates?.[plateSlot];
+        $('kPlateSlot').value = plateSlot;
+        $('kPlateGround').checked = s.groundVisible !== false;
+        $('kPlateName').textContent = plate?.name || 'No image';
+        $('kPlateEdit').hidden = !plate;
+        $('kPlateKeys').replaceChildren();
+        if (!plate) return;
+        const v = blendKey(plate.keys, time, plate.values);
+        for (const k of Object.keys(plateLimits)) $('kPlateForm').elements[k].value = Number(v[k].toFixed(3));
+        for (const key of plate.keys) $('kPlateKeys').add(new Option(key.t.toFixed(3) + ' s', key.t));
+        $('kPlateDeleteKey').disabled = !plate.keys.length;
+      }
+      function editPlate(fn) {
+        if (exportBusy || shot().id !== plateShotId) return;
+        cmd('Edit ' + plateSlot + ' plate', () => fn(shot()));
+        plateUI();
+        draw();
+      }
+      function readPlateFields() {
+        return Object.fromEntries(Object.entries(plateLimits).map(([k, [lo, hi]]) => [
+          k, Vclamp($('kPlateForm').elements[k].valueAsNumber, lo, hi)
+        ]));
+      }
+      function wirePlates() {
+        wire('kPlates', 'onclick', () => {
+          if (exportBusy) return;
+          pause();
+          if (!directorFrame23()) setMode('scene');
+          plateShotId = shot().id;
+          plateUI();
+          $('kPlateDialog').showModal();
+        });
+        wire('kPlateSlot', 'onchange', e => { plateSlot = e.target.value; plateUI() });
+        wire('kPlateGround', 'onchange', e => editPlate(s => { s.groundVisible = e.target.checked }));
+        wire('kPlateClose', 'onclick', () => closeDlg('kPlateDialog'));
+        wire('kPlateImport', 'onclick', () => $('kPlateFile').click());
+        wire('kPlateFile', 'onchange', async e => {
+          const file = e.target.files[0], id = plateShotId, slot = plateSlot;
+          e.target.value = '';
+          if (!file) return;
+          try {
+            if (file.size > 20 * 1024 * 1024) throw Error('Use an image below 20 MiB');
+            const src = await readData(file);
+            if (!plateSource.test(src)) throw Error('Use a PNG, JPEG or WebP image');
+            await loadPlate(src).loaded;
+            if (exportBusy || shot().id !== id || !$('kPlateDialog').open) return;
+            cmd('Import ' + slot + ' plate', () => {
+              const plates = shot().plates ||= {};
+              plates[slot] = { name: file.name, src, values: { ...plateDefaults }, keys: [] };
+            });
+            plateUI(); draw();
+          } catch (e) { $('kPlateName').textContent = e.message }
+        });
+        wire('kPlateRemove', 'onclick', () => editPlate(s => { delete s.plates[plateSlot] }));
+        wire('kPlateForm', 'onsubmit', e => {
+          e.preventDefault();
+          const values = readPlateFields(), keyframe = e.submitter?.id === 'kPlateKey';
+          editPlate(s => {
+            const plate = s.plates[plateSlot];
+            if (!keyframe) { plate.values = values; return }
+            const t = Math.min(s.duration, Math.round(time * fps) / fps);
+            plate.keys = plate.keys.filter(k => Math.abs(k.t - t) > 1e-6);
+            plate.keys.push({ t, values, smooth: true });
+            plate.keys.sort((a, b) => a.t - b.t);
+          });
+        });
+        wire('kPlateKeys', 'onchange', e => { seekTo(Number(e.target.value)); plateUI() });
+        wire('kPlateDeleteKey', 'onclick', () => {
+          const t = Number($('kPlateKeys').value);
+          editPlate(s => { const p = s.plates[plateSlot]; p.keys = p.keys.filter(k => k.t !== t) });
+        });
+      }
+
       const SKY_V = `attribute vec2 aPos;varying vec2 vUv;void main(){vUv=aPos;gl_Position=vec4(aPos,0.999,1.);}`;
-      const SKY_F = `precision mediump float;varying vec2 vUv;uniform vec3 uTop,uBot;uniform vec3 uSkyArt;
+      const SKY_F = `precision mediump float;varying vec2 vUv;uniform vec3 uTop,uBot;uniform vec3 uSkyArt;uniform sampler2D uPlate;uniform vec4 uPlateRect;uniform float uPlateOpacity;
 float skyHash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float skyNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(skyHash(i),skyHash(i+vec2(1.,0.)),f.x),mix(skyHash(i+vec2(0.,1.)),skyHash(i+vec2(1.,1.)),f.x),f.y)*2.-1.;}
-void main(){vec3 c=mix(uBot,uTop,pow(clamp(vUv.y*.5+.5,0.,1.),.8));float grain=skyHash(floor(vUv*700.))*2.-1.;float wash=skyNoise(vUv*5.)*.7+skyNoise(vUv*16.)*.3;gl_FragColor=vec4(clamp(c+vec3(grain*uSkyArt.x*.035+wash*uSkyArt.y*.09),0.,1.),1.);}`;
+void main(){vec3 c=mix(uBot,uTop,pow(clamp(vUv.y*.5+.5,0.,1.),.8));float grain=skyHash(floor(vUv*700.))*2.-1.;float wash=skyNoise(vUv*5.)*.7+skyNoise(vUv*16.)*.3;c=clamp(c+vec3(grain*uSkyArt.x*.035+wash*uSkyArt.y*.09),0.,1.);
+if(uPlateOpacity>0.){vec2 uv=(vec2(vUv.x*.5+.5,.5-vUv.y*.5)-uPlateRect.xy)/uPlateRect.zw;
+if(all(greaterThanEqual(uv,vec2(0.)))&&all(lessThanEqual(uv,vec2(1.)))){vec4 p=texture2D(uPlate,uv);c=mix(c,p.rgb,p.a*uPlateOpacity);}}
+gl_FragColor=vec4(c,1.);}`;
       function shaderSource(g, type, src) { if (!glCap.webgl2) return src; let vertex = type === g.VERTEX_SHADER; src = src.replace(/\battribute\b/g, 'in').replace(/\bvarying\b/g, vertex ? 'out' : 'in').replace(/\btexture2D\b/g, 'texture'); if (!vertex && src.includes('col=artPaintGL(uBase')) src = src.replace('col=artPaintGL(uBase,col,lit,dot(n,v),false);', 'col=artPaintGL(uBase,col,lit,dot(n,v),false);float creaseEdge=smoothstep(.15,.55,length(dFdx(n))+length(dFdy(n)));col=mix(col,uArtInk,creaseEdge*uArtB.x*.72*uInkAlpha);'); if (!vertex && src.includes('gl_FragColor')) src = src.replace(/precision mediump float;/, 'precision mediump float;out vec4 outColor;').replaceAll('gl_FragColor', 'outColor'); return '#version 300 es\n' + src }
       function shCompile(g, type, src) { src = shaderSource(g, type, src); let s = g.createShader(type); g.shaderSource(s, src); g.compileShader(s); if (!g.getShaderParameter(s, g.COMPILE_STATUS)) throw Error(g.getShaderInfoLog(s)); return s }
       function shProgram(g, v, f) { let p = g.createProgram(); g.attachShader(p, shCompile(g, g.VERTEX_SHADER, v)); g.attachShader(p, shCompile(g, g.FRAGMENT_SHADER, f)); g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) throw Error(g.getProgramInfoLog(p)); return p }
@@ -6753,6 +7049,7 @@ void main(){vec3 c=mix(uBot,uTop,pow(clamp(vUv.y*.5+.5,0.,1.),.8));float grain=s
           glLoc.shadow = { aPos: g.getAttribLocation(glProgs.shadow, 'aPos'), uModel: g.getUniformLocation(glProgs.shadow, 'uModel'), uShadow: g.getUniformLocation(glProgs.shadow, 'uShadow') };
           glLoc.line = { aPos: g.getAttribLocation(glProgs.line, 'aPos'), aCol: g.getAttribLocation(glProgs.line, 'aCol'), uVP: g.getUniformLocation(glProgs.line, 'uVP') };
           glLoc.sky = { aPos: g.getAttribLocation(glProgs.sky, 'aPos'), uTop: g.getUniformLocation(glProgs.sky, 'uTop'), uBot: g.getUniformLocation(glProgs.sky, 'uBot'), uSkyArt: g.getUniformLocation(glProgs.sky, 'uSkyArt') };
+          for (const key of ['uPlate', 'uPlateRect', 'uPlateOpacity']) glLoc.sky[key] = g.getUniformLocation(glProgs.sky, key);
           g.enable(g.DEPTH_TEST); g.enable(g.CULL_FACE); g.frontFace(g.CCW); g.clearDepth(1); g.depthFunc(g.LEQUAL);
           shadowTex = g.createTexture(); g.bindTexture(g.TEXTURE_2D, shadowTex);
           /* V9 real-browser fix: WebGL2 requires a sized internalformat (DEPTH_COMPONENT16);
@@ -6795,6 +7092,7 @@ void main(){vec3 c=mix(uBot,uTop,pow(clamp(vUv.y*.5+.5,0.,1.),.8));float grain=s
           g.disable(g.DEPTH_TEST); g.useProgram(glProgs.sky); g.bindBuffer(g.ARRAY_BUFFER, glLoc.sky.buf);
           g.enableVertexAttribArray(glLoc.sky.aPos); g.vertexAttribPointer(glLoc.sky.aPos, 2, g.FLOAT, false, 0, 0);
           g.uniform3fv(glLoc.sky.uTop, color(skyTop)); g.uniform3fv(glLoc.sky.uBot, color(skyBot)); let skyArt = artResolve(); g.uniform3fv(glLoc.sky.uSkyArt, [skyArt.grain, skyArt.wash, skyArt.paper]);
+          bindSkyPlate(g, glLoc.sky, cv.width, cv.height);
           g.drawArrays(g.TRIANGLE_STRIP, 0, 4); g.enable(g.DEPTH_TEST)
         }
         g.clear(g.DEPTH_BUFFER_BIT);
@@ -6891,7 +7189,8 @@ void main(){vec3 c=mix(uBot,uTop,pow(clamp(vUv.y*.5+.5,0.,1.),.8));float grain=s
       function drawSoft(vp, eye, sun, transparent, ambient) {
         let c = fallback.getContext('2d'), w = fallback.width, h = fallback.height;
         let scale = Math.min(1, (cleanRender ? 1920 : previewBudget22() ? Math.min(w, 560) : playing ? 780 : 1100) / Math.max(1, w)), ww = Math.max(2, Math.round(w * scale)), hh = Math.max(2, Math.round(h * scale)); let scratch = drawSoft.scratch22; if (!scratch || scratch.w !== ww || scratch.h !== hh) { scratch = drawSoft.scratch22 = { w: ww, h: hh, im: c.createImageData(ww, hh), zbuf: new Float32Array(ww * hh), owner: new Uint32Array(ww * hh), faceMap: new Float32Array(ww * hh), lightMap: new Float32Array(ww * hh) } } let { im, zbuf, owner, faceMap, lightMap } = scratch, pix = im.data; owner.fill(0); faceMap.fill(0); lightMap.fill(0); zbuf.fill(INF); let top = color(skyTopCur || '#7f95ad'), bot = color(skyBotCur || '#43506b'), skyArt = artResolve();
-        for (let i = 0; i < zbuf.length; i++) { let x = i % ww, y = i / ww | 0, t = Math.pow(y / hh, .8), g = skyArt.grain > .01 ? (artHash(x, y) * 2 - 1) * skyArt.grain * .035 : 0, wa = skyArt.wash > .01 ? artNoise(x / ww * 10, y / hh * 10) * skyArt.wash * .09 : 0; for (let k = 0; k < 3; k++)pix[i * 4 + k] = (top[k] + (bot[k] - top[k]) * t + g + wa) * 255; pix[i * 4 + 3] = transparent ? 0 : 255 }
+        const background = !transparent && plateAt('background', w, h);
+        for (let i = 0; i < zbuf.length; i++) { let x = i % ww, y = i / ww | 0, t = Math.pow(y / hh, .8), g = skyArt.grain > .01 ? (artHash(x, y) * 2 - 1) * skyArt.grain * .035 : 0, wa = skyArt.wash > .01 ? artNoise(x / ww * 10, y / hh * 10) * skyArt.wash * .09 : 0; for (let k = 0; k < 3; k++)pix[i * 4 + k] = (top[k] + (bot[k] - top[k]) * t + g + wa) * 255; pix[i * 4 + 3] = transparent || background ? 0 : 255 }
         let ownerId = 0, L = sun ? norm(mul(norm(sun.dir), -1)) : [0, 1, 0], sunI = Vclamp(sun?.intensity ?? 1, 0, 4), sunC = mul(color(sun ? sun.color : '#ffffff'), sunI), ambC = color(ambient || shot().ambient || '#46536b');
         let skipped = 0, edgeOwners = []; renderStats.draws = drawList.length; renderStats.tris = drawList.reduce((n, d) => n + d.g.idx.length / 3, 0);
         for (let d of drawList) {
@@ -6919,7 +7218,7 @@ void main(){vec3 c=mix(uBot,uTop,pow(clamp(vUv.y*.5+.5,0.,1.),.8));float grain=s
               if (sk === 9 || sk === 10 || sk === 11 || sk === 12) { let ec = sk === 9 ? shadeEye12(X, Y, iris, gaze) : sk === 11 ? shadeEye15(X, Y, iris, gaze) : sk === 10 ? shadeFace15(X, Y, Z, base, faceL) : base, paint = artPaint(ec, ec.slice(), sk === 10 ? .92 : 1, 1, art, X * artScale[0], Y * artScale[1], Z * artScale[2], true); for (let k = 0; k < 3; k++)pix[j * 4 + k] = paint[k] * 255; pix[j * 4 + 3] = 255; continue }
               let facing = u * facings[ids[0]] + v * facings[ids[1]] + q * facings[ids[2]]; if (alpha >= .98) { faceMap[j] = facing; lightMap[j] = nd } let rawLight = lit; lit = lit * (1 - look) + Math.floor(lit * st) / st * look; let rgb = [0, 0, 0]; for (let k = 0; k < 3; k++) { let shadow = (shadeC[k] * .47 + base[k] * .53) * (k === 2 ? 1.05 : k === 1 ? .91 : .86), fill = (k === 2 ? .65 : k === 1 ? .56 : .51) * (.60 + .40 * he) + ambC[k] * .20, lc = shadow * fill + base[k] * (.22 + .73 * lit) * (.58 + sunC[k] * .42) + shp * sp * art.spec + emv * em[k]; if (sk === 1) lc = base[k] * (.72 + .29 * lit) * [1.02, .985, .99][k] + [.048, .026, .014][k] * he; rgb[k] = lc }
               let paint = artPaint(base, rgb, rawLight, facing, art, X * artScale[0], Y * artScale[1], Z * artScale[2]);
-              for (let k = 0; k < 3; k++) { let t = Vclamp(paint[k] * (1 - fog) + bot[k] * fog, 0, 1) * 255; pix[j * 4 + k] = pix[j * 4 + k] * (1 - alpha) + t * alpha } pix[j * 4 + 3] = transparent ? Math.max(pix[j * 4 + 3], alpha * 255) : 255
+              for (let k = 0; k < 3; k++) { let t = Vclamp(paint[k] * (1 - fog) + bot[k] * fog, 0, 1) * 255; pix[j * 4 + k] = pix[j * 4 + k] * (1 - alpha) + t * alpha } pix[j * 4 + 3] = transparent || background ? Math.max(pix[j * 4 + 3], alpha * 255) : 255
             }
           }
         }
@@ -6930,7 +7229,14 @@ void main(){vec3 c=mix(uBot,uTop,pow(clamp(vUv.y*.5+.5,0.,1.),.8));float grain=s
         }
 
         let temp = drawSoft.temp || (drawSoft.temp = document.createElement('canvas')); if (temp.width !== ww) temp.width = ww; if (temp.height !== hh) temp.height = hh; temp.getContext('2d').putImageData(im, 0, 0);
-        c.clearRect(0, 0, w, h); c.imageSmoothingEnabled = true; c.drawImage(temp, 0, 0, w, h)
+        c.clearRect(0, 0, w, h);
+        if (background) {
+          const gradient = c.createLinearGradient(0, 0, 0, h);
+          gradient.addColorStop(0, artHex(top)); gradient.addColorStop(1, artHex(bot));
+          c.fillStyle = gradient; c.fillRect(0, 0, w, h);
+          paintPlate(c, background);
+        }
+        c.imageSmoothingEnabled = true; c.drawImage(temp, 0, 0, w, h)
       }
       let skyTopCur = '#7f95ad', skyBotCur = '#43506b';
 
@@ -7080,7 +7386,17 @@ void main(){vec3 c=mix(uBot,uTop,pow(clamp(vUv.y*.5+.5,0.,1.),.8));float grain=s
         let s = makeShot('Shot 01'); s.terrain = false; s.name = 'First shot';
         return { format: 'koma-cel-3d-v9', name: 'Untitled', assets: [], materials: [newMaterial('Skin', '#e6b99b'), newMaterial('Cloth', '#48677b')], shots: [s] }
       }
-      function camVals(c) { return { px: c.pos[0], py: c.pos[1], pz: c.pos[2], tx: c.target[0], ty: c.target[1], tz: c.target[2], focal: c.focal, ortho: c.ortho ? 1 : 0 } }
+      function camVals(c) { return { px: c.pos[0], py: c.pos[1], pz: c.pos[2], tx: c.target[0], ty: c.target[1], tz: c.target[2], focal: c.focal, ortho: c.ortho ? 1 : 0, roll: c.roll ?? 0 } }
+      function cameraUp(pos, target, roll) {
+        const back = norm(sub(pos, target));
+        const right = norm(cross(Math.abs(back[1]) > .98 ? [1, 0, 0] : [0, 1, 0], back));
+        return V(mul(cross(back, right), Math.cos(roll * D)), mul(right, Math.sin(roll * D)));
+      }
+      function cameraValuesAt(c, t) {
+        const base = camVals(c), keys = c.keys || [];
+        if (!keys.some(k => k.values.roll !== undefined)) return blendKey(keys, t, base);
+        return blendKey(keys.map(k => ({ ...k, values: { roll: base.roll, ...k.values } })), t, base);
+      }
       function phonemes(text, lang) { let t = String(text).toLowerCase().replace(/\s+/g, ' '), out = []; for (let i = 0; i < t.length; i++) { let c = t[i], pair = t.slice(i, i + 2); if (/\s|[.,!?؟،;:]/.test(c)) { out.push({ kind: 'rest', w: c === ' ' ? 1 : 1.8 }); continue } if (['sh', 'ch', 'th', 'ph', 'oo', 'ee', 'ou', 'ow', 'ai', 'ay'].includes(pair)) { out.push({ kind: pair === 'oo' || pair === 'ou' || pair === 'ow' ? 'O' : pair === 'ee' || pair === 'ai' || pair === 'ay' ? 'E' : pair === 'ph' ? 'FV' : 'SH', w: 1.25 }); i++; continue } let kind = /[bmpبمپ]/.test(c) ? 'MBP' : /[fvف]/.test(c) ? 'FV' : /[oquو]/.test(c) ? 'O' : /[eiی]/.test(c) ? 'E' : /[aآاَع]/.test(c) ? 'A' : /[szجچشژسصز]/.test(c) ? 'SH' : /[lلنrtدطت]/.test(c) ? 'L' : 'C'; out.push({ kind, w: ['O', 'E', 'A'].includes(kind) ? 1.35 : .85 }) } return out.length ? out : [{ kind: 'rest', w: 1 }] }
       const vis = { rest: [0, 0, 0], MBP: [.015, 0, .1], FV: [.12, 0, .48], O: [.67, 1, 0], E: [.34, 0, 1], A: [.84, .12, .43], SH: [.28, .65, .1], L: [.3, 0, .25], C: [.23, .1, .25] };
       function viseme(d, t) { let q = phonemes(d.text, d.language), total = q.reduce((s, x) => s + x.w, 0), f = Vclamp((t - d.start) / Math.max(.05, d.duration), 0, .9999) * total, i = 0; while (i < q.length - 1 && f > q[i].w) { f -= q[i].w; i++ } let u = f / q[i].w, a = vis[q[i].kind], pr = vis[q[Math.max(0, i - 1)].kind], nx = vis[q[Math.min(q.length - 1, i + 1)].kind], b = u < .2 ? pr : u > .8 ? nx : a, w = u < .2 ? (1 - u / .2) * .48 : u > .8 ? (u - .8) / .2 * .48 : 0, v = a.map((x, j) => x + (b[j] - x) * w); let tone = d.tone === 'excited' ? 1.2 : d.tone === 'whisper' ? .45 : d.tone === 'angry' ? 1.09 : 1; return { open: Vclamp(v[0] * tone * (d.intensity ?? 1), 0, 1), round: v[1], wide: v[2] } }
@@ -7589,11 +7905,12 @@ void main(){vec3 c=mix(uBot,uTop,pow(clamp(vUv.y*.5+.5,0.,1.),.8));float grain=s
       function horizonGeo23() { let name = 'horizon23'; if (GEO[name]) return name; let n = 30, v = [], ix = []; for (let z = 0; z <= n; z++)for (let x = 0; x <= n; x++)v.push((x / n - .5) * 240, -1.7, (z / n - .5) * 240); for (let z = 0; z < n; z++)for (let x = 0; x < n; x++) { let k = z * (n + 1) + x; ix.push(k, k + n + 1, k + 1, k + 1, k + n + 1, k + n + 2) } geoFromFlat(name, v, calcFlatNormals(v, ix), ix); return name }
       function worldGeometry(s) {
         syncTerrain(s);
-        if (s.terrain) {
+        const showGround = s.groundVisible !== false || !directorFrame23();
+        if (showGround && s.terrain) {
           if (s.objects.some(o => o.type === 'mountain' && o.visible !== false)) addDraw(horizonGeo23(), I(), { ...DEFAULT_MAT, base: s.ground, shade: shade(s.ground, .62), outline: false }, { objectId: 'ground', noShadow: true }); addDraw('terrain', I(), { ...DEFAULT_MAT, base: s.ground, shade: shade(s.ground, .55), outline: false }, { objectId: 'terrain' });
           if (s.grass !== false) addDraw('grass', I(), { ...DEFAULT_MAT, base: shade(s.ground, 1.23), shade: shade(s.ground, .7), outline: false }, { objectId: 'grass', noShadow: true })
         }
-        else addDraw('cube', mat([0, -.06, 0], [0, 0, 0], [20, .06, 20]), { ...DEFAULT_MAT, base: s.ground, shade: shade(s.ground, .55), outline: false }, { objectId: 'ground', noShadow: true });
+        else if (showGround) addDraw('cube', mat([0, -.06, 0], [0, 0, 0], [20, .06, 20]), { ...DEFAULT_MAT, base: s.ground, shade: shade(s.ground, .55), outline: false }, { objectId: 'ground', noShadow: true });
         if (s.water && s.water.on) addDraw('plane', mat([0, s.water.level, 0], [0, 0, 0], [TEXTENT * 2.02, 1, TEXTENT * 2.02]), { ...DEFAULT_MAT, base: s.water.color || '#4a7f9e', shade: shade(s.water.color || '#4a7f9e', .6), outline: false, rim: .22, spec: .7, steps: 2, water: 1 }, { objectId: 'water', alpha: .82, noShadow: true });
         for (let it of s.scatter || []) scatterGeometry(it);
         for (let o of s.objects) objGeometry(o)
@@ -7607,7 +7924,7 @@ void main(){vec3 c=mix(uBot,uTop,pow(clamp(vUv.y*.5+.5,0.,1.),.8));float grain=s
       }
       function cameraGizmoLines(c, vp) {
         let segs = [], col = c.active ? [.95, .83, .4, .9] : [.6, .7, .8, .55];
-        let p = c.pos, at = c.target, z = norm(sub(p, at)), x = norm(cross([0, 1, 0], z)), y = cross(z, x), far = .9, far2 = .32;
+        let p = c.pos, at = c.target, z = norm(sub(p, at)), y = cameraUp(p, at, c.roll ?? 0), x = norm(cross(y, z)), far = .9, far2 = .32;
         let C0 = p, C1 = V(p, V(mul(z, far), V(mul(x, far2), mul(y, far2 * .6)))), C2 = V(p, V(mul(z, far), V(mul(x, -far2), mul(y, far2 * .6)))), C3 = V(p, V(mul(z, far), V(mul(x, -far2), mul(y, -far2 * .6)))), C4 = V(p, V(mul(z, far), V(mul(x, far2), mul(y, -far2 * .6))));
         let push = (a, b) => segs.push(a[0], a[1], a[2], ...col, b[0], b[1], b[2], ...col);
         push(C0, C1); push(C0, C2); push(C0, C3); push(C0, C4); push(C1, C2); push(C2, C3); push(C3, C4); push(C4, C1); return segs
@@ -7616,8 +7933,8 @@ void main(){vec3 c=mix(uBot,uTop,pow(clamp(vUv.y*.5+.5,0.,1.),.8));float grain=s
       function camFor() {
         if (cleanRender || viewCam) {
           let c = previewCameraFor17(); if (c) {
-            let v = blendKey(c.keys || [], time, camVals(c)), pos = [v.px, v.py, v.pz], at = [v.tx, v.ty, v.tz], dist = Math.max(.1, vlen(sub(pos, at))), asp = cv.width / Math.max(1, cv.height);
-            let fovH = 2 * Math.atan(18 / Math.max(12, v.focal || 42)) / D, fovV = 2 * Math.atan(Math.tan(fovH * D / 2) / asp) / D, z = norm(sub(pos, at)), up = Math.abs(z[1]) > .98 ? [1, 0, 0] : [0, 1, 0];
+            let v = cameraValuesAt(c, time), pos = [v.px, v.py, v.pz], at = [v.tx, v.ty, v.tz], dist = Math.max(.1, vlen(sub(pos, at))), asp = cv.width / Math.max(1, cv.height);
+            let fovH = 2 * Math.atan(18 / Math.max(12, v.focal || 42)) / D, fovV = 2 * Math.atan(Math.tan(fovH * D / 2) / asp) / D, up = cameraUp(pos, at, v.roll);
             let halfH = 2 * Math.tan(fovV * D / 2) * dist * .5;
             let proj = v.ortho > .5 ? projOrtho(halfH * 2 * asp, halfH * 2, .03, 400) : projPersp(fovV, asp, .03, 400);
             return { c, pos, at, vp: mm(proj, look(pos, at, up)), proj: v.ortho > .5 ? { ortho: true, halfH, halfW: halfH * asp } : { ortho: false, fovV } }
@@ -8207,10 +8524,11 @@ void main(){vec3 c=mix(uBot,uTop,pow(clamp(vUv.y*.5+.5,0.,1.),.8));float grain=s
         /* V8-01: coalesce only while no redo branch is pending */
         let canCoalesce = coalesce && future.length === 0 && history.length > 0 && history[history.length - 1].label === label && Date.now() - lastCommitAt < 700;
         if (canCoalesce) {
+          releaseSnap(before);
           let h = history[history.length - 1];
           historyBytes += after.length - (h.redoLen || 0);/* V8-03: exact delta */
           let oldRedo = h.redoStr; h.redo = () => restoreProject3D(after); h.redoStr = after; h.redoLen = after.length; h.bytes = (h.undoLen || 0) + after.length;
-          if (oldRedo !== after) releaseSnap(oldRedo);
+          releaseSnap(oldRedo);
         }
         else {
           /* V8-01: any non-coalesced mutate discards the stale redo branch */
@@ -8306,7 +8624,7 @@ void main(){vec3 c=mix(uBot,uTop,pow(clamp(vUv.y*.5+.5,0.,1.),.8));float grain=s
       function validEmbeddedAudio(v) { return typeof v === 'string' && /^data:audio\/[\w.+-]+;base64,[A-Za-z0-9+/=]+$/.test(v) }
       const KNOWN_CLIP_TYPES = new Set(['idle', 'walk', 'run', 'jump', 'turn', 'sit', 'wave', 'point', 'bow', 'talk', 'custom']);
       function validateProject(p, strict = true) {
-        let errors = [], warns = []; artValidate(p, errors); if (p?.bgmLib !== undefined && (!Array.isArray(p.bgmLib) || p.bgmLib.some(b => !b?.id || !validEmbeddedAudio(b.audio)) || new Set(p.bgmLib.map(b => b.id)).size !== p.bgmLib.length)) errors.push('Invalid music library');
+        let errors = [], warns = []; artValidate(p, errors); validatePlates(p, errors); if (p?.bgmLib !== undefined && (!Array.isArray(p.bgmLib) || p.bgmLib.some(b => !b?.id || !validEmbeddedAudio(b.audio)) || new Set(p.bgmLib.map(b => b.id)).size !== p.bgmLib.length)) errors.push('Invalid music library');
         if (p?.geometryLibrary !== undefined) { let lib = p.geometryLibrary; if (!lib || Array.isArray(lib) || typeof lib !== 'object') errors.push('Invalid geometry library'); else for (let [key, g] of Object.entries(lib)) { if (!g || !Array.isArray(g.positions) || !Array.isArray(g.normals) || !Array.isArray(g.indices) || g.positions.length !== g.normals.length || g.positions.length % 3 || g.indices.length % 3 || g.positions.length > 3000000 || !g.positions.every(Number.isFinite) || !g.normals.every(Number.isFinite) || !g.indices.every(i => Number.isInteger(i) && i >= 0 && i < g.positions.length / 3)) errors.push('Invalid authored mesh ' + key) } }
         for (let a of p?.assets || []) { if (!a?.modelDefinition) continue; let d = a.modelDefinition, known = new Set(['root']), ids = new Set(); if (d.version !== 1 || !Array.isArray(d.joints) || !Array.isArray(d.nodes)) { errors.push('Invalid model definition ' + a.name); continue } for (let b of d.joints) { if (!b.id || known.has(b.id) || !known.has(b.parent) || !Array.isArray(b.position) || b.position.length !== 3 || !b.position.every(Number.isFinite) || !Array.isArray(b.rotation) || b.rotation.length !== 3 || !b.rotation.every(Number.isFinite)) errors.push('Invalid authored joint ' + a.name); known.add(b.id) } for (let n of d.nodes) { if (!n.id || ids.has(n.id) || !known.has(n.joint) || !Array.isArray(n.matrix) || n.matrix.length !== 16 || !n.matrix.every(Number.isFinite) || !['tube', 'mesh'].includes(n.kind) || n.kind === 'mesh' && !Object.hasOwn(p.geometryLibrary || {}, n.geometry) || n.kind === 'tube' && (!Array.isArray(n.joints) || n.joints.length !== 3 || !n.joints.every(j => known.has(j)) || !Array.isArray(n.radii) || n.radii.length !== 2 || !n.radii.every(r => Number.isFinite(r) && r > 0))) errors.push('Invalid authored component ' + a.name + ': ' + n.id); ids.add(n.id); if (n.morphs) for (let [k, v] of Object.entries(n.morphs)) if (!Array.isArray(v) || v.length !== p.geometryLibrary?.[n.geometry]?.positions.length || !v.every(Number.isFinite)) errors.push('Invalid morph ' + n.id + ': ' + k) } }
 
@@ -8432,6 +8750,7 @@ void main(){vec3 c=mix(uBot,uTop,pow(clamp(vUv.y*.5+.5,0.,1.),.8));float grain=s
             for (let c of s.cameras) {
               if (!fin3(c.pos) || !fin3(c.target)) errors.push('Camera ' + (c.name || '?') + ': invalid transform');
               else if (vlen(sub(c.pos, c.target)) < 1e-4) errors.push('Camera ' + (c.name || '?') + ': position equals target');/* V8-14 */
+              if (c.roll !== undefined && (!fin(c.roll) || Math.abs(c.roll) > 180)) errors.push('Camera roll is out of range');
               if (!fin(c.focal) || c.focal < 8 || c.focal > 400) errors.push('Camera ' + (c.name || '?') + ': focal out of range');
               if (c.keys !== undefined && !Array.isArray(c.keys)) errors.push('Camera ' + (c.name || '?') + ': keys must be an array'); else checkKeys(c.keys, 'Camera ' + (c.name || '?'))
             }
@@ -8481,7 +8800,10 @@ void main(){vec3 c=mix(uBot,uTop,pow(clamp(vUv.y*.5+.5,0.,1.),.8));float grain=s
               if (a.keys) for (let k of a.keys) if (k.values.pose && typeof k.values.pose !== 'object') errors.push('Actor ' + (a.name || '?') + ': invalid pose key')
             }
             if (s.cards !== undefined && (!Array.isArray(s.cards) || s.cards.some(c => !c?.id || typeof c.text !== 'string' || !fin(c.start) || !fin(c.duration) || c.start < 0 || c.duration <= 0 || c.start + c.duration > s.duration + .001))) errors.push('Invalid shot cards'); for (let k of ['fadeIn', 'fadeOut']) if (s[k] !== undefined && (!fin(s[k]) || s[k] < 0 || s[k] > s.duration)) errors.push('Invalid fade timing'); if (s.bgmId && !(p.bgmLib || []).some(b => b.id === s.bgmId)) errors.push('Missing shot music');
-            if (s.audioTracks !== undefined) { if (!Array.isArray(s.audioTracks)) errors.push('Invalid audio tracks'); else for (let d of s.audioTracks) { if (!d || !d.id || !fin(d.start) || d.start < 0 || !fin(d.duration) || d.duration <= 0 || d.start + d.duration > s.duration + .001 || !validEmbeddedAudio(d.audio) || !fin(d.gain) || d.gain < 0 || d.gain > 1) errors.push('Invalid shot audio track') } }
+            if (s.audioTracks !== undefined) { if (!Array.isArray(s.audioTracks)) errors.push('Invalid audio tracks'); else for (let d of s.audioTracks) { if (!d || !d.id || !fin(d.start) || d.start < 0 || !fin(d.duration) || d.duration <= 0 || d.start + d.duration > s.duration + .001 || !validEmbeddedAudio(d.audio) || !fin(d.gain) || d.gain < 0 || d.gain > 1 ||
+              (d.pan !== undefined && (!fin(d.pan) || Math.abs(d.pan) > 1)) ||
+              ['fadeIn', 'fadeOut'].some(k => d[k] !== undefined && (!fin(d[k]) || d[k] < 0 || d[k] > d.duration)) ||
+              (d.fadeIn || 0) + (d.fadeOut || 0) > d.duration) errors.push('Invalid shot audio track') } }
             /* V8-13: terrain grid type is checked — never silently replaced */
             if (s.terrainGrid !== null && s.terrainGrid !== undefined) {
               if (!Array.isArray(s.terrainGrid)) errors.push('Shot ' + (s.name || '?') + ': terrain grid must be an array');
@@ -8544,20 +8866,157 @@ void main(){vec3 c=mix(uBot,uTop,pow(clamp(vUv.y*.5+.5,0.,1.),.8));float grain=s
       }
       /* V21: durable unified autosave. The legacy keys are read-only migration sources. */
       let autosaveTimer = 0, autosaveEpoch = 0, sessionReady21 = false, sessionRestoring21 = false, sessionDB21 = null, sessionOpening21 = null, sessionRevision21 = 0, sessionSaved21 = 0, sessionPending21 = null, sessionError21 = '', sessionViewTimer21 = 0, sessionLastView21 = '', sessionSavedAt21 = 0;
-      const SESSION_KEY21 = 'latestUnified21', VIEW_KEY21 = 'workspace21';
+      const SESSION_KEY21 = 'latestUnified21', VIEW_KEY21 = 'workspace21', SESSION_META = 'latestUnifiedMetadata';
+      let lastSessionId = null;
       function sessionStatus21(message, state) { let e = $('kSaveState21'); if (e) { e.textContent = message; e.dataset.state = state; e.title = message } }
       function storageDB() {
         if (sessionDB21) return Promise.resolve(sessionDB21);
         if (sessionOpening21) return sessionOpening21;
         if (!window.indexedDB) return Promise.reject(Error('IndexedDB unavailable'));
         sessionOpening21 = new Promise((res, rej) => {
-          let r = indexedDB.open('KOMA-Studio', 2);
-          r.onupgradeneeded = () => { let db = r.result; if (!db.objectStoreNames.contains('recovery')) db.createObjectStore('recovery') };
+          let r = indexedDB.open('KOMA-Studio', 3);
+          r.onupgradeneeded = () => {
+            const db = r.result;
+            for (const name of ['recovery', 'checkpoints', 'checkpointIndex']) {
+              if (!db.objectStoreNames.contains(name)) db.createObjectStore(name);
+            }
+          };
           r.onsuccess = () => { sessionDB21 = r.result; sessionDB21.onversionchange = () => { sessionDB21?.close(); sessionDB21 = null; sessionOpening21 = null }; res(sessionDB21) };
           r.onerror = () => rej(r.error || Error('Cannot open recovery database')); r.onblocked = () => rej(Error('Recovery storage blocked by another tab'))
         });
         return sessionOpening21.catch(e => { sessionOpening21 = null; throw e })
       }
+      /* Independent local checkpoints. The recovery slot remains the active document. */
+      let switchingProduction = false;
+      const demoProductions = [
+        ['The Empty Bell', 'Martial arts academy', 'the-empty-bell.koma.zip'],
+        ['A Light in the Rigging', 'Ocean adventure', 'a-light-in-the-rigging.koma.zip'],
+        ['Where the Moss Remembers', 'Painterly fantasy', 'where-the-moss-remembers.koma.zip']
+      ];
+      function storeCheckpoint(tx, record) {
+        const id = Date.now() + '-' + uid();
+        const entry = { id, name: String(record.production?.name || 'Recovered production'), time: record.time || Date.now() };
+        tx.objectStore('checkpoints').add(record, id);
+        tx.objectStore('checkpointIndex').add(entry, id);
+      }
+      async function checkpointProduction() {
+        const db = await storageDB();
+        const record = sessionRecord21();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(['checkpoints', 'checkpointIndex'], 'readwrite');
+          tx.oncomplete = resolve;
+          tx.onabort = () => reject(tx.error || Error('Checkpoint could not be saved'));
+          storeCheckpoint(tx, record);
+        });
+      }
+      async function checkpointRead(store, id) {
+        const db = await storageDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(store, 'readonly');
+          const source = tx.objectStore(store);
+          const request = id ? source.get(id) : source.getAll();
+          request.onsuccess = () => resolve(request.result);
+          request.onerror = () => reject(request.error || Error('Cannot read local checkpoints'));
+        });
+      }
+      async function switchProduction(install) {
+        if (switchingProduction || exportBusy) { notify('Wait for the current operation to finish'); return false }
+        switchingProduction = true;
+        const gate = $('kRestoreGate21');
+        const label = gate.textContent;
+        gate.textContent = 'Backing up the current production…';
+        gate.hidden = false;
+        pause(); window.Koma2D.pause();
+        try {
+          if (sessionSavedAt21 || sessionRevision21 !== sessionSaved21 || dirty) {
+            try { await checkpointProduction() }
+            catch (e) {
+              notify('Local backup failed: ' + e.message);
+              if (!confirm('The local backup failed. Export a ZIP before switching to preserve your current edits. Switch anyway?')) return false;
+            }
+          }
+          gate.textContent = 'Opening production…';
+          await install();
+          await flushSession21().catch(() => {});
+          return true;
+        } finally {
+          gate.hidden = true;
+          gate.textContent = label;
+          switchingProduction = false;
+        }
+      }
+      async function showCheckpoints() {
+        const list = $('kCheckpointList');
+        list.replaceChildren();
+        const entries = await checkpointRead('checkpointIndex');
+        for (const entry of entries.sort((a, b) => b.time - a.time)) {
+          const option = new Option(entry.name + ' · ' + new Date(entry.time).toLocaleString(), entry.id);
+          list.add(option);
+        }
+        $('kCheckpointOpen').disabled = !entries.length;
+        $('kCheckpointDownload').disabled = !entries.length;
+        $('kCheckpointStatus').textContent = entries.length ? '' : 'No checkpoints yet.';
+      }
+      function wireProductionLibrary() {
+        wire('kLibrary', 'onclick', async () => {
+          $('kLibraryDialog').showModal();
+          try { await showCheckpoints() }
+          catch (e) { $('kCheckpointStatus').textContent = e.message }
+        });
+        wire('kLibraryClose', 'onclick', () => closeDlg('kLibraryDialog'));
+        wire('kCheckpointSave', 'onclick', async () => {
+          const button = $('kCheckpointSave');
+          button.disabled = true;
+          try { await checkpointProduction(); await showCheckpoints(); $('kCheckpointStatus').textContent = 'Checkpoint saved.' }
+          catch (e) { $('kCheckpointStatus').textContent = e.message }
+          finally { button.disabled = false }
+        });
+        wire('kCheckpointOpen', 'onclick', async () => {
+          try {
+            const record = await checkpointRead('checkpoints', $('kCheckpointList').value);
+            if (!record?.production) throw Error('Checkpoint is unavailable');
+            await switchProduction(() => {
+              importProduction(record.production);
+              restoreView21(record.state);
+              resize(true); refreshUI();
+            });
+            closeDlg('kLibraryDialog');
+          } catch (e) { $('kCheckpointStatus').textContent = e.message }
+        });
+        wire('kCheckpointDownload', 'onclick', async () => {
+          try {
+            const record = await checkpointRead('checkpoints', $('kCheckpointList').value);
+            if (!record?.production) throw Error('Checkpoint is unavailable');
+            const name = record.production.name.replace(/[\\/:*?"<>|]/g, '_');
+            dl(makeProjectZip(encodeProduction(record.production)), name + '-checkpoint.koma.zip');
+          } catch (e) { $('kCheckpointStatus').textContent = e.message }
+        });
+        for (const [title, genre, file] of demoProductions) {
+          const row = document.createElement('li');
+          const button = document.createElement('button');
+          button.textContent = title;
+          button.onclick = async () => {
+            if (button.disabled) return;
+            button.disabled = true;
+            $('kDemoStatus').textContent = 'Loading ' + title + '…';
+            try {
+              const response = await fetch('./demos/' + file);
+              if (!response.ok) throw Error('Demo download failed (' + response.status + ')');
+              if (await openProjectFile(await response.blob())) closeDlg('kLibraryDialog');
+              $('kDemoStatus').textContent = '';
+            } catch (e) { $('kDemoStatus').textContent = e.message }
+            finally { button.disabled = false }
+          };
+          const download = document.createElement('a');
+          download.href = './demos/' + file;
+          download.download = file;
+          download.textContent = 'ZIP';
+          download.setAttribute('aria-label', 'Download ' + title + ' ZIP');
+          row.append(button, document.createTextNode(genre), download);
+          $('kDemoList').append(row);
+        }
+      }
+
       function sessionIdentity21() { return project.shots[0]?.id || '' }
       function workspace21() { return { cameraPolicy23: true, identity: sessionIdentity21(), fps, shotId: shot().id, time, mode, viewCam, previewCamera17, cam: copy(cam), gridOn, statsOn, autoKey, editMode, selectedAsset, selectedActor, selectedObject, selectedLight, selectedCamera, selectedPart, selectedClip, selectedSpeech, selectedJoint, subtitleLang, watchMode, forceSoftware, legacy: root.hidden, hideLeft: root.classList.contains?.('hideLeft') || false, hideRight: root.classList.contains?.('hideRight') || false, twod: window.Koma2D?.sessionView?.() || null, offline: voicePrefs20.offline } }
       function persistView21(force = false) {
@@ -8578,12 +9037,12 @@ void main(){vec3 c=mix(uBot,uTop,pow(clamp(vUv.y*.5+.5,0.,1.),.8));float grain=s
         selectedAsset = q.selectedAsset; selectedActor = q.selectedActor; selectedObject = q.selectedObject; selectedLight = q.selectedLight; selectedCamera = q.selectedCamera; selectedPart = q.selectedPart; selectedClip = q.selectedClip; selectedSpeech = q.selectedSpeech; selectedJoint = q.selectedJoint || 'head';
         subtitleLang = ['fa', 'en', 'off'].includes(q.subtitleLang) ? q.subtitleLang : 'en'; watchMode = !!q.watchMode; forceSoftware = !!q.forceSoftware;
         root.classList.toggle('watch', watchMode); root.classList.toggle('hideLeft', !!q.hideLeft); root.classList.toggle('hideRight', !!q.hideRight); $('kWatch').textContent = watchMode ? 'Exit watch' : 'Watch'; updateCaptionButton(); renderSurface();
-        root.hidden = !!q.legacy; $('kReturn').hidden = !root.hidden; window.Koma2D?.restoreSessionView?.(q.twod); if (typeof q.offline === 'boolean') { voicePrefs20.offline = q.offline; $('kTTSOffline18').checked = q.offline }
+        showWorkspace2D(!!q.legacy); window.Koma2D?.restoreSessionView?.(q.twod); if (typeof q.offline === 'boolean') { voicePrefs20.offline = q.offline; $('kTTSOffline18').checked = q.offline }
         afterProjectSwap(false); if (root.hidden) window.Koma2D?.refreshSession?.();
       }
       function sessionRecord21() {
         let state = workspace21();
-        return { schema: 21, time: Date.now(), state, production: { format: 'koma-studio-v10', version: 10, name: project.name, threed: packProject3D(), twod: window.Koma2D?.pack() || null, settings: { fps, shotId: shot().id, time, mode, viewCam, subtitleLang } } }
+        return { schema: 21, id: uid(), time: Date.now(), state, production: { format: 'koma-studio-v10', version: 10, name: project.name, threed: packProject3D(), twod: window.Koma2D?.pack() || null, settings: { fps, shotId: shot().id, time, mode, viewCam, subtitleLang } } }
       }
       function queueAutosave() {
         if (!sessionReady21 || sessionRestoring21) return;
@@ -8598,9 +9057,40 @@ void main(){vec3 c=mix(uBot,uTop,pow(clamp(vUv.y*.5+.5,0.,1.),.8));float grain=s
         const write = db => new Promise((resolve, reject) => {
           if (epoch !== autosaveEpoch) { resolve(false); return }
           let record; try { record = sessionRecord21() } catch (e) { reject(e); return }
-          let tx; try { tx = db.transaction('recovery', 'readwrite'); let store = tx.objectStore('recovery'); store.put(record, SESSION_KEY21); store.put({ state: record.state, time: record.time }, VIEW_KEY21) } catch (e) { reject(e); return }
-          tx.oncomplete = () => { sessionSaved21 = Math.max(sessionSaved21, rev); sessionSavedAt21 = record.time; sessionError21 = ''; if (sessionRevision21 === sessionSaved21) sessionStatus21('Saved locally · ' + new Date(record.time).toLocaleTimeString(), 'saved'); resolve(true) };
-          tx.onerror = tx.onabort = () => reject(tx.error || Error('Local save failed (quota or storage unavailable)'));
+          const tx = db.transaction(['recovery', 'checkpoints', 'checkpointIndex'], 'readwrite');
+          const store = tx.objectStore('recovery');
+          let checkpointed = false;
+          const writeRecord = () => {
+            store.put(record, SESSION_KEY21);
+            store.put({ id: record.id }, SESSION_META);
+            store.put({ state: record.state, time: record.time }, VIEW_KEY21);
+          };
+          const metadata = store.get(SESSION_META);
+          metadata.onsuccess = () => {
+            if (metadata.result && metadata.result.id === lastSessionId) { writeRecord(); return }
+            // Read the full previous payload only for legacy saves and concurrent edits.
+            const previous = store.get(SESSION_KEY21);
+            previous.onsuccess = () => {
+              const old = previous.result;
+              if (old && (old.id ?? old.time) !== lastSessionId) {
+                storeCheckpoint(tx, old);
+                checkpointed = true;
+              }
+              writeRecord();
+            };
+          };
+          tx.oncomplete = () => {
+            lastSessionId = record.id;
+            sessionSaved21 = Math.max(sessionSaved21, rev);
+            sessionSavedAt21 = record.time;
+            sessionError21 = '';
+            if (sessionRevision21 === sessionSaved21) {
+              sessionStatus21(checkpointed ? 'Saved locally · previous save checkpointed' :
+                'Saved locally · ' + new Date(record.time).toLocaleTimeString(), 'saved');
+            }
+            resolve(true);
+          };
+          tx.onabort = () => reject(tx.error || Error('Local save failed (quota or storage unavailable)'));
         });
         // With an open DB, transaction starts synchronously, including on visibilitychange.
         let task = sessionDB21 ? write(sessionDB21) : storageDB().then(write);
@@ -8623,6 +9113,7 @@ void main(){vec3 c=mix(uBot,uTop,pow(clamp(vUv.y*.5+.5,0.,1.),.8));float grain=s
           let ws = record.state, latest = r[VIEW_KEY21]; try { let local = JSON.parse(localStorage.getItem('koma-workspace-v21') || 'null'); if (local && (!latest || local.time > latest.time)) latest = local } catch (e) { }
           if (latest?.state?.identity === sessionIdentity21() && latest.time >= record.time) ws = latest.state;
           if (ws) restoreView21(ws);
+          lastSessionId = record.id ?? record.time;
           sessionRevision21 = sessionSaved21 = 0; dirty = false; sessionSavedAt21 = record.time || Date.now(); sessionError21 = '';
           sessionStatus21(migrated ? 'Recovered older autosave' : 'Restored local production', 'saved'); return { migrated }
         } catch (e) { sessionError21 = e.message; sessionStatus21('Recovery failed · ' + e.message, 'error'); if (manual) notify('Recovery failed: ' + e.message); return false }
@@ -15580,21 +16071,33 @@ void main(){vec3 c=mix(uBot,uTop,pow(clamp(vUv.y*.5+.5,0.,1.),.8));float grain=s
         }
         catch (e) { notify('Export failed: ' + (e.message || e)); return false }
       }
-      async function openProjectFile(f) { if (exportBusy) throw Error('Finish or cancel the render first'); if (f.size > 512 * 1024 * 1024) throw Error('Archive exceeds 512 MB limit'); let b = await f.arrayBuffer(), a = new Uint8Array(b); let result = importProduction(a[0] === 0x50 && a[1] === 0x4b ? readProjectZip(b) : JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(a))); await flushSession21().catch(() => { }); return result }
+      async function openProjectFile(file) {
+        if (exportBusy) throw Error('Finish or cancel the render first');
+        if (file.size > ZIP_MAX) throw Error('Archive exceeds 512 MiB');
+        const buffer = await file.arrayBuffer(), bytes = new Uint8Array(buffer);
+        const data = bytes[0] === 0x50 && bytes[1] === 0x4b ? readProjectZip(buffer) :
+          JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+        if (['koma-library-v16', 'koma-cast-v10', 'koma-materials-v10', 'koma-shot-v10'].includes(data?.format)) {
+          importProduction(data);
+          await flushSession21().catch(() => {});
+          return true;
+        }
+        return switchProduction(() => importProduction(data));
+      }
       function importProduction(input) {
         if (['koma-library-v16', 'koma-cast-v10', 'koma-materials-v10', 'koma-shot-v10'].includes(input?.format)) return mergeLibrary16(input);
         let raw = decodeProduction(input);
         if (['koma-cel-3d-v1', 'koma-cel-3d-v7', 'koma-cel-3d-v9', 'koma-cel-3d-v10'].includes(raw.format)) raw = { threed: raw };
-        else if (['koma-studio-v2', 'koma-studio-v3'].includes(raw.format)) { if (!window.Koma2D) throw Error('2D workspace unavailable'); window.Koma2D.install(raw); return }
+        else if (['koma-studio-v2', 'koma-studio-v3'].includes(raw.format)) { if (!window.Koma2D) throw Error('2D workspace unavailable'); window.Koma2D.install(raw); queueAutosave(); return }
         else if (!['koma-studio-v10', 'koma-studio-v9', 'koma-studio-v7'].includes(raw.format)) throw Error('Unrecognized file format');
         let threed = raw.threed; if (!threed) throw Error('No 3D production');
         if (threed.format === 'koma-cel-3d-v1') threed = migrateV6(copy(threed));
         if (threed.format === 'koma-cel-3d-v7') threed = { ...threed, format: 'koma-cel-3d-v9' };
         let staged = normalizeProject(threed), v = validateProject(staged); if (!v.ok) throw Error('3D part invalid: ' + v.errors[0]);
         if (raw.twod) { if (!window.Koma2D) throw Error('2D workspace unavailable'); window.Koma2D.validate(copy(raw.twod)) }
-        let q = raw.settings || {}, old = packProject3D(), old2 = raw.twod && window.Koma2D ? window.Koma2D.pack() : null, oldId = selectedShotId, oldTime = time, oldFps = fps;
+        let q = raw.settings || {}, old = packProject3D(), old2 = window.Koma2D?.pack(), oldId = selectedShotId, oldTime = time, oldFps = fps;
         try {
-          if (raw.twod) window.Koma2D.install(copy(raw.twod));
+          if (window.Koma2D) window.Koma2D.install(raw.twod ? copy(raw.twod) : window.Koma2D.empty(staged.name));
           loadProject(staged, true);
           if ([12, 24, 25, 30, 48, 50, 60].includes(q.fps)) fps = q.fps; else fps = 24;
           let i = project.shots.findIndex(x => x.id === q.shotId); if (i >= 0) shotIndex = i;
@@ -15635,34 +16138,46 @@ void main(){vec3 c=mix(uBot,uTop,pow(clamp(vUv.y*.5+.5,0.,1.),.8));float grain=s
       }
       let exportCancelled = false, cleanRender = false, exportBusy = false;
       function masterAspect() { let a = Number(project.aspect); return (Number.isFinite(a) && a > 0.2 && a < 5) ? a : 16 / 9 }
-      /* V9: deterministic frame render -> dedicated canvas. Returns the canvas.
-         V8-68: the SHOT is rendered regardless of the active workspace (mode is
-         forced to scene); V8-69: full state restoration happens in finally, even
-         if the render throws. */
-      function renderFrameAt(t, w, h, transparent) {
-        let old = [cv.width, cv.height, viewCam, time, cleanRender, gridOn, mode];
-        try {
-          pause(); mode = 'scene'; viewCam = true; cleanRender = true; gridOn = false; time = t;/* V7-69: always the active shot camera */
-          for (let c of [cv, fallback, ov]) { c.width = w; c.height = h }
-          drawFrame(!!transparent);
-          let out = document.createElement('canvas'); out.width = w; out.height = h; let x = out.getContext('2d');
-          x.drawImage(useGPU() && !transparent ? cv : fallback, 0, 0); x.drawImage(ov, 0, 0);
-          return out
-        }
-        finally {
-          mode = old[6]; time = old[3]; cleanRender = old[4]; gridOn = old[5]; viewCam = old[2];
-          for (let c of [cv, fallback, ov]) { c.width = old[0]; c.height = old[1] }
-          draw()
+      function setRenderSize(width, height) {
+        for (const canvas of [cv, fallback, ov]) {
+          if (canvas.width !== width) canvas.width = width;
+          if (canvas.height !== height) canvas.height = height;
         }
       }
-      async function exportPNGFrame() {
-        pause(); let choice = prompt('PNG width (640–3840)', '1920'); if (choice === null) return;
-        let w = Vclamp(Math.round(Number(choice) || 1920), 320, 3840), h = Math.round(w / masterAspect());
+      function copyRender(ctx, transparent) {
+        ctx.drawImage(useGPU() && !transparent ? cv : fallback, 0, 0);
+        ctx.drawImage(ov, 0, 0);
+      }
+      /* Frame evaluation restores the editor state even when the renderer fails. */
+      function renderFrameAt(t, w, h, transparent) {
+        const old = { width: cv.width, height: cv.height, viewCam, time, cleanRender, gridOn, mode };
         try {
-          let out = renderFrameAt(time, w, h, false);
-          out.toBlob(b => { if (b) dl(b, 'koma-frame-' + w + 'x' + h + '.png'); else say('PNG encoding failed') }, 'image/png')
+          mode = 'scene'; viewCam = true; cleanRender = true; gridOn = false; time = t;
+          setRenderSize(w, h);
+          drawFrame(!!transparent);
+          const out = document.createElement('canvas');
+          out.width = w; out.height = h;
+          copyRender(out.getContext('2d'), transparent);
+          return out;
+        } finally {
+          ({ mode, time, cleanRender, gridOn, viewCam } = old);
+          setRenderSize(old.width, old.height);
+          if (!exportBusy) draw();
         }
-        catch (e) { say('Render failed: ' + e.message) }
+      }
+      async function exportPNGFrame(transparent = false) {
+        if (exportBusy) return;
+        pause(); let choice = prompt('PNG width (320–3840)', '1920'); if (choice === null) return;
+        let w = Vclamp(Math.round(Number(choice) || 1920), 320, 3840), h = Math.round(w / masterAspect());
+        exportCancelled = false; exportBusy = true;
+        try {
+          await preparePlates([shot()]);
+          const out = renderFrameAt(time, w, h, transparent);
+          const blob = await new Promise(resolve => out.toBlob(resolve, 'image/png'));
+          if (!blob) throw Error('PNG encoding failed');
+          dl(blob, 'koma-frame-' + w + 'x' + h + '.png');
+        } catch (e) { say('Render failed: ' + e.message) }
+        finally { trimPlateImages(); exportBusy = false; resize() }
       }
       async function exportPNGSequence() {
         if (exportBusy) return; pause(); let s = shot(), fps2 = fps, count = Math.max(1, Math.round(s.duration * fps2));
@@ -15671,7 +16186,10 @@ void main(){vec3 c=mix(uBot,uTop,pow(clamp(vUv.y*.5+.5,0.,1.),.8));float grain=s
         let w = Vclamp(Math.round(Number(choice) || 1280), 320, 3840), h = Math.round(w / masterAspect());
         if (!confirm('Render ' + count + ' PNG frames at ' + w + '×' + h + '?')) return;
         exportCancelled = false; exportBusy = true; showCancel(); let files = [], bytes = 0, oldT = time;
+        const [oldW, oldH] = [cv.width, cv.height];
         try {
+          await preparePlates([s]);
+          setRenderSize(w, h);
           for (let f = 0; f < count; f++) {
             if (exportCancelled) break;
             let out = renderFrameAt(f / fps2, w, h, false);
@@ -15689,7 +16207,7 @@ void main(){vec3 c=mix(uBot,uTop,pow(clamp(vUv.y*.5+.5,0.,1.),.8));float grain=s
           else notify('Sequence cancelled')
         }
         catch (e) { notify('Sequence failed: ' + e.message) }
-        finally { time = oldT; exportBusy = false; hideCancel(); draw() }
+        finally { time = oldT; trimPlateImages(); setRenderSize(oldW, oldH); exportBusy = false; hideCancel(); resize() }
       }
       /* Deterministic episode audio mix at a sample-defined duration. Separate
          WAV + global PNG batches can be assembled without relying on real-time capture. */
@@ -15698,26 +16216,112 @@ void main(){vec3 c=mix(uBot,uTop,pow(clamp(vUv.y*.5+.5,0.,1.),.8));float grain=s
         const str = (i, t) => { for (let k = 0; k < t.length; k++)v.setUint8(i + k, t.charCodeAt(k)) }; str(0, 'RIFF'); v.setUint32(4, out.byteLength - 8, true); str(8, 'WAVE'); str(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, ch, true); v.setUint32(24, rate, true); v.setUint32(28, rate * ch * 2, true); v.setUint16(32, ch * 2, true); v.setUint16(34, 16, true); str(36, 'data'); v.setUint32(40, n * ch * 2, true);
         let channels = Array.from({ length: ch }, (_, i) => buffer.getChannelData(i)); for (let i = 0; i < n; i++)for (let c = 0; c < ch; c++) { let a = Vclamp(channels[c][i], -1, 1); v.setInt16(44 + 2 * (i * ch + c), Math.round(a * (a < 0 ? 32768 : 32767)), true) } return new Blob([out], { type: 'audio/wav' })
       }
-      async function exportEpisodeAudio() {
-        if (exportBusy) return; let C = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!C) return notify('Offline audio rendering unavailable'); let rate = 24000, dur = filmDuration(), n = Math.ceil(dur * rate); if (n > rate * 7200) return notify('Episode exceeds the two-hour WAV limit');
-        pause(); exportBusy = true; exportCancelled = false; showCancel(); let cache = new Map();
+      function patchAudio(ac, src, dynamicGain, destination, track, span, skip = 0, at = ac.currentTime) {
+        const fade = ac.createGain(), pan = track.pan || 0;
+        const fadeIn = Math.min(track.fadeIn || 0, span);
+        const fadeOut = Math.min(track.fadeOut || 0, span - fadeIn);
+        const downAt = span - fadeOut;
+        const initial = skip < fadeIn ? skip / fadeIn : skip > downAt ? (span - skip) / fadeOut : 1;
+        fade.gain.setValueAtTime(Vclamp(initial, 0, 1), at);
+        if (fadeIn > skip) fade.gain.linearRampToValueAtTime(1, at + fadeIn - skip);
+        if (fadeOut && span > skip) {
+          if (downAt > skip) fade.gain.setValueAtTime(1, at + downAt - skip);
+          fade.gain.linearRampToValueAtTime(0, at + span - skip);
+        }
+        src.connect(fade); fade.connect(dynamicGain);
+        if (pan && ac.createStereoPanner) {
+          const panner = ac.createStereoPanner();
+          panner.pan.value = pan;
+          dynamicGain.connect(panner); panner.connect(destination);
+        } else dynamicGain.connect(destination);
+      }
+      function scheduleDucking(param, gain, start, end, voices) {
+        const spans = [];
+        for (const voice of voices) {
+          const lo = Math.max(start, voice.start - .08), hi = Math.min(end, voice.end);
+          if (hi <= lo) continue;
+          const previous = spans.at(-1);
+          if (previous && lo <= previous[1]) previous[1] = Math.max(previous[1], hi);
+          else spans.push([lo, hi]);
+        }
+        for (const [lo, hi] of spans) {
+          param.setTargetAtTime(gain * .3, lo, .035);
+          param.setTargetAtTime(gain, hi, .12);
+        }
+      }
+      async function exportEpisodeAudio(stems = false) {
+        if (exportBusy) return;
+        const Offline = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+        if (!Offline) return notify('Offline audio rendering unavailable');
+        const rate = 48000, frames = Math.ceil(filmDuration() * rate);
+        const tracks = project.shots.flatMap((s, i) => shotAudio(s).filter(d => d.audio).map(d => ({
+          d, at: filmOffset(i) + d.start, span: Math.min(d.duration, s.duration - d.start)
+        }))).filter(t => t.span > 0);
+        const stemRole = d => ['voice', 'music', 'ambience'].includes(d.role) ? d.role : 'sfx';
+        const roles = stems ? [...new Set(tracks.map(({ d }) => stemRole(d)))].sort() : ['master'];
+        if (!roles.length) return notify('No embedded audio to export');
+        if (frames * 4 * roles.length > 200e6) return notify('Episode WAV output exceeds 200 MB');
+        pause(); exportBusy = true; exportCancelled = false; showCancel();
         try {
-          let ac = new C(2, n, rate), lim = ac.createDynamicsCompressor(); lim.threshold.value = -12; lim.ratio.value = 5; lim.connect(ac.destination); let tracks = project.shots.flatMap((s, i) => shotAudio(s).filter(d => d.audio).map(d => ({ d, at: filmOffset(i) + d.start, left: Math.min(d.duration, s.duration - d.start) })));
-          for (let i = 0; i < tracks.length; i++) { if (exportCancelled) return; let { d, at, left } = tracks[i]; if (left <= 0) continue; let buf = cache.get(d.audio); if (!buf) { buf = await ac.decodeAudioData(await dataURLBuffer(d.audio)); cache.set(d.audio, buf) } let src = ac.createBufferSource(), g = ac.createGain(); src.buffer = buf; src.loop = !!d.loop; g.gain.value = Vclamp(d.gain ?? 1, 0, 1); if (d.role === 'music') for (let q of tracks.filter(q => q.d.role === 'voice' && q.at < at + left && q.at + q.left > at)) { g.gain.setTargetAtTime(Vclamp(d.gain ?? 1, 0, 1) * .3, Math.max(at, q.at - .08), .035); g.gain.setTargetAtTime(Vclamp(d.gain ?? 1, 0, 1), q.at + q.left, .12) } src.connect(g); g.connect(lim); src.start(at, 0, d.loop ? left : Math.min(left, buf.duration)); say('Mixing soundtrack ' + (i + 1) + ' / ' + tracks.length) }
-          let b = await ac.startRendering(); if (!exportCancelled) dl(pcmWav(b), 'koma-episode-master.wav'); notify(exportCancelled ? 'Audio export cancelled' : 'Episode master WAV exported')
-        } catch (e) { notify('Audio export failed: ' + e.message) } finally { exportBusy = false; hideCancel(); draw() }
+          const files = [], cache = new Map(), voices = [];
+          for (const role of roles) {
+            if (exportCancelled) break;
+            const ac = new Offline(2, frames, rate);
+            let destination = ac.destination;
+            if (role === 'master') {
+              const limiter = ac.createDynamicsCompressor();
+              limiter.threshold.value = -12; limiter.ratio.value = 5;
+              limiter.connect(destination); destination = limiter;
+            }
+            const scheduled = [];
+            for (const { d, at, span } of tracks) {
+              if (exportCancelled) break;
+              if (stems && stemRole(d) !== role) continue;
+              let buffer = cache.get(d.audio);
+              if (!buffer) {
+                buffer = await ac.decodeAudioData(await dataURLBuffer(d.audio));
+                cache.set(d.audio, buffer);
+              }
+              const src = ac.createBufferSource(), gain = ac.createGain();
+              const duration = d.loop ? span : Math.min(span, buffer.duration);
+              src.buffer = buffer; src.loop = !!d.loop;
+              gain.gain.value = Vclamp(d.gain ?? 1, 0, 1);
+              patchAudio(ac, src, gain, destination, d, duration, 0, at);
+              scheduled.push({ d, at, duration, src, gain });
+              if (d.role === 'voice') voices.push({ start: at, end: at + duration });
+            }
+            if (exportCancelled) break;
+            voices.sort((a, b) => a.start - b.start);
+            for (const { d, at, duration, src, gain } of scheduled) {
+              if (!stems && d.role === 'music') scheduleDucking(gain.gain, gain.gain.value, at, at + duration, voices);
+              src.start(at, 0, duration);
+            }
+            say('Rendering ' + role + ' WAV');
+            const wav = pcmWav(await ac.startRendering());
+            if (!stems && !exportCancelled) dl(wav, 'koma-episode-master.wav');
+            if (stems && !exportCancelled) files.push({ name: role + '.wav', bytes: new Uint8Array(await wav.arrayBuffer()) });
+          }
+          if (stems && !exportCancelled) dl(zipStore(files), 'koma-audio-stems.zip');
+          notify(exportCancelled ? 'Audio export cancelled' : stems ? 'Audio stems exported' : 'Episode master WAV exported');
+        } catch (e) { notify('Audio export failed: ' + e.message) }
+        finally { exportBusy = false; hideCancel(); draw() }
       }
       async function exportEpisodeBatch() {
         if (exportBusy) return; pause(); let total = Math.ceil(filmDuration() * fps);
-        let start = Number(prompt('First global frame (0–' + (total - 1) + ')', '0')); if (!Number.isInteger(start) || start < 0 || start >= total) return;
+        let first = prompt('First global frame (0–' + (total - 1) + ')', '0'); if (first === null) return;
+        let start = Number(first); if (!Number.isInteger(start) || start < 0 || start >= total) return;
         let count = Number(prompt('Number of frames in this batch (1–480)', '120')); if (!Number.isInteger(count) || count < 1 || count > 480) return; count = Math.min(count, total - start);
         let w = Number(prompt('Width (320–1920)', '1280')); if (!Number.isFinite(w) || w < 320 || w > 1920) return; w = Math.round(w); let h = Math.round(w / masterAspect());
         exportBusy = true; exportCancelled = false; showCancel(); let oldI = shotIndex, oldTime = time, files = [], bytes = 0;
+        const [oldW, oldH] = [cv.width, cv.height];
         try {
+          const firstShot = locateFilm(start / fps).index, lastShot = locateFilm((start + count - 1) / fps).index;
+          await preparePlates(project.shots.slice(firstShot, lastShot + 1));
+          setRenderSize(w, h);
           for (let n = 0; n < count && !exportCancelled; n++) { let f = start + n; selectFilmTime(f / fps, false); let c = renderFrameAt(time, w, h, false); let b = await new Promise(r => c.toBlob(r, 'image/png')); if (!b) throw Error('PNG encode failed'); let d = new Uint8Array(await b.arrayBuffer()); if (bytes + d.length > 300e6) break; bytes += d.length; files.push({ name: 'frames/' + String(f).padStart(8, '0') + '.png', bytes: d }); say('Episode frame ' + (f + 1) + ' / ' + total); await sleep(0) }
           let rendered = files.length; files.push({ name: 'manifest.json', bytes: new TextEncoder().encode(JSON.stringify({ fps, width: w, height: h, startFrame: start, frames: rendered, nextFrame: start + rendered, totalFrames: total, shotCuts: project.shots.map((s, i) => ({ name: s.name, start: filmOffset(i), duration: s.duration })) })) });
           if (rendered) dl(zipStore(files), 'episode-' + start + '-' + (start + rendered - 1) + '.zip')
-        } catch (e) { notify('Episode batch failed: ' + e.message) } finally { shotIndex = oldI; selectedShotId = shot().id; time = oldTime; exportBusy = false; hideCancel(); refreshUI() }
+        } catch (e) { notify('Episode batch failed: ' + e.message) } finally { shotIndex = oldI; selectedShotId = shot().id; time = oldTime; trimPlateImages(); setRenderSize(oldW, oldH); exportBusy = false; hideCancel(); resize(true); refreshUI() }
       }
       function showCancel() { let b = $('kCancelRender'); if (b) b.hidden = false }
       function hideCancel() { let b = $('kCancelRender'); if (b) b.hidden = true }
@@ -15742,62 +16346,79 @@ void main(){vec3 c=mix(uBot,uTop,pow(clamp(vUv.y*.5+.5,0.,1.),.8));float grain=s
         let ac = null, dest = null, sched = [], rec = null, stream = null, rc = null;
         let oldDim = [cv.width, cv.height], oldShot = shotIndex, oldMode = mode; mode = 'scene';
         try {
-          let AC = window.AudioContext || window.webkitAudioContext; let ds = (full ? project.shots : [s]).flatMap((q, i) => shotAudio(q).map(d => ({ ...d, start: d.start + (full ? filmOffset(i) : 0) }))).filter(d => d.audio);
+          let AC = window.AudioContext || window.webkitAudioContext; let ds = (full ? project.shots : [s]).flatMap((q, i) => shotAudio(q).map(d => ({ ...d, start: d.start + (full ? filmOffset(i) : 0), duration: Math.min(d.duration, q.duration - d.start) }))).filter(d => d.audio && d.duration > 0);
           if (ds.length && AC) {
             ac = new AC({ sampleRate: 48000 }); await ac.resume(); dest = ac.createMediaStreamDestination(); let lim = ac.createDynamicsCompressor(); lim.threshold.value = -12; lim.ratio.value = 5; lim.connect(dest);
             for (let d of ds) {
               try {
                 let buf = await decodeDialogue(d, ac); let src = ac.createBufferSource(), g = ac.createGain();
                 src.buffer = buf; src.loop = !!d.loop; g.gain.value = Vclamp(d.gain ?? 1, 0, 1);/* V7-78: gain 0 stays 0 */
-                src.connect(g); g.connect(lim);
-                sched.push({ src, g, role: d.role, gain: Vclamp(d.gain ?? 1, 0, 1), at: Math.max(0, d.start || 0), dur: d.loop ? d.duration : Math.min(buf.duration, Math.max(.05, d.duration || buf.duration)) })
+                sched.push({ src, g, d, dest: lim, at: d.start, dur: d.loop ? d.duration : Math.min(buf.duration, d.duration) });
               } catch (e) { throw Error('Audio decode failed: ' + (d.name || d.text || d.id)) }
             }
           }/* V8-75: trim to the clip length */
+          await preparePlates(full ? project.shots : [s]);
+          if (exportCancelled) return notify('Recording cancelled');
           /* dedicated record canvas + render surfaces at master resolution (V8-73) */
           rc = document.createElement('canvas'); rc.width = w; rc.height = h;
           if (!rc.captureStream) return say('Canvas capture unavailable');
-          for (let c of [cv, fallback, ov]) { c.width = w; c.height = h }
+          setRenderSize(w, h);
           stream = rc.captureStream(0); let vtrack = stream.getVideoTracks()[0];
           let tracks = [vtrack]; if (dest) tracks.push(...dest.stream.getAudioTracks());
           let mixed = new MediaStream(tracks);
           let mime = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'].find(m => MediaRecorder.isTypeSupported(m)) || 'video/webm';
           try { rec = new MediaRecorder(mixed, { mimeType: mime, videoBitsPerSecond: 8e6 }) } catch (e) { return say('Recorder failed: ' + e.message) }
           let chunks = []; rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data) };
-          let done = new Promise(res => rec.onstop = res);
+          let done = new Promise((resolve, reject) => { rec.onstop = resolve; rec.onerror = e => reject(e.error || Error('Recording failed')) });
+          done.catch(() => {});
           let base = ac ? ac.currentTime + .25 : 0;
-          for (let it of sched) { try { if (it.role === 'music') for (let q of sched.filter(q => q.role === 'voice' && q.at < it.at + it.dur && q.at + q.dur > it.at)) { it.g.gain.setTargetAtTime(it.gain * .3, base + Math.max(it.at, q.at - .08), .035); it.g.gain.setTargetAtTime(it.gain, base + q.at + q.dur, .12) } it.src.start(base + it.at); if (it.dur) it.src.stop(base + it.at + it.dur) } catch (e) { } }
+          const voices = sched.filter(({ d }) => d.role === 'voice')
+            .map(({ at, dur }) => ({ start: base + at, end: base + at + dur })).sort((a, b) => a.start - b.start);
+          for (const { src, g, d, dest: bus, at, dur } of sched) {
+            patchAudio(ac, src, g, bus, d, dur, 0, base + at);
+            if (d.role === 'music') scheduleDucking(g.gain, g.gain.value, base + at, base + at + dur, voices);
+            src.start(base + at, 0, dur);
+          }
           let wall0 = performance.now() + (ac ? (base - ac.currentTime) * 1000 : 250);
           rec.start(400); say('Recording ' + total + ' frames @ ' + fps2 + 'fps' + (sched.length ? ' with audio' : '') + '…');
           let rctx = rc.getContext('2d');
-          try {
-            let f = 0;
-            while (f < total) {
-              if (exportCancelled) break;
-              let target = wall0 + f * 1000 / fps2, now2;
-              while ((now2 = performance.now()) < target) { if (exportCancelled) break; await sleep(Math.min(60, target - now2)) }
-              /* V8-74: chase the audio clock — if we are late, skip frames rather than
-                 stretching the timeline out of sync */
-              let fnext = Math.max(f + 1, Math.round((performance.now() - wall0) * fps2 / 1000));
-              for (; f < Math.min(fnext, total); f++) {
-                if (full) selectFilmTime(f / fps2, false); else time = f / fps2; drawFrame(false);
-                rctx.drawImage(useGPU() ? cv : fallback, 0, 0, w, h); rctx.drawImage(ov, 0, 0, w, h);
-                if (vtrack.requestFrame) vtrack.requestFrame()
-              }
-              if (f % 8 === 0) { $('kStatus').textContent = 'Recording frame ' + Math.min(f + 1, total) + '/' + total; await sleep(0) }
+          let f = 0, dropped = 0;
+          while (f < total && !exportCancelled && rec.state === 'recording') {
+            const target = wall0 + f * 1000 / fps2;
+            let now = performance.now();
+            while (now < target && !exportCancelled) {
+              await sleep(Math.min(60, target - now));
+              now = performance.now();
             }
+            if (exportCancelled) break;
+            const next = Math.min(total - 1, Math.max(f, Math.floor((now - wall0) * fps2 / 1000)));
+            dropped += next - f;
+            if (full) selectFilmTime(next / fps2, false); else time = next / fps2;
+            drawFrame(false); copyRender(rctx, false);
+            vtrack.requestFrame?.();
+            f = next + 1;
+            say('Recording frame ' + f + '/' + total + (dropped ? ' · ' + dropped + ' skipped' : ''));
+            await sleep(0);
           }
-          catch (e) { say('Record failed: ' + e.message) }
-          await sleep(420); try { rec.stop() } catch (e) { }
+          if (!exportCancelled) {
+            const remaining = wall0 + total * 1000 / fps2 - performance.now();
+            if (remaining > 0) await sleep(remaining);
+          }
+          if (rec.state !== 'inactive') rec.stop();
           await done;
-          if (chunks.length) { dl(new Blob(chunks, { type: 'video/webm' }), full ? 'koma-episode.webm' : 'koma-shot-audio.webm'); notify('WebM exported' + (sched.length ? ' with synchronized audio' : '') + (exportCancelled ? ' (partial)' : '')) }
+          if (chunks.length && f) {
+            dl(new Blob(chunks, { type: 'video/webm' }), full ? 'koma-episode.webm' : 'koma-shot-audio.webm');
+            notify('WebM exported' + (exportCancelled ? ' (partial)' : '') +
+              (dropped ? ' · ' + dropped + ' frames skipped. Use PNG batches for every frame.' : ''));
+          }
           else notify('Recording produced no data')
         }
         catch (e) { notify('Export failed: ' + e.message) }
         finally {/* V7-79: unconditional cleanup — surfaces restored at master res (V8-73) */
           try { if (ac) { for (let it of sched) try { it.src.stop() } catch (e) { }; ac.close() } } catch (e) { }
           try { if (stream) stream.getTracks().forEach(t => t.stop()) } catch (e) { }
-          for (let c of [cv, fallback, ov]) { c.width = oldDim[0]; c.height = oldDim[1] }
+          if (rec && rec.state !== 'inactive') rec.stop();
+          trimPlateImages(); setRenderSize(...oldDim);
           shotIndex = oldShot; selectedShotId = shot().id; mode = oldMode; time = oldT; cleanRender = false; gridOn = oldGrid; viewCam = oldView; exportBusy = false; audioBuffers3D.clear(); hideCancel(); refreshUI()
         }
       }
@@ -16019,6 +16640,7 @@ void main(){vec3 c=mix(uBot,uTop,pow(clamp(vUv.y*.5+.5,0.,1.),.8));float grain=s
         if (!transparent) { try { drawLinesGL(vp, lines) } catch (e) { if (useGPU()) { failGPU('Overlay renderer: ' + e.message); drawSoft(vp, pos, sun, transparent, s.ambient) } } }
         /* 2D overlay */
         oc.clearRect(0, 0, w, h);
+        paintPlate(oc, plateAt('foreground', w, h));
         if (!directorFrame23() && !cleanRender && !filmPreview && !watchMode && !transparent) { drawGizmoOverlay(vp); drawRigPoints(vp); drawBrushCursor(vp); drawBoxSel() }
         if (!transparent) { drawSubtitle(w, h); drawTitleCard(w, h); drawCards16(w, h) };/* subtitles are shot content: rendered in output */
       }
@@ -16324,7 +16946,7 @@ void main(){vec3 c=mix(uBot,uTop,pow(clamp(vUv.y*.5+.5,0.,1.),.8));float grain=s
           h += sec('Camera · ' + c.name + (c.active ? ' (active)' : ''), textF('Name', 'c.name', c.name) +
             row(btn(c.active ? '★ Active' : 'Set active', 'camactive:' + c.id, c.active ? 'kactive' : '')) +
             grid(...['X', 'Y', 'Z'].map((n, i) => field('Position ' + n, 'c.pos.' + i, c.pos[i], { min: -80, max: 80 })), ...['X', 'Y', 'Z'].map((n, i) => field('Target ' + n, 'c.target.' + i, c.target[i], { min: -80, max: 80 }))) +
-            slider('Focal length mm', 'c.focal', c.focal, 12, 200, 1) + row(btn(c.ortho ? 'Orthographic' : 'Perspective', 'camproj')) +
+            slider('Focal length mm', 'c.focal', c.focal, 12, 200, 1) + slider('Roll °', 'c.roll', c.roll ?? 0, -180, 180, 1) + row(btn(c.ortho ? 'Orthographic' : 'Perspective', 'camproj')) +
             row(btn('Look through', 'viewcam'), btn('Frame view → camera', 'capturecam'), btn('Camera key', 'camkey'), btn('Delete camera', 'delcamera')))
         }
         h += sec('Terrain sculpting', selectF('Brush', 'stage.terrainTool', terrainTool, ['raise', 'lower', 'smooth', 'flatten', 'noise']) + selectF('Scatter', 'stage.scatterKind', scatterKind, ['tree', 'rock', 'grass', 'flower']) + slider('Radius', 'stage.terrainRadius', terrainRadius, .3, 8, .1) + slider('Strength', 'stage.terrainStrength', terrainStrength, .02, .8, .02) + row(btn('Sculpt terrain', 'stage:terrain', stageTool === 'terrain' ? 'kactive' : ''), btn('Scatter brush', 'stage:scatter', stageTool === 'scatter' ? 'kactive' : '')) + row(btn('Reset terrain', 'resetterrain'), btn('Clear scatter', 'clearscatter')) +
@@ -17052,12 +17674,19 @@ void main(){vec3 c=mix(uBot,uTop,pow(clamp(vUv.y*.5+.5,0.,1.),.8));float grain=s
       wire('kUndo', 'onclick', doUndo); wire('kRedo', 'onclick', doRedo);
       wire('kNew', 'onclick', () => { let v = $('kNewDialog'); if (v) v.showModal() });
       function installNewProject(p) {
-        pause(); project = p; autosaveEpoch++; resetHistory();/* V7-03 + V8-25 */
+        window.Koma2D.install(window.Koma2D.empty(p.name));
+        pause(); project = p; autosaveEpoch++; resetHistory();
+        time = 0; fps = 24; mode = 'scene'; previewCamera17 = 'director'; viewCam = true;
         selectedShotId = project.shots[0]?.id || null; shotIndex = 0;
         afterProjectSwap(); dirty = false; refreshUI(); queueAutosave(); flushSession21().catch(() => { }); notify(p.assets.length ? 'New production' : 'New empty production')
       }
-      wire('kNewEmpty', 'onclick', () => { closeDlg('kNewDialog'); installNewProject(emptyProject()) });/* V8-27 */
-      wire('kNewDemo', 'onclick', () => { closeDlg('kNewDialog'); installNewProject(defaultProject()) });
+      for (const [id, create] of [['kNewEmpty', emptyProject], ['kNewDemo', defaultProject]]) {
+        wire(id, 'onclick', async () => {
+          closeDlg('kNewDialog');
+          try { await switchProduction(() => installNewProject(create())) }
+          catch (e) { notify('New production failed: ' + e.message) }
+        });
+      }
       wire('kCloseNew', 'onclick', () => closeDlg('kNewDialog'));
       wire('kSave', 'onclick', saveUnified);
       wire('kOpen', 'onclick', () => $('kFile').click());
@@ -17068,6 +17697,7 @@ void main(){vec3 c=mix(uBot,uTop,pow(clamp(vUv.y*.5+.5,0.,1.),.8));float grain=s
       wire('kExport', 'onclick', () => { let v = $('kExportDialog'); if (v) v.showModal() });
       wire('kCloseExport', 'onclick', () => closeDlg('kExportDialog'));
       wire('kPngFrame', 'onclick', () => { closeDlg('kExportDialog'); exportPNGFrame() });
+      wire('kPngAlpha', 'onclick', () => { closeDlg('kExportDialog'); exportPNGFrame(true) });
       wire('kPngSeq', 'onclick', () => { closeDlg('kExportDialog'); exportPNGSequence() });
       wire('kWebM', 'onclick', () => { closeDlg('kExportDialog'); if (mode === 'lab') setMode('scene'); exportWebMAudio() });
       wire('kObj', 'onclick', () => { closeDlg('kExportDialog'); exportSceneOBJ() });
@@ -17138,8 +17768,11 @@ void main(){vec3 c=mix(uBot,uTop,pow(clamp(vUv.y*.5+.5,0.,1.),.8));float grain=s
         cmd('Reorder shots', () => { let arr = project.shots; let [x] = arr.splice(from, 1); arr.splice(to, 0, x); shotIndex = to; selectedShotId = shot().id });
         afterShotSwitch()
       });
-      wire('kLegacy', 'onclick', () => { pause(); $('kArtPanel').hidden = true; root.hidden = true; let b = $('kReturn'); if (b) b.hidden = false });
-      wire('kReturn', 'onclick', () => { root.hidden = false; let b = $('kReturn'); if (b) b.hidden = true; resize(); refreshUI() });
+      function showWorkspace2D(show) {
+        root.hidden = show; $('kWorkspace2D').hidden = !show; $('kReturn').hidden = !show;
+      }
+      wire('kLegacy', 'onclick', () => { pause(); $('kArtPanel').hidden = true; showWorkspace2D(true); window.Koma2D.refreshSession() });
+      wire('kReturn', 'onclick', () => { window.Koma2D.pause(); showWorkspace2D(false); resize(); refreshUI() });
       let watchMode = false, subtitleLang = "en";
       function toggleWatch() { closeDrawers22(); watchMode = !watchMode; root.classList.toggle('watch', watchMode); $('kWatch').textContent = watchMode ? 'Exit watch' : 'Watch'; if (watchMode) { mode = 'scene'; previewCamera17 = 'director'; viewCam = true; gridOn = false; editMode = 'object' } refreshUI(); requestAnimationFrame(resize) }
       wire('kWatch', 'onclick', toggleWatch); function updateCaptionButton() { let b = $('kCaptionLang'); if (b) b.textContent = 'CC ' + subtitleLang.toUpperCase() } wire('kCaptionLang', 'onclick', () => { subtitleLang = { en: 'fa', fa: 'off', off: 'en' }[subtitleLang]; updateCaptionButton(); draw() });
@@ -17184,17 +17817,52 @@ void main(){vec3 c=mix(uBot,uTop,pow(clamp(vUv.y*.5+.5,0.,1.),.8));float grain=s
       wire('kCutClose', 'onclick', () => closeDlg('kCutDialog'));
       wire('kCutAdd', 'onclick', () => { let s = shot(), id = $('kCutCamera').value; if (!s.cameras.some(c => c.id === id) || time >= s.duration) return; let t = Math.round(time * fps) / fps; if (t >= s.duration) return; cmd('Camera cut', () => { s.cameraCuts = (s.cameraCuts || []).filter(q => q.t !== t); s.cameraCuts.push({ t, cameraId: id }); s.cameraCuts.sort((a, b) => a.t - b.t) }); viewCam = true; cameraCutPanel(); draw() });
       wire('kCutList', 'onclick', e => { let b = e.target.closest('[data-cut-del]'); if (!b) return; cmd('Delete camera cut', () => shot().cameraCuts.splice(Number(b.dataset.cutDel), 1)); cameraCutPanel(); draw() });
-      function audioTrackPanel() { let el = $('kAudioList'); if (!el) return; el.innerHTML = (shot().audioTracks || []).map((d, i) => '<div class="ksection"><strong>' + esc(d.name || d.role || 'Audio') + '</strong><p>' + num(d.start) + 's · ' + num(d.duration) + 's · gain ' + num(d.gain) + '</p><button data-audio-edit="' + i + '">Timing / gain</button> <button data-audio-delete="' + i + '">Remove</button></div>').join('') || '<p class="knote">No music or effects in this shot.</p>' }
-      function editShotAudio(i) { let d = shot().audioTracks?.[i]; if (!d) return; let a = prompt('Start in seconds', d.start); if (a === null) return; let b = prompt('Duration in seconds', d.duration); if (b === null) return; let c = prompt('Gain (0–1)', d.gain); if (c === null) return; let n = [a, b, c].map(Number); if (!n.every(Number.isFinite) || n[0] < 0 || n[1] <= 0 || n[0] + n[1] > shot().duration || n[2] < 0 || n[2] > 1) return notify('Invalid audio timing or gain'); cmd('Edit soundtrack', () => Object.assign(d, { start: n[0], duration: n[1], gain: n[2] })); audioTrackPanel() }
-      wire('kAudio', 'onclick', () => { audioTrackPanel(); $('kAudioDialog').showModal() });
+      let selectedSoundtrack = null;
+      const soundtrackRoles = ['sfx', 'music', 'ambience'];
+      function audioTrackPanel() { let el = $('kAudioList'); if (!el) return; el.innerHTML = (shot().audioTracks || []).map((d, i) => '<div class="ksection"><strong>' + esc(d.name || d.role || 'Audio') + '</strong><p>' + num(d.start) + 's · ' + num(d.duration) + 's · gain ' + num(d.gain) + '</p><button data-audio-edit="' + i + '">Edit clip</button> <button data-audio-delete="' + i + '">Remove</button></div>').join('') || '<p class="knote">No music or effects in this shot.</p>' }
+      function editShotAudio(i) {
+        const d = shot().audioTracks?.[i];
+        if (!d) return;
+        const form = $('kSoundtrackForm');
+        selectedSoundtrack = { shotId: shot().id, id: d.id };
+        $('kSoundtrackName').textContent = d.name || 'Audio clip';
+        form.elements.role.value = soundtrackRoles.includes(d.role) ? d.role : 'sfx';
+        for (const k of ['start', 'duration', 'gain', 'pan', 'fadeIn', 'fadeOut']) form.elements[k].value = d[k] ?? 0;
+        form.hidden = false;
+        $('kSoundtrackStatus').textContent = '';
+      }
+      wire('kAudio', 'onclick', () => {
+        pause();
+        selectedSoundtrack = null;
+        $('kSoundtrackForm').hidden = true;
+        audioTrackPanel();
+        $('kAudioDialog').showModal();
+      });
+      wire('kSoundtrackForm', 'onsubmit', e => {
+        e.preventDefault();
+        if (exportBusy || selectedSoundtrack?.shotId !== shot().id) return;
+        const track = shot().audioTracks?.find(d => d.id === selectedSoundtrack.id);
+        if (!track) return;
+        const fields = e.target.elements;
+        const update = Object.fromEntries(['start', 'duration', 'gain', 'pan', 'fadeIn', 'fadeOut'].map(k => [k, fields[k].valueAsNumber]));
+        if (update.start + update.duration > shot().duration + .001 || update.fadeIn + update.fadeOut > update.duration) {
+          $('kSoundtrackStatus').textContent = 'Fit the clip inside the shot and the fades inside the clip.';
+          return;
+        }
+        update.role = fields.role.value;
+        cmd('Edit soundtrack', () => Object.assign(track, update));
+        audioTrackPanel();
+        $('kSoundtrackStatus').textContent = 'Clip settings saved.';
+      });
       wire('kCloseAudio', 'onclick', () => closeDlg('kAudioDialog'));
       wire('kAudioAdd', 'onclick', () => $('kAudioFile').click());
       wire('kAudioFile', 'onchange', async e => { let f = e.target.files[0]; e.target.value = ''; if (!f) return; let id = shot().id; try { let data = await new Promise((ok, no) => { let r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(f) }); if (!validEmbeddedAudio(data)) throw Error('Select an audio file'); let ac = new (window.AudioContext || window.webkitAudioContext)(), buf; try { buf = await ac.decodeAudioData(await f.arrayBuffer()) } finally { await ac.close() } let s = project.shots.find(q => q.id === id); if (!s) return; cmd('Attach soundtrack', () => { s.audioTracks ||= []; s.audioTracks.push({ id: uid(), name: f.name, role: 'sfx', audio: data, start: 0, duration: Math.min(buf.duration, s.duration), gain: .35 }) }); audioTrackPanel() } catch (err) { notify('Audio import failed: ' + err.message) } });
-      wire('kAudioList', 'onclick', e => { let a = e.target.closest('[data-audio-edit]'), b = e.target.closest('[data-audio-delete]'); if (a) editShotAudio(Number(a.dataset.audioEdit)); if (b) { cmd('Remove soundtrack', () => shot().audioTracks.splice(Number(b.dataset.audioDelete), 1)); audioTrackPanel() } });
+      wire('kAudioList', 'onclick', e => { let a = e.target.closest('[data-audio-edit]'), b = e.target.closest('[data-audio-delete]'); if (a) editShotAudio(Number(a.dataset.audioEdit)); if (b) { cmd('Remove soundtrack', () => shot().audioTracks.splice(Number(b.dataset.audioDelete), 1)); $('kSoundtrackForm').hidden = true; audioTrackPanel() } });
       wire('kPlayFilm', 'onclick', playFilm); wire('kFilmScrub', 'oninput', e => seekFilm(Number(e.target.value))); wire('kFilmHome', 'onclick', () => seekFilm(0)); wire('kFilmEnd', 'onclick', () => seekFilm(filmDuration()));
       wire('kFilmWebM', 'onclick', () => { closeDlg('kExportDialog'); exportWebMAudio(true) });
       wire('kFilmBatch', 'onclick', () => { closeDlg('kExportDialog'); exportEpisodeBatch() });
       wire('kFilmAudio', 'onclick', () => { closeDlg('kExportDialog'); exportEpisodeAudio() });
+      wire('kFilmStems', 'onclick', () => { closeDlg('kExportDialog'); exportEpisodeAudio(true) });
       wire('kTransfer', 'onclick', () => { let e = $('kTransferInfo'); e.textContent = project.assets.length + ' assets · ' + project.shots.length + ' shots · ' + formatFilmTime(filmDuration()) + ' · ' + fps + ' fps'; $('kTransferDialog').showModal() });
       wire('kTransferClose', 'onclick', () => closeDlg('kTransferDialog')); wire('kTransferImport', 'onclick', () => { closeDlg('kTransferDialog'); $('kFile').click() }); wire('kTransferExport', 'onclick', () => { closeDlg('kTransferDialog'); saveUnified() });
       function showDiagnostics() {
@@ -17412,7 +18080,10 @@ void main(){vec3 c=mix(uBot,uTop,pow(clamp(vUv.y*.5+.5,0.,1.),.8));float grain=s
           item = { pending: true }; mixSources16.set(id, item); let token = mixGen16;
           decodeDialogue(d, mix16).then(buf => {
             if (token !== mixGen16 || !playing || shot().id !== s.id || mixSources16.get(id) !== item) return; let offset = time - d.start, left = Math.min(d.duration - offset, s.duration - time); if (offset < 0 || left <= 0 || (!d.loop && offset >= buf.duration)) { mixSources16.delete(id); return }
-            let src = mix16.createBufferSource(), g = mix16.createGain(); src.buffer = buf; src.loop = !!d.loop; g.gain.value = 0; src.connect(g); g.connect(mixMaster16); g.gain.linearRampToValueAtTime(gain, mix16.currentTime + .035); item.src = src; item.gain = g; item.pending = false; src.start(0, d.loop ? offset % buf.duration : offset, Math.min(left, d.loop ? left : buf.duration - offset));
+            let src = mix16.createBufferSource(), g = mix16.createGain(); src.buffer = buf; src.loop = !!d.loop; g.gain.value = 0;
+            const span = Math.min(d.duration, s.duration - d.start, d.loop ? Infinity : buf.duration);
+            patchAudio(mix16, src, g, mixMaster16, d, span, offset);
+            g.gain.linearRampToValueAtTime(gain, mix16.currentTime + .035); item.src = src; item.gain = g; item.pending = false; src.start(0, d.loop ? offset % buf.duration : offset, Math.min(left, d.loop ? left : buf.duration - offset));
           }).catch(e => { if (token === mixGen16) { item.failed = true; say('Audio decode failed: ' + (d.name || d.text || d.id).slice(0, 48)) } });
         }
       }
@@ -17853,6 +18524,7 @@ self.onmessage=async({data:m})=>{
         diag: () => validateProject(project, true), _ed: () => ({ selMode: ED.selMode, verts: ED.vSel.size, edges: ED.eSel.size, faces: ED.fSel.size }), _GEO: () => GEO, _wire: () => editWireLines(), _lines: () => gridLines(), _drawLines: (vp, a) => drawLinesGL(vp, a), _jw: () => jointWorlds.get(mode === 'lab' ? 'lab' : selectedActor), _cvs: () => ({ cv, fallback, ov })
       };
       /* boot */
+      wirePlates(); wireProductionLibrary();
       try { registerAllMeshes() } catch (e) { console.warn('boot', e) }
       new ResizeObserver(resize).observe($('kWrap'));
       $('kQuality22').value = previewQuality22; mode = 'scene'; cam = { yaw: 23, pitch: 13, dist: 8.2, target: [0, 1, 0], ortho: false, focal: 42 }; previewCamera17 = null; viewCam = false; resize(true); window.KomaCel.ready = bootSession21().then(() => { resize(true); refreshUI() }); if (document.fonts?.load) document.fonts.load('600 18px KomaCaption').then(() => draw()).catch(() => { });
