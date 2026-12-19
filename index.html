@@ -5041,11 +5041,22 @@ License-Reference: /usr/share/common-licenses/GPL-3
     .kplate-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .5rem; }
     .kplate-fields input { display: block; inline-size: 100%; }
     #kPlateName { overflow-wrap: anywhere; }
+    #kPlateDialog label:has(#kPlateGround) {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+    #kPlateGround {
+      inline-size: 1.125rem;
+      block-size: 1.125rem;
+      flex: none;
+    }
     @media (pointer: coarse) {
-      :is(#kLibraryDialog, #kPlateDialog, #kAudioDialog) :is(button, input, select, a) {
+      :is(#kLibraryDialog, #kPlateDialog, #kAudioDialog) :is(button, input:not([type="checkbox"]), select, a) {
         min-block-size: 44px;
         min-inline-size: 44px;
       }
+      #kPlateDialog label:has(#kPlateGround) { min-block-size: 44px; }
       #kDemoList a { display: inline-grid; place-items: center; }
     }
   </style>

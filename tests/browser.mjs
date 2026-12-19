@@ -335,6 +335,11 @@ try {
       await phone.locator('#kPlates').tap();
       const bounds = await phone.locator('#kPlateDialog').boundingBox();
       assert.ok(bounds.x >= 0 && bounds.x + bounds.width <= 390 && bounds.y + bounds.height <= 844);
+      const ground = phone.getByLabel('Show 3D ground in camera view');
+      const target = phone.locator('label').filter({ has: ground });
+      assert.ok((await target.boundingBox()).height >= 44 && (await ground.boundingBox()).width < 30);
+      await target.tap();
+      assert.equal(await ground.isChecked(), false);
       await phone.screenshot({ path: join(output, 'touch-compositor.png'), animations: 'disabled' });
       await phone.locator('#kPlateClose').tap();
       await phone.locator('[data-nav22="tools"]').tap();
