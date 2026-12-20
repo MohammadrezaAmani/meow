@@ -6,6 +6,9 @@
     "demos": "node demos/build.mjs"
   },
   "devDependencies": {
-    "playwright": "1.66.1"
+    "esbuild": "0.28.2",
+    "mediabunny": "1.66.8",
+    "playwright": "1.66.1",
+    "three": "0.160.1"
   }
 }

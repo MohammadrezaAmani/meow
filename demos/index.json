@@ -1,0 +1,20 @@
+{
+  "demos": [
+    {
+      "file": "storm-whale.koma.zip",
+      "thumb": "storm-whale-thumb.jpg"
+    },
+    {
+      "file": "crimson-vow.koma.zip",
+      "thumb": "crimson-vow-thumb.jpg"
+    },
+    {
+      "file": "neon-rain.koma.zip",
+      "thumb": "neon-rain-thumb.jpg"
+    },
+    {
+      "file": "sakura-classroom.koma.zip",
+      "thumb": "sakura-classroom-thumb.jpg"
+    }
+  ]
+}

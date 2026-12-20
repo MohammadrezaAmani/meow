@@ -1,45 +1,71 @@
-# KOMA Studio
+# KOMA CEL · Studio v28 — «نهنگِ طوفان» (The Storm Whale)
 
-KOMA Studio is a browser-based 2D and 3D animation editor. Open the published studio or serve `index.html` from a static host. The editor runs in one HTML file. The examples are downloadable project archives, and local voice model installation is optional.
+Single-file 3D anime production studio (`index.html`, ~3 MB, zero install —
+open in any modern browser). v28 is a **storm-and-sea quality release**:
+the ocean, the rain, the ship and the character performance were rebuilt
+around the original 12-shot pirate episode.
 
-[Open KOMA Studio](https://mohammadrezaamani.github.io/meow/)
+## What v28 fixes (vs v27)
 
-## Working in the studio
+### The sea (was: a flat blue plane)
+- **Real wave displacement** in the vertex shader (four directional swells,
+  distance-faded chop) on a dedicated 96×96 sea grid — visible swells,
+  moving crests, an undulating silhouette.
+- **Cel-shaded ocean paint**: three phase bands × three quantized slope-light
+  steps — flat anime color steps instead of a gradient; white foam arcs ride
+  the crests (noise-gated, sea-state driven).
+- **Sun glint path** (two-lobe specular) so sunsets lay a reflection road
+  across the water.
+- **Horizon haze** — the sea melts into the sky band instead of a razor line.
+- The ship **rides the swell**: every object and actor in a shot with
+  `seaState > 0` heaves, pitches and rolls on a seeded sea motion, and the
+  deck tilts under the crew's feet.
+- She is a **boat, not a raft**: hull + keel below the waterline, white foam
+  ring at the waterline, bow-spray bursts during the storm.
 
-| Task | Where to start |
-| --- | --- |
-| Start, restore or back up a production | **Tools → New** or **Tools → Projects & demos**. Save ZIP makes a portable copy. A local checkpoint keeps a copy in this browser. |
-| Build a character or prop | Open **Model lab**, create a character or blank object, then use Edit, Sculpt and Pose. Import OBJ to work with external geometry. |
-| Stage and animate a shot | Use **Scene** to place characters, geometry and lights. The inspector records object, actor, pose and camera keys at the playhead. The Shots strip supports drag reordering. |
-| Frame a shot | Select a camera in the outliner, set its position, target, focal length and roll, and add camera keys or cuts. Use **View** to choose an orbit or playback camera. |
-| Integrate artwork | Use **Tools → Shot compositor** to import background and foreground images. Use **Art direction** to set surface styles independently of the plates. |
-| Edit dialogue and sound | Use **Dialogue** for speakers and lines, **Voice studio** to record/import audio or manage voice jobs, and **Soundtrack** for music, ambience and effects. |
-| Render | Use **Render** for PNG, transparent PNG, a shot sequence, an episode PNG batch, WebM preview, stereo WAV or stems ZIP. |
-| Draw frame by frame | Open **Tools → 2D workspace**. The project archive can contain both workspaces. |
+### The rain (was: vertical screen-space confetti)
+- **World-space 3D rain** rendered in the Three.js backend: ~500–2600
+  wind-slanted streaks in a camera-following volume, three depth layers with
+  parallax, depth-tested against the scene. Screen-space 2D rain is retired
+  from the episode (the fx type remains, retuned, for user scenes).
+- **Lightning**: seeded flash schedule per shot — sky flash + sun/ambient
+  kick + occasional double-strike.
 
-## Demo productions
+### The characters (was: dead faces, stiff limbs)
+- **Living idle**: breathing, slow weight shifts, head drift, never-straight
+  elbows, micro knee flex — no more mannequin rest pose.
+- **Talk gestures with readable beats**: both arms, wrist motion, tone-scaled
+  amplitude; a pointing arm is never overruled by the talk layer.
+- **Articulated hands**: point / fist / open / grip / talk finger poses
+  (curled vs extended fingers, posed thumb), enlarged fist during punches.
+- **Faces**: anime eye catchlights, wider mouth with earlier teeth and more
+  contrast, thicker and more expressive brows, seated hat.
 
-Open these from **Tools → Projects & demos** or import the ZIP files. Each is a roughly 12–13 second editable study with three shots, two character assets, camera keys, embedded synthetic dialogue, waveform-driven mouth openness, and an original music and ambience cue.
+### The whale (was: a featureless capsule)
+- The mountain **surfaces**: a 1.15 s rise with a roll, expanding foam
+  ellipse, spray plumes + foam mounds outside the flanks, expanding foam
+  ring, blowhole spout timed after the breach.
+- **A face on every flank** — big glossy eye, smile line, brow ridge — on the
+  rise, close (punch) and friend variants.
 
-| Production | Focus |
-| --- | --- |
-| [The Empty Bell](demos/the-empty-bell.koma.zip) | Two students listen for the echo outside a hillside academy. |
-| [A Light in the Rigging](demos/a-light-in-the-rigging.koma.zip) | Two harbor workers locate the signal lantern before the last ferry. |
-| [Where the Moss Remembers](demos/where-the-moss-remembers.koma.zip) | Two travelers discover a familiar name on the ruins above a flooded road. |
+### Direction & pipeline fixes
+- Wider establishing/storm/arrival cameras so the ocean gets screen time;
+  punch shot reframed to a punch-POV with a 3D impact flash + bolder manga
+  speedlines.
+- Fixed a race that could leave the PixiJS FX compositor renderer-less
+  (lazy canvas creation + guarded init + clean retry).
+- Removed the accidental "bokeh/dust" overlays that read as bubbles at sea.
+- Sunset finishes with the sun dropping behind the island.
 
-Original plates and cues are generated by [the demo builder](demos/build.mjs). Dialogue uses local eSpeak NG voices during authoring. The archives contain the resulting WAV files.
+## Run
+Open `index.html` (Chrome/Edge/Firefox, WebGL2). Press **▶ Play episode**.
+The bundled episode is «نهنگِ طوفان» — 12 shots, Persian dialogue, 1:26.
 
-## Verification
+Extra demos live in `demos/` (storm-whale · crimson-vow · neon-rain ·
+sakura-classroom) — open them from the studio's demo gallery.
 
-Run the development tests with Node.js 20+ and Google Chrome.
-
-```sh
-npm ci
-npm test
-```
-
-The test runner starts a temporary static server under `/meow/` and writes screenshots and export samples to `artifacts/`. To exercise the published deployment, set `KOMA_URL=https://mohammadrezaamani.github.io/meow/` before running the tests. Set `KOMA_ARTIFACTS` to change the artifact directory.
-
-For a demo rebuild, run `python3 -m http.server 8765` from the repository root, install eSpeak NG, then run `npm run demos`. The app and its demos require neither Node.js nor Python at runtime.
-
-See the [studio internals and verification notes](documentation/studio.md) and [changelog](CHANGELOG.md).
+## Engine
+Hybrid renderer (Three.js) + classic WebGL2 toon renderer fallback + software
+rasterizer, GPU skinning, shadow mapping, per-surface art direction
+(anime / ink / watercolor / …), time-domain Persian/English viseme lip-sync,
+seeded natural blinking, gaze direction, KomaPhysics-free procedural ocean.
